@@ -4,65 +4,65 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KHDL.neu — Ôn thi Khoa học dữ liệu trong Kinh tế và Kinh doanh</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2318121E'/%3E%3Cstop offset='1' stop-color='%23EC4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)' stroke='%23F472B6' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Segoe UI,Arial,sans-serif' font-size='21' font-weight='900' fill='%23FDF2F8'%3EKH%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236EE7B7'/%3E%3Cstop offset='1' stop-color='%23059669'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)' stroke='%23FFFFFF' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Segoe UI,Arial,sans-serif' font-size='21' font-weight='900' fill='%23FFFFFF'%3EKH%3C/text%3E%3C/svg%3E" />
   <meta name="description" content="KHDL.neu — Web app ôn thi trắc nghiệm, luyện tập theo 8 chương, phòng thi thử OTS Client và lý thuyết môn Khoa học dữ liệu trong Kinh tế và Kinh doanh." />
   <style>
     :root {
-      /* === ĐEN HỒNG (OBSIDIAN BLACK & ROSE PINK - MẶC ĐỊNH) === */
-      --bg-page: #0B090E;
-      --bg-surface: #15111B;
-      --bg-subtle: #1D1726;
-      --bg-tint: #2C1829;
-      --bg-header: #16101D;
-      --bg-nav: rgba(17, 13, 22, 0.94);
-      --bg-banner: linear-gradient(135deg, #1E1221 0%, #34162F 55%, #19101E 100%);
-      --bg-card-grad: linear-gradient(180deg, #1A1322 0%, #140F1A 100%);
-      --bg-ots-bar: linear-gradient(180deg, #1D1323 0%, #150E1B 100%);
-      --bg-ots-cell: rgba(27, 20, 35, 0.94);
-      --bg-ots-sidebar: #110D17;
-      --bg-ots-head: linear-gradient(180deg, #32172E 0%, #241223 100%);
-      --bg-ots-viewport: radial-gradient(circle at top center, #181120 0%, #0C0910 100%);
-      --bg-modal-head: linear-gradient(180deg, #2D162B 0%, #1E1220 100%);
-      --bg-modal-tabs: #191221;
-      --bg-result-banner: linear-gradient(135deg, #251424 0%, #191221 100%);
-      --bg-freeze: #2A1F0E;
-      --border-freeze: #785016;
-      --text-freeze: #FDE68A;
-      --text-freeze-strong: #FBBF24;
-      --bg-ribbon: #2E1B11;
-      --border-ribbon: #F59E0B;
-      --text-ribbon: #FDE68A;
-      --bg-track: #291D31;
-      --border-light: #2D2234;
-      --border-soft: #64294F;
-      --border-primary: #EC4899;
-      --primary: #EC4899;
-      --primary-hover: #DB2777;
-      --primary-dark: #FBCFE8;
-      --primary-glow: rgba(236, 72, 153, 0.24);
-      --text-main: #FAF5F8;
-      --text-secondary: #DFCDD9;
-      --text-muted: #A993A4;
-      --success: #4ADE80;
+      /* === XANH MINT + TRẮNG (FRESH PASTEL MINT & WHITE - MẶC ĐỊNH) === */
+      --bg-page: #ECFBF4;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F4FDF9;
+      --bg-tint: #D1F5E5;
+      --bg-header: #B2EBD3;
+      --bg-nav: rgba(255, 255, 255, 0.94);
+      --bg-banner: linear-gradient(135deg, #D5F6E8 0%, #A9E6CC 55%, #E3FAF0 100%);
+      --bg-card-grad: linear-gradient(180deg, #FFFFFF 0%, #F2FCF7 100%);
+      --bg-ots-bar: linear-gradient(180deg, #C7F2E0 0%, #A7E6CB 100%);
+      --bg-ots-cell: rgba(255, 255, 255, 0.94);
+      --bg-ots-sidebar: #D8F6E8;
+      --bg-ots-head: linear-gradient(180deg, #B4ECD4 0%, #8FDDC0 100%);
+      --bg-ots-viewport: radial-gradient(circle at top center, #EEFCF5 0%, #D3F4E5 100%);
+      --bg-modal-head: linear-gradient(180deg, #C7F2E0 0%, #A7E6CB 100%);
+      --bg-modal-tabs: #EAFBF3;
+      --bg-result-banner: linear-gradient(135deg, #D6F6E8 0%, #F3FCF8 100%);
+      --bg-freeze: #FFF8E1;
+      --border-freeze: #FFE082;
+      --text-freeze: #6D4C00;
+      --text-freeze-strong: #BF360C;
+      --bg-ribbon: #FFF8E1;
+      --border-ribbon: #FFB74D;
+      --text-ribbon: #6D4C00;
+      --bg-track: #CBEFE0;
+      --border-light: #C6ECDB;
+      --border-soft: #75D2AD;
+      --border-primary: #10B981;
+      --primary: #059669;
+      --primary-hover: #047857;
+      --primary-dark: #0A4A37;
+      --primary-glow: rgba(16, 185, 129, 0.22);
+      --text-main: #0F2A22;
+      --text-secondary: #2C5448;
+      --text-muted: #527B6F;
+      --success: #15803D;
       --success-solid: #16A34A;
-      --success-bg: #0F291D;
-      --success-border: #22C55E;
-      --danger: #FB7185;
+      --success-bg: #ECFDF5;
+      --success-border: #6EE7B7;
+      --danger: #BE123C;
       --danger-solid: #E11D48;
-      --danger-bg: #351221;
-      --danger-border: #F43F5E;
-      --warning: #FBBF24;
-      --warning-bg: #2E200C;
-      --warning-border: #F59E0B;
-      --hm-0: #201928;
-      --hm-1: #5E2046;
-      --hm-2: #9D174D;
-      --hm-3: #DB2777;
-      --hm-4: #F472B6;
-      --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.35);
-      --shadow-sm: 0 3px 12px rgba(0, 0, 0, 0.42);
-      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
-      --shadow-paper: 0 10px 32px rgba(0, 0, 0, 0.58);
+      --danger-bg: #FFF1F2;
+      --danger-border: #FDA4AF;
+      --warning: #B45309;
+      --warning-bg: #FFFBEB;
+      --warning-border: #FCD34D;
+      --hm-0: #E3F6EE;
+      --hm-1: #A7E8CC;
+      --hm-2: #52CCA0;
+      --hm-3: #10B981;
+      --hm-4: #065F46;
+      --shadow-xs: 0 1px 2px rgba(6, 78, 59, 0.06);
+      --shadow-sm: 0 2px 10px rgba(6, 78, 59, 0.08);
+      --shadow-md: 0 6px 20px rgba(6, 78, 59, 0.11);
+      --shadow-paper: 0 8px 26px rgba(6, 78, 59, 0.13);
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 16px;
@@ -72,62 +72,62 @@
       --ots-sidebar-w: 292px;
     }
 
-    /* === CHẾ ĐỘ NỀN SÁNG HỒNG PHẤN (SOFT LIGHT PINK & CHARCOAL) === */
+    /* === CHẾ ĐỘ MINT TỐI (DARK FOREST MINT BAN ĐÊM) === */
     body.soft-mode {
-      --bg-page: #FFF4F8;
-      --bg-surface: #FFFFFF;
-      --bg-subtle: #FFF9FB;
-      --bg-tint: #FCE7F3;
-      --bg-header: #FBCFE8;
-      --bg-nav: rgba(255, 255, 255, 0.94);
-      --bg-banner: linear-gradient(135deg, #FCE7F3 0%, #FBCFE8 55%, #FDF2F8 100%);
-      --bg-card-grad: linear-gradient(180deg, #FFFFFF 0%, #FFF7FA 100%);
-      --bg-ots-bar: linear-gradient(180deg, #FDE2F0 0%, #FBCFE8 100%);
-      --bg-ots-cell: rgba(255, 255, 255, 0.93);
-      --bg-ots-sidebar: #FDE8F2;
-      --bg-ots-head: linear-gradient(180deg, #FBCFE8 0%, #F9A8D4 100%);
-      --bg-ots-viewport: radial-gradient(circle at top center, #FFF5F9 0%, #FCE7F3 100%);
-      --bg-modal-head: linear-gradient(180deg, #FDE2F0 0%, #FBCFE8 100%);
-      --bg-modal-tabs: #FFF0F6;
-      --bg-result-banner: linear-gradient(135deg, #FCE7F3 0%, #FFF7FA 100%);
-      --bg-freeze: #FFF8E1;
-      --border-freeze: #FFE082;
-      --text-freeze: #6D4C00;
-      --text-freeze-strong: #BF360C;
-      --bg-ribbon: #FFF8E1;
-      --border-ribbon: #FFB74D;
-      --text-ribbon: #6D4C00;
-      --bg-track: #F9D8E9;
-      --border-light: #F5CFE1;
-      --border-soft: #F472B6;
-      --border-primary: #EC4899;
-      --primary: #DB2777;
-      --primary-hover: #BE185D;
-      --primary-dark: #831843;
-      --primary-glow: rgba(219, 39, 119, 0.2);
-      --text-main: #1A121C;
-      --text-secondary: #433245;
-      --text-muted: #6E5870;
-      --success: #15803D;
+      --bg-page: #081310;
+      --bg-surface: #0F201B;
+      --bg-subtle: #152B25;
+      --bg-tint: #1A3C32;
+      --bg-header: #0D1D18;
+      --bg-nav: rgba(12, 26, 22, 0.94);
+      --bg-banner: linear-gradient(135deg, #102B23 0%, #17493B 55%, #0E241E 100%);
+      --bg-card-grad: linear-gradient(180deg, #122822 0%, #0E1F1A 100%);
+      --bg-ots-bar: linear-gradient(180deg, #122E26 0%, #0D201B 100%);
+      --bg-ots-cell: rgba(18, 40, 34, 0.94);
+      --bg-ots-sidebar: #0A1814;
+      --bg-ots-head: linear-gradient(180deg, #19473A 0%, #12332A 100%);
+      --bg-ots-viewport: radial-gradient(circle at top center, #102620 0%, #081310 100%);
+      --bg-modal-head: linear-gradient(180deg, #174437 0%, #102E25 100%);
+      --bg-modal-tabs: #0E221D;
+      --bg-result-banner: linear-gradient(135deg, #15382E 0%, #0F2620 100%);
+      --bg-freeze: #2A1F0E;
+      --border-freeze: #785016;
+      --text-freeze: #FDE68A;
+      --text-freeze-strong: #FBBF24;
+      --bg-ribbon: #2B200E;
+      --border-ribbon: #F59E0B;
+      --text-ribbon: #FDE68A;
+      --bg-track: #18362D;
+      --border-light: #1E3E34;
+      --border-soft: #2D7A62;
+      --border-primary: #34D399;
+      --primary: #10B981;
+      --primary-hover: #059669;
+      --primary-dark: #D1FAE5;
+      --primary-glow: rgba(52, 211, 153, 0.25);
+      --text-main: #ECFDF5;
+      --text-secondary: #BFEBD9;
+      --text-muted: #84B8A5;
+      --success: #4ADE80;
       --success-solid: #16A34A;
-      --success-bg: #ECFDF5;
-      --success-border: #86EFAC;
-      --danger: #BE123C;
+      --success-bg: #0D291D;
+      --success-border: #22C55E;
+      --danger: #FB7185;
       --danger-solid: #E11D48;
-      --danger-bg: #FFF1F2;
-      --danger-border: #FDA4AF;
-      --warning: #B45309;
-      --warning-bg: #FFFBEB;
-      --warning-border: #FCD34D;
-      --hm-0: #F8E8F0;
-      --hm-1: #FBCFE8;
-      --hm-2: #F472B6;
-      --hm-3: #DB2777;
-      --hm-4: #831843;
-      --shadow-xs: 0 1px 2px rgba(131, 24, 67, 0.06);
-      --shadow-sm: 0 2px 10px rgba(131, 24, 67, 0.08);
-      --shadow-md: 0 6px 20px rgba(131, 24, 67, 0.11);
-      --shadow-paper: 0 8px 28px rgba(131, 24, 67, 0.14);
+      --danger-bg: #33131E;
+      --danger-border: #F43F5E;
+      --warning: #FBBF24;
+      --warning-bg: #2E200C;
+      --warning-border: #F59E0B;
+      --hm-0: #142923;
+      --hm-1: #0F513D;
+      --hm-2: #059669;
+      --hm-3: #34D399;
+      --hm-4: #A7F3D0;
+      --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-sm: 0 3px 12px rgba(0, 0, 0, 0.42);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
+      --shadow-paper: 0 10px 32px rgba(0, 0, 0, 0.58);
     }
 
     * {
@@ -175,7 +175,7 @@
     .btn:disabled { opacity: 0.48; cursor: not-allowed; }
 
     .btn-primary {
-      background: linear-gradient(180deg, #F472B6 0%, var(--primary) 100%);
+      background: linear-gradient(180deg, #34D399 0%, var(--primary) 100%);
       border-color: var(--primary-hover);
       color: #FFFFFF;
       box-shadow: 0 2px 10px var(--primary-glow);
@@ -315,8 +315,8 @@
       width: 36px;
       height: 36px;
       border-radius: 10px;
-      background: linear-gradient(135deg, #1C1324 0%, #EC4899 100%);
-      border: 1.5px solid #F472B6;
+      background: linear-gradient(135deg, #34D399 0%, #059669 100%);
+      border: 1.5px solid #A7F3D0;
       color: #FFFFFF;
       font-weight: 900;
       font-size: 13.5px;
@@ -371,7 +371,7 @@
 
     .nav-tab:hover {
       color: var(--primary-dark);
-      background: rgba(236, 72, 153, 0.14);
+      background: rgba(16, 185, 129, 0.15);
     }
 
     .nav-tab.active {
@@ -732,7 +732,7 @@
 
     .mini-bar-fill {
       height: 100%;
-      background: linear-gradient(90deg, #F9A8D4, var(--primary));
+      background: linear-gradient(90deg, #6EE7B7, var(--primary));
       border-radius: 999px;
       transition: width 0.25s ease;
     }
@@ -897,7 +897,8 @@
     .hm-day.lvl-1 { background: var(--hm-1); color: var(--text-main); }
     .hm-day.lvl-2 { background: var(--hm-2); color: #FFFFFF; }
     .hm-day.lvl-3 { background: var(--hm-3); color: #FFFFFF; }
-    .hm-day.lvl-4 { background: var(--hm-4); color: #160A14; font-weight: 900; }
+    .hm-day.lvl-4 { background: var(--hm-4); color: #FFFFFF; font-weight: 900; }
+    body.soft-mode .hm-day.lvl-4 { color: #06211A; }
     .hm-day.frozen { background: var(--warning-bg); color: var(--warning); border-color: var(--warning-border); }
 
     .hm-day.today {
@@ -954,7 +955,7 @@
 
     .practice-progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, #F9A8D4, var(--primary));
+      background: linear-gradient(90deg, #6EE7B7, var(--primary));
       transition: width 0.25s ease;
     }
 
@@ -1401,7 +1402,7 @@
     .ots-progress-fill {
       height: 100%;
       width: 100%;
-      background: linear-gradient(90deg, #F9A8D4, var(--primary));
+      background: linear-gradient(90deg, #6EE7B7, var(--primary));
       transition: width 0.45s linear;
     }
     .ots-progress-fill.warn { background: linear-gradient(90deg, #FCD34D, #D97706); }
@@ -1636,10 +1637,10 @@
     }
 
     .q-cell:hover { transform: translateY(-1px); filter: brightness(1.08); }
-    .q-cell.unanswered { background: #BE123C; border-color: #9F1239; color: #FFFFFF; }
+    .q-cell.unanswered { background: #DC2626; border-color: #B91C1C; color: #FFFFFF; }
     .q-cell.answered { background: #16A34A; border-color: #15803D; color: #FFFFFF; }
     .q-cell.graded-correct { background: #15803D; border-color: #166534; color: #FFFFFF; }
-    .q-cell.graded-wrong { background: #BE123C; border-color: #881337; color: #FFFFFF; }
+    .q-cell.graded-wrong { background: #DC2626; border-color: #991B1B; color: #FFFFFF; }
     .q-cell.flagged { box-shadow: inset 0 0 0 2px #FBBF24; }
     .q-cell.flagged::after {
       content: "";
@@ -1651,8 +1652,8 @@
       border-color: transparent #FBBF24 transparent transparent;
       border-top-right-radius: 4px;
     }
-    .q-cell.active { outline: 2.5px solid #F9A8D4; outline-offset: 1px; z-index: 2; transform: scale(1.06); }
-    body.soft-mode .q-cell.active { outline-color: #831843; }
+    .q-cell.active { outline: 2.5px solid #065F46; outline-offset: 1px; z-index: 2; transform: scale(1.06); }
+    body.soft-mode .q-cell.active { outline-color: #A7F3D0; }
 
     .ots-stats {
       background: var(--bg-tint);
@@ -2016,8 +2017,8 @@
       background: var(--primary);
       color: #FFFFFF;
     }
-    .tag-pill.default { background: #4B3C52; }
-    .tag-pill.chapter-tag { background: #9D174D; }
+    .tag-pill.default { background: #476A60; }
+    .tag-pill.chapter-tag { background: #0D9488; }
 
     .upload-dropzone {
       border: 2px dashed var(--border-primary);
@@ -2092,8 +2093,8 @@
       position: fixed;
       bottom: 20px;
       right: 20px;
-      background: linear-gradient(135deg, #271326 0%, #DB2777 100%);
-      border: 1px solid #F472B6;
+      background: linear-gradient(135deg, #065F46 0%, #059669 100%);
+      border: 1px solid #A7F3D0;
       color: #FFFFFF;
       padding: 10px 16px;
       border-radius: 9px;
@@ -2285,7 +2286,7 @@
           </span>
           <button type="button" class="icon-toggle" id="langToggleBtn" title="Chuyển ngôn ngữ VI / EN">VI</button>
           <button type="button" class="icon-toggle active" id="soundToggleBtn" title="Bật / tắt âm thanh phản hồi">🔊</button>
-          <button type="button" class="icon-toggle" id="softModeBtn" title="Chuyển giữa Đen Hồng (mặc định) và Hồng Sáng">🌸 <span data-i18n="softMode">Hồng sáng</span></button>
+          <button type="button" class="icon-toggle" id="softModeBtn" title="Chuyển giữa Xanh Mint + Trắng (mặc định) và Mint tối">🌙 <span data-i18n="softMode">Mint tối</span></button>
           <button type="button" class="icon-toggle" id="openNewTabBtn" title="Mở ứng dụng ra tab trình duyệt mới toàn màn hình">↗️ Tab mới</button>
           <button type="button" class="icon-toggle" id="downloadHtmlBtn" title="Tải file HTML về máy để nhấp đúp mở toàn màn hình">⬇️ Tải HTML</button>
           <button type="button" class="btn btn-soft btn-sm" id="portalManagerBtn">📂 <span data-i18n="loadExamBtn">Tải đề mới</span></button>
@@ -2299,7 +2300,7 @@
         <div class="welcome-banner">
           <div class="welcome-left">
             <div class="welcome-kicker">✨ <span data-i18n="courseBadge">Khoa học dữ liệu trong Kinh tế và Kinh doanh</span></div>
-            <h1 id="welcomeHeading">Chào mừng trở lại, Nguyễn Văn An!</h1>
+            <h1 id="welcomeHeading">Chào mừng trở lại, Nguyễn Thanh Nhàn!</h1>
             <p data-i18n="welcomeDesc">
               Luyện tập từng chương có giải thích tức thì hoặc vào phòng thi thử chuẩn OTS Client 60 phút để kiểm tra tốc độ và kiến thức.
             </p>
@@ -2546,7 +2547,7 @@
         </div>
         <div class="student-row">
           <label class="student-label" for="otsStudentName">Họ tên:</label>
-          <input id="otsStudentName" class="student-input" type="text" value="Nguyễn Văn An" />
+          <input id="otsStudentName" class="student-input" type="text" value="Nguyễn Thanh Nhàn" />
         </div>
         <div class="student-row">
           <label class="student-label" for="otsStudentDob">Ngày sinh:</label>
@@ -4698,7 +4699,7 @@ CẤU TRÚC JSON CHUẨN:
         navLeaderboard: "Lịch sử & BXH",
         navTheory: "Lý thuyết",
         localBadge: "Lưu ngay trên máy bạn",
-        softMode: "Hồng sáng",
+        softMode: "Mint tối",
         loadExamBtn: "Tải đề mới",
         courseBadge: "Khoa học dữ liệu trong Kinh tế và Kinh doanh",
         welcomeDesc: "Luyện tập từng chương có giải thích tức thì hoặc vào phòng thi thử chuẩn OTS Client 60 phút để kiểm tra tốc độ và kiến thức.",
@@ -4738,7 +4739,7 @@ CẤU TRÚC JSON CHUẨN:
         navLeaderboard: "History & Ranks",
         navTheory: "Theory",
         localBadge: "Saved locally on device",
-        softMode: "Light Pink",
+        softMode: "Dark Mint",
         loadExamBtn: "Load Exam",
         courseBadge: "Data Science in Economics & Business",
         welcomeDesc: "Practice chapter-by-chapter with instant explanations or take a 60-minute OTS Client simulated exam.",
@@ -4790,7 +4791,7 @@ CẤU TRÚC JSON CHUẨN:
     const app = {
       screen: "dashboard",
       prefs: { lang: "vi", sound: true, softMode: false },
-      student: { id: "11220001", name: "Nguyễn Văn An", dob: "01/01/2004" },
+      student: { id: "11220001", name: "Nguyễn Thanh Nhàn", dob: "01/01/2004" },
       savedExams: [],
       customChapterQuestions: [], // extra questions imported specifically for chapter practice
       history: [],
@@ -6586,7 +6587,7 @@ CẤU TRÚC JSON CHUẨN:
       document.getElementById("softModeBtn").addEventListener("click", () => {
         app.prefs.softMode = !app.prefs.softMode;
         applyPreferences();
-        showToast(app.prefs.softMode ? "🌸 Đã chuyển sang chế độ Hồng Sáng" : "🖤 Đã chuyển về chế độ Đen Hồng");
+        showToast(app.prefs.softMode ? "🌙 Đã chuyển sang chế độ Mint tối" : "🌿 Đã chuyển về chế độ Xanh Mint + Trắng");
       });
 
       document.getElementById("portalManagerBtn").addEventListener("click", () => openManagerModal("saved"));
@@ -6924,6 +6925,10 @@ CẤU TRÚC JSON CHUẨN:
     function init() {
       app.prefs = { ...app.prefs, ...lsGet(STORAGE.PREFS, {}) };
       app.student = { ...app.student, ...lsGet(STORAGE.STUDENT, {}) };
+      if (!app.student.name || app.student.name === "Nguyễn Văn An") {
+        app.student.name = "Nguyễn Thanh Nhàn";
+        lsSet(STORAGE.STUDENT, app.student);
+      }
       app.savedExams = lsGet(STORAGE.EXAMS, []);
       app.customChapterQuestions = lsGet(STORAGE.CHAPTER_BANKS, []);
       app.history = lsGet(STORAGE.HISTORY, []);
