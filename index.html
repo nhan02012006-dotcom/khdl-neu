@@ -1270,7 +1270,7 @@
       box-shadow: 0 3px 14px rgba(0, 0, 0, 0.35);
       z-index: 200;
       display: grid;
-      grid-template-columns: minmax(210px, 1.05fr) minmax(235px, 1.35fr) minmax(160px, 0.8fr) minmax(330px, 1.6fr);
+      grid-template-columns: minmax(190px, 0.92fr) minmax(215px, 1.2fr) minmax(140px, 0.7fr) minmax(390px, 1.9fr);
       gap: 8px;
       padding: 8px 12px;
       align-items: stretch;
@@ -1416,7 +1416,14 @@
     .ots-ctrl-row {
       display: flex;
       align-items: center;
-      gap: 5px;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .ots-controls-cell .btn-sm {
+      padding: 4px 7px;
+      font-size: 11.8px;
+      white-space: nowrap;
     }
 
     .ots-score-box {
@@ -2237,6 +2244,265 @@
       font-weight: 700;
     }
 
+    /* ==================== PDF EXAM MODE, PSC OTS PIE CHART & SCRATCHPAD ==================== */
+    .auto-next-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px dashed var(--border-light);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+    .auto-next-row input {
+      accent-color: var(--primary);
+      width: 14px;
+      height: 14px;
+    }
+
+    .q-cell-choice {
+      position: absolute;
+      bottom: 1px;
+      right: 3px;
+      font-size: 8.5px;
+      font-weight: 900;
+      opacity: 0.92;
+      line-height: 1;
+    }
+
+    .pdf-toolbar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      border-radius: 9px;
+      background: var(--bg-tint);
+      border: 1.5px solid var(--border-soft);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+    .pdf-toolbar.visible { display: flex; }
+
+    .pdf-view-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .pdf-viewer-stage {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+    }
+    .pdf-viewer-stage.visible { display: flex; }
+
+    .pdf-page-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-light);
+      border-radius: 8px;
+      box-shadow: var(--shadow-sm);
+      padding: 8px;
+      overflow-x: auto;
+    }
+
+    .pdf-page-wrap canvas {
+      display: block;
+      max-width: none;
+      height: auto;
+      border-radius: 4px;
+    }
+
+    .pdf-page-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    .pdf-iframe-box {
+      display: none;
+      width: 100%;
+      height: calc(100vh - var(--ots-header-h) - 108px);
+      min-height: 520px;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 9px;
+      background: #FFFFFF;
+    }
+    .pdf-iframe-box.visible { display: block; }
+
+    /* PSC OTS Pie Chart Stats View (matches reference screenshot!) */
+    .ots-pie-panel {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 26px 20px 30px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-light);
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+    .ots-pie-panel.visible { display: flex; }
+
+    .ots-pie-heading {
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--text-main);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .ots-pie-svg-wrap {
+      width: 100%;
+      max-width: 540px;
+      margin: 4px auto 14px;
+    }
+
+    .ots-pie-finish-msg {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--danger);
+      margin-top: 6px;
+      margin-bottom: 10px;
+    }
+
+    .ots-pie-sub {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .ots-pie-late-key {
+      width: 100%;
+      max-width: 620px;
+      margin: 10px auto 16px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1.5px dashed var(--border-primary);
+      text-align: left;
+    }
+
+    .pdf-key-table-wrap {
+      display: none;
+      width: 100%;
+      margin-top: 8px;
+    }
+    .pdf-key-table-wrap.visible { display: block; }
+
+    .pdf-key-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+    }
+
+    .pdf-key-item {
+      border: 1.5px solid var(--border-light);
+      border-radius: 8px;
+      padding: 8px 10px;
+      background: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.8px;
+      font-weight: 700;
+    }
+    .pdf-key-item.ok { background: var(--success-bg); border-color: var(--success-border); color: var(--success); }
+    .pdf-key-item.err { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger); }
+
+    /* Floating Scratchpad (Giấy nháp) */
+    .scratchpad-panel {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 340px;
+      max-width: calc(100vw - 32px);
+      background: var(--bg-surface);
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      box-shadow: var(--shadow-paper);
+      z-index: 450;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .scratchpad-panel.open { display: flex; }
+
+    .scratchpad-head {
+      background: var(--bg-ots-head);
+      color: var(--primary-dark);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 800;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .scratchpad-textarea {
+      width: 100%;
+      height: 210px;
+      border: none;
+      padding: 10px 12px;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.5;
+      resize: vertical;
+    }
+    .scratchpad-textarea:focus { outline: none; }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .form-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+    .form-field input {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 7px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .form-field input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-glow);
+    }
+    @media (max-width: 640px) {
+      .form-grid-3 { grid-template-columns: 1fr; }
+    }
+
     /* ==================== RESPONSIVE ==================== */
     @media (max-width: 1120px) {
       :root { --ots-header-h: 146px; --ots-sidebar-w: 266px; }
@@ -2289,6 +2555,7 @@
           <button type="button" class="icon-toggle" id="softModeBtn" title="Chuyển giữa Xanh Mint + Trắng (mặc định) và Mint tối">🌙 <span data-i18n="softMode">Mint tối</span></button>
           <button type="button" class="icon-toggle" id="openNewTabBtn" title="Mở ứng dụng ra tab trình duyệt mới toàn màn hình">↗️ Tab mới</button>
           <button type="button" class="icon-toggle" id="downloadHtmlBtn" title="Tải file HTML về máy để nhấp đúp mở toàn màn hình">⬇️ Tải HTML</button>
+          <button type="button" class="btn btn-primary btn-sm" id="portalPdfExamBtn" title="Đăng file PDF bất kỳ làm đề thi trực tiếp chuẩn PSC OTS">📄 <span data-i18n="pdfExamNav">Thi từ PDF</span></button>
           <button type="button" class="btn btn-soft btn-sm" id="portalManagerBtn">📂 <span data-i18n="loadExamBtn">Tải đề mới</span></button>
         </div>
       </div>
@@ -2353,6 +2620,7 @@
                 </div>
                 <div class="mock-exam-actions">
                   <button type="button" class="btn btn-primary btn-lg" id="startMockExamBtn">🚀 <span data-i18n="startExamBtn">Bắt đầu thi thử</span></button>
+                  <button type="button" class="btn btn-soft btn-sm" id="dashPdfExamBtn">📄 <span data-i18n="startPdfExamBtn">Đăng file PDF thi ngay</span></button>
                   <button type="button" class="btn btn-outline btn-sm" id="dashImportBtn">➕ <span data-i18n="importMoreExams">Nạp thêm đề JSON</span></button>
                 </div>
               </div>
@@ -2594,8 +2862,10 @@
             <span class="zoom-label" id="otsZoomReset" title="Đặt lại 100%">100%</span>
             <button type="button" class="zoom-btn" id="otsZoomIn" title="Phóng to cỡ chữ (tới 240%)">A+</button>
           </div>
+          <button type="button" class="btn btn-outline btn-sm" id="otsScratchBtn" title="Mở giấy nháp">📝 Nháp</button>
           <button type="button" class="btn btn-outline btn-sm" id="otsExpandBtn" title="Ẩn/hiện cột trái để mở rộng đề hết màn hình">⤢</button>
-          <button type="button" class="btn btn-outline btn-sm" id="otsManagerBtn">📂 Tải đề</button>
+          <button type="button" class="btn btn-outline btn-sm" id="otsPdfBtn" title="Đăng file PDF mới làm đề thi">📄 PDF</button>
+          <button type="button" class="btn btn-outline btn-sm" id="otsManagerBtn" title="Quản lý kho đề JSON">📂 Đề</button>
           <button type="button" class="btn btn-danger-outline btn-sm" id="otsExitBtn">🚪 Thoát</button>
         </div>
       </div>
@@ -2625,6 +2895,10 @@
               <button type="button" class="btn btn-warning-outline btn-sm" id="otsFlagBtn">🚩 Đặt cờ</button>
               <button type="button" class="btn btn-danger-outline btn-sm" id="otsClearBtn">✕ Bỏ chọn</button>
             </div>
+            <label class="auto-next-row" title="Tự động chuyển sang câu tiếp theo ngay sau khi chọn A/B/C/D">
+              <input type="checkbox" id="otsAutoNextCheckbox" />
+              <span>Tự sang câu tiếp khi chọn đáp án</span>
+            </label>
           </div>
         </section>
 
@@ -2663,6 +2937,17 @@
             </div>
           </div>
 
+          <div class="pdf-toolbar" id="otsPdfToolbar">
+            <span id="otsPdfFileBadge">📄 Nội dung đề thi PDF</span>
+            <div class="pdf-view-tabs" id="otsPdfViewTabs">
+              <button type="button" class="filter-btn active" data-pdfview="exam">📄 Đề thi PDF</button>
+              <button type="button" class="filter-btn" data-pdfview="native" title="Chuyển sang trình xem PDF gốc của trình duyệt">🖥️ Xem gốc</button>
+              <button type="button" class="filter-btn" data-pdfview="stats" id="pdfTabStatsBtn" style="display:none;">📊 Thống kê bài làm</button>
+              <button type="button" class="filter-btn" data-pdfview="keytable" id="pdfTabKeyBtn" style="display:none;">📋 Bảng đáp án</button>
+              <button type="button" class="filter-btn" data-pdfview="answerpdf" id="pdfTabAnsPdfBtn" style="display:none;">📑 PDF đáp án</button>
+            </div>
+          </div>
+
           <div class="result-banner" id="otsResultBanner">
             <div class="review-mode-ribbon" id="otsReviewRibbon">
               <span id="otsReviewRibbonText">📖 ĐANG XEM LẠI BÀI LÀM</span>
@@ -2682,14 +2967,136 @@
                 <button type="button" class="filter-btn" data-filter="correct">Chỉ xem câu đúng</button>
                 <button type="button" class="filter-btn" data-filter="flagged">Câu đặt cờ</button>
               </div>
-              <button type="button" class="btn btn-primary btn-sm" id="otsBannerRetryBtn">↻ Làm lại đề này</button>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-soft btn-sm" id="otsTogglePieBtn">📊 Biểu đồ thống kê</button>
+                <button type="button" class="btn btn-primary btn-sm" id="otsBannerRetryBtn">↻ Làm lại đề này</button>
+              </div>
             </div>
           </div>
+
+          <!-- PSC OTS Style Pie Chart Stats Panel -->
+          <div class="ots-pie-panel" id="otsPiePanel">
+            <div class="ots-pie-heading">THỐNG KÊ BÀI LÀM</div>
+            <div class="ots-pie-svg-wrap" id="otsPieSvgWrap"></div>
+            <div class="ots-pie-finish-msg" id="otsPieFinishMsg">Bạn đã hoàn tất nộp bài thi. Điểm số bạn đạt được là: 0.00</div>
+            <div class="ots-pie-sub" id="otsPieSubText"></div>
+
+            <!-- Late answer key grading box (shown for PDF exams submitted without answer key) -->
+            <div class="ots-pie-late-key" id="otsLateKeyBox" style="display:none;">
+              <label for="otsLateKeyInput" style="display:block; font-size:12.5px; font-weight:800; color:var(--primary-dark); margin-bottom:6px;">
+                🔑 Chưa có đáp án để chấm điểm? Dán chuỗi hoặc bảng đáp án vào đây để chấm ngay:
+              </label>
+              <textarea id="otsLateKeyInput" class="json-textarea" rows="3" placeholder="Ví dụ: ACAAADAACA... hoặc 1A 2C 3A 4A... hoặc dán nguyên BẢNG ĐÁP ÁN từ file PDF"></textarea>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; gap:8px; flex-wrap:wrap;">
+                <span id="otsLateKeyCount" style="font-size:12px; font-weight:700; color:var(--text-muted);">Nhập đáp án để tự chấm thang 10</span>
+                <button type="button" class="btn btn-primary btn-sm" id="otsApplyLateKeyBtn">✓ Chấm điểm &amp; Vẽ lại biểu đồ</button>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+              <button type="button" class="btn btn-soft btn-sm" id="otsPieBackToDetailBtn">📄 Xem lại đề &amp; chi tiết đáp án</button>
+              <button type="button" class="btn btn-primary btn-sm" id="otsPieRetryBtn">↻ Thi lại đề này</button>
+            </div>
+          </div>
+
+          <!-- PDF Answer Key Comparison Grid -->
+          <div class="pdf-key-table-wrap" id="otsPdfKeyTableWrap">
+            <div class="section-head" style="margin-bottom:10px;">
+              <h3 class="section-title" style="font-size:15px;">📋 Bảng đối chiếu đáp án chi tiết</h3>
+              <span class="badge-pill" id="otsPdfKeySummaryBadge">0/0</span>
+            </div>
+            <div class="pdf-key-grid" id="otsPdfKeyGrid"></div>
+          </div>
+
+          <!-- PDF Canvas Viewer (PDF.js HiDPI with full zoom) -->
+          <div class="pdf-viewer-stage" id="otsPdfCanvasStage"></div>
+          <!-- Native PDF Iframe Viewer (fallback / native mode / answer PDF) -->
+          <iframe class="pdf-iframe-box" id="otsPdfIframe" title="Trình xem PDF đề thi"></iframe>
 
           <div id="otsQuestionsContainer"></div>
         </article>
       </section>
     </main>
+
+    <!-- Floating Scratchpad (Giấy nháp) -->
+    <div class="scratchpad-panel" id="otsScratchpad" role="dialog" aria-label="Giấy nháp">
+      <div class="scratchpad-head">
+        <span>📝 Giấy nháp</span>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button type="button" class="btn btn-outline btn-sm" id="clearScratchBtn" style="padding:2px 7px; font-size:11px;">Xóa</button>
+          <button type="button" class="modal-close" id="closeScratchBtn" style="width:24px; height:24px; font-size:14px;">×</button>
+        </div>
+      </div>
+      <textarea id="otsScratchTextarea" class="scratchpad-textarea" placeholder="Ghi nháp công thức, tính toán nhanh trong lúc làm bài..."></textarea>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: ĐĂNG FILE PDF LÀM ĐỀ THI TRỰC TIẾP (PSC OTS MODE)
+       ========================================================================= -->
+  <div class="modal-backdrop" id="pdfExamModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title">📄 Đăng file PDF làm đề thi (Chọn đáp án A/B/C/D cột trái)</h2>
+        <button type="button" class="modal-close" id="pdfModalCloseBtn">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="upload-dropzone" id="pdfDropzone">
+          <input type="file" id="pdfExamFileInput" accept="application/pdf,.pdf" style="display:none;" />
+          <p id="pdfDropzoneText">📄 Nhấn để chọn file PDF đề thi từ máy tính (hoặc kéo thả vào đây)</p>
+          <small id="pdfDropzoneSub">Hỗ trợ mọi đề thi PDF (KHDL, Tư tưởng HCM, Kinh tế...) — mở thẳng không cần đổi sang JSON</small>
+        </div>
+
+        <div style="display:flex; gap:6px; align-items:center; margin-bottom:12px;">
+          <input type="text" id="pdfUrlInput" class="search-input" style="flex:1; max-width:none; padding:6px 10px; font-size:12.5px;" placeholder="Hoặc dán đường link file .pdf trực tiếp (tùy chọn)..." />
+          <button type="button" class="btn btn-outline btn-sm" id="pdfUrlLoadBtn" style="white-space:nowrap;">🔗 Tải từ link</button>
+        </div>
+
+        <div class="form-grid-3">
+          <div class="form-field">
+            <label for="pdfExamTitleInput">Tên môn thi / Đề thi</label>
+            <input type="text" id="pdfExamTitleInput" value="Đề thi trắc nghiệm PDF" placeholder="VD: Khoa học dữ liệu - Đề 27" />
+          </div>
+          <div class="form-field">
+            <label for="pdfQuestionCountInput">Số câu hỏi</label>
+            <input type="number" id="pdfQuestionCountInput" value="40" min="1" max="200" />
+          </div>
+          <div class="form-field">
+            <label for="pdfDurationInput">Thời gian (phút)</label>
+            <input type="number" id="pdfDurationInput" value="60" min="1" max="300" />
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+          <label for="pdfAnswerKeyInput" style="font-size:12.5px; font-weight:800; color:var(--primary-dark);">
+            🔑 Đáp án đúng để máy tự chấm điểm &amp; vẽ biểu đồ tròn (tùy chọn):
+          </label>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-soft btn-sm" id="pdfScanAutoBtn" style="font-size:11.5px; padding:3px 9px;">✨ Quét số câu &amp; đáp án từ PDF</button>
+            <label class="btn btn-outline btn-sm" style="font-size:11.5px; padding:3px 9px; cursor:pointer;">
+              📑 Đính kèm PDF đáp án
+              <input type="file" id="pdfAnswerFileInput" accept="application/pdf,.pdf" style="display:none;" />
+            </label>
+          </div>
+        </div>
+
+        <textarea id="pdfAnswerKeyInput" class="json-textarea" rows="4" placeholder="Có thể bỏ trống rồi dán sau khi nộp bài. Hỗ trợ mọi kiểu dán:
+• Chuỗi liền: ACAAADAACA...
+• Đánh số: 1A 2C 3A 4A... hoặc 1. A, 2. C
+• Hoặc copy nguyên BẢNG ĐÁP ÁN nhiều cột từ PDF dán vào đây"></textarea>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-top:6px; gap:8px; flex-wrap:wrap; font-size:12px;">
+          <span id="pdfAnswerKeyStatus" style="font-weight:700; color:var(--text-muted);">Chưa nhập đáp án (có thể chấm sau khi nộp)</span>
+          <span id="pdfAnswerFileBadge" style="font-weight:700; color:var(--primary);"></span>
+        </div>
+
+        <div class="form-alert" id="pdfModalAlert"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline btn-sm" id="pdfModalCancelBtn">Hủy</button>
+        <button type="button" class="btn btn-primary" id="startPdfExamConfirmBtn">🚀 Vào phòng thi PSC OTS ngay</button>
+      </div>
+    </div>
   </div>
 
   <!-- =========================================================================
@@ -4701,6 +5108,8 @@ CẤU TRÚC JSON CHUẨN:
         localBadge: "Lưu ngay trên máy bạn",
         softMode: "Mint tối",
         loadExamBtn: "Tải đề mới",
+        pdfExamNav: "Thi từ PDF",
+        startPdfExamBtn: "Đăng file PDF thi ngay",
         courseBadge: "Khoa học dữ liệu trong Kinh tế và Kinh doanh",
         welcomeDesc: "Luyện tập từng chương có giải thích tức thì hoặc vào phòng thi thử chuẩn OTS Client 60 phút để kiểm tra tốc độ và kiến thức.",
         kpiExams: "Mã đề thi",
@@ -4741,6 +5150,8 @@ CẤU TRÚC JSON CHUẨN:
         localBadge: "Saved locally on device",
         softMode: "Dark Mint",
         loadExamBtn: "Load Exam",
+        pdfExamNav: "PDF Exam",
+        startPdfExamBtn: "Upload PDF Exam",
         courseBadge: "Data Science in Economics & Business",
         welcomeDesc: "Practice chapter-by-chapter with instant explanations or take a 60-minute OTS Client simulated exam.",
         kpiExams: "Exam Sets",
@@ -4825,8 +5236,23 @@ CẤU TRÚC JSON CHUẨN:
         filter: "all"
       },
       // OTS Exam Room State
+      pdfDraft: {
+        file: null,
+        blobUrl: null,
+        answerFile: null,
+        answerBlobUrl: null,
+        pdfDoc: null
+      },
       ots: {
         active: false,
+        isPdfMode: false,
+        pdfUrl: null,
+        pdfAnswerUrl: null,
+        pdfDoc: null,
+        pdfFileName: "",
+        pdfViewMode: "exam", // "exam" | "native" | "stats" | "keytable" | "answerpdf"
+        hasAnswerKey: true,
+        autoNext: false,
         returnScreen: "dashboard",
         reviewRecord: null,
         exam: DEFAULT_EXAM,
@@ -5723,36 +6149,42 @@ CẤU TRÚC JSON CHUẨN:
        ========================================================================= */
     function enterOtsRoom(exam, returnScreen = "dashboard") {
       app.ots.active = true;
+      app.ots.isPdfMode = false;
+      app.ots.hasAnswerKey = true;
       app.ots.returnScreen = returnScreen;
       app.ots.reviewRecord = null;
       document.body.classList.add("ots-active");
       document.getElementById("portalShell").classList.add("hidden");
       document.getElementById("otsRoom").classList.add("active");
-      loadOtsExam(exam);
+      loadOtsExam(exam, false, false);
     }
 
     function openOtsReview(rec) {
       const exam = rec.examSnapshot || getAllExams().find((e) => e.id === rec.examId) || DEFAULT_EXAM;
       app.ots.active = true;
+      app.ots.isPdfMode = false;
+      app.ots.hasAnswerKey = true;
       app.ots.returnScreen = app.screen || "leaderboard";
       app.ots.reviewRecord = rec;
       document.body.classList.add("ots-active");
       document.getElementById("portalShell").classList.add("hidden");
       document.getElementById("otsRoom").classList.add("active");
 
-      loadOtsExam(exam, true);
+      loadOtsExam(exam, true, false);
       app.ots.answers = { ...(rec.answers || {}) };
       app.ots.flags = new Set(rec.flags || []);
       app.ots.submitted = true;
       app.ots.remainSec = Math.max(0, app.ots.totalSec - (rec.durationSec || 0));
 
-      // Reflect chosen radio buttons before locking & grading
+      // Reflect chosen radio buttons & grid badges before locking & grading
       exam.questions.forEach((q) => {
         const chosen = app.ots.answers[q.id];
         if (chosen) {
           const card = document.getElementById(`ots-card-${q.id}`);
           const inp = card?.querySelector(`input[value="${chosen}"]`);
           if (inp) inp.checked = true;
+          const cell = document.getElementById(`ots-cell-${q.id}`);
+          if (cell) cell.innerHTML = `${q.id}<span class="q-cell-choice">${chosen}</span>`;
         }
         const fBtn = document.getElementById(`ots-flag-${q.id}`);
         if (fBtn && app.ots.flags.has(q.id)) {
@@ -5784,7 +6216,7 @@ CẤU TRÚC JSON CHUẨN:
       switchPortalScreen(backTarget);
     }
 
-    function loadOtsExam(exam, isReviewInit = false) {
+    function loadOtsExam(exam, isReviewInit = false, isPdfMode = Boolean(exam && exam.isPdf)) {
       stopOtsTimer();
       app.ots.exam = exam;
       app.ots.idx = 0;
@@ -5827,7 +6259,28 @@ CẤU TRÚC JSON CHUẨN:
         <span><i class="legend-dot" style="background: #FFF3E0; border: 2px solid #F57C00;"></i>Cờ</span>
       `;
 
-      renderOtsQuestions();
+      app.ots.isPdfMode = isPdfMode;
+      document.getElementById("otsPiePanel").classList.remove("visible");
+      document.getElementById("otsPdfKeyTableWrap").classList.remove("visible");
+      document.getElementById("otsPdfCanvasStage").classList.remove("visible");
+      document.getElementById("otsPdfIframe").classList.remove("visible");
+      document.getElementById("pdfTabStatsBtn").style.display = "none";
+      document.getElementById("pdfTabKeyBtn").style.display = "none";
+      document.getElementById("pdfTabAnsPdfBtn").style.display = "none";
+
+      if (isPdfMode) {
+        document.getElementById("otsQuestionsContainer").style.display = "none";
+        document.querySelector(".paper-header").style.display = "none";
+        document.getElementById("otsPdfToolbar").classList.add("visible");
+        document.getElementById("otsPdfFileBadge").textContent = `📄 ${app.ots.pdfFileName || exam.title} (${exam.questions.length} câu)`;
+        switchPdfView("exam");
+      } else {
+        document.getElementById("otsQuestionsContainer").style.display = "";
+        document.querySelector(".paper-header").style.display = "";
+        document.getElementById("otsPdfToolbar").classList.remove("visible");
+        renderOtsQuestions();
+      }
+
       renderOtsGrid();
       syncOtsSidebar();
       updateOtsStats();
@@ -5934,6 +6387,11 @@ CẤU TRÚC JSON CHUẨN:
       updateOtsQuestionVisual(qid);
       syncOtsSidebar();
       updateOtsStats();
+      if (app.ots.autoNext && app.ots.idx < app.ots.exam.questions.length - 1) {
+        setTimeout(() => {
+          if (!app.ots.submitted && app.ots.active) setOtsQuestion(app.ots.idx + 1, !app.ots.isPdfMode);
+        }, 120);
+      }
     }
 
     function clearOtsAnswer(qid) {
@@ -5975,6 +6433,7 @@ CẤU TRÚC JSON CHUẨN:
         cell.classList.toggle("answered", Boolean(chosen));
         cell.classList.toggle("unanswered", !chosen);
         cell.classList.toggle("flagged", flagged);
+        cell.innerHTML = chosen ? `${qid}<span class="q-cell-choice">${chosen}</span>` : `${qid}`;
       }
     }
 
@@ -5988,8 +6447,9 @@ CẤU TRÚC JSON CHUẨN:
       document.getElementById("otsPrevQ").disabled = app.ots.idx === 0;
       document.getElementById("otsNextQ").disabled = app.ots.idx === qs.length - 1;
 
+      const hasKey = !app.ots.isPdfMode || app.ots.hasAnswerKey;
       const st = document.getElementById("otsCurState");
-      if (app.ots.submitted) {
+      if (app.ots.submitted && hasKey) {
         const ok = chosen === q.answer;
         st.textContent = ok ? "✓ Đúng" : (chosen ? "✗ Sai" : "✗ Chưa chọn");
         st.style.color = ok ? "var(--success)" : "var(--danger)";
@@ -6005,9 +6465,9 @@ CẤU TRÚC JSON CHUẨN:
         radio.checked = isSel;
         radio.disabled = app.ots.submitted;
         tile.classList.toggle("disabled", app.ots.submitted);
-        tile.classList.toggle("selected", isSel && !app.ots.submitted);
+        tile.classList.toggle("selected", isSel && (!app.ots.submitted || !hasKey));
         tile.classList.remove("result-correct", "result-wrong");
-        if (app.ots.submitted) {
+        if (app.ots.submitted && hasKey) {
           if (opt === q.answer) tile.classList.add("result-correct");
           else if (isSel) tile.classList.add("result-wrong");
         }
@@ -6029,7 +6489,8 @@ CẤU TRÚC JSON CHUẨN:
     function updateOtsStats() {
       const qs = app.ots.exam.questions;
       const bar = document.getElementById("otsStatsBar");
-      if (!app.ots.submitted) {
+      const hasKey = !app.ots.isPdfMode || app.ots.hasAnswerKey;
+      if (!app.ots.submitted || !hasKey) {
         const done = Object.keys(app.ots.answers).length;
         bar.innerHTML = `
           <span style="color:var(--success);">Đã làm: <strong>${done}</strong></span>
@@ -6146,20 +6607,47 @@ CẤU TRÚC JSON CHUẨN:
         }
       });
 
-      const score = qs.length > 0 ? (okCount / qs.length) * 10 : 0;
+      const hasKey = !app.ots.isPdfMode || app.ots.hasAnswerKey;
+      const score = (hasKey && qs.length > 0) ? (okCount / qs.length) * 10 : 0;
       const scoreStr = score.toFixed(2);
+
+      // Update grid cell colors properly if PDF has no key yet
+      if (app.ots.isPdfMode && !hasKey) {
+        qs.forEach((q) => {
+          const cell = document.getElementById(`ots-cell-${q.id}`);
+          const chosen = app.ots.answers[q.id];
+          if (cell) {
+            cell.classList.remove("graded-correct", "graded-wrong");
+            cell.classList.toggle("answered", Boolean(chosen));
+            cell.classList.toggle("unanswered", !chosen);
+          }
+        });
+      }
 
       const sBox = document.getElementById("otsScoreBox");
       sBox.classList.add("graded");
-      sBox.classList.toggle("low", score < 5);
-      document.getElementById("otsScoreVal").textContent = `${scoreStr} / 10`;
+      sBox.classList.toggle("low", hasKey && score < 5);
+      document.getElementById("otsScoreVal").textContent = hasKey ? `${scoreStr} / 10` : "Chờ Đ/A";
       document.getElementById("otsSubmitBtn").style.display = "none";
       document.getElementById("otsRetryBtn").style.display = "";
       document.getElementById("otsTimerState").textContent = reviewRecord ? "Xem lại" : (autoTimeout ? "Hết giờ" : "Đã nộp");
 
-      document.getElementById("otsLegend").innerHTML = `
+      renderOtsPiePanel({ okCount, wrongCount, skipCount, total: qs.length, scoreStr, hasKey });
+      if (app.ots.isPdfMode) {
+        document.getElementById("otsResultBanner").classList.remove("visible");
+        document.getElementById("pdfTabStatsBtn").style.display = "inline-block";
+        document.getElementById("pdfTabKeyBtn").style.display = "inline-block";
+        if (app.ots.pdfAnswerUrl) document.getElementById("pdfTabAnsPdfBtn").style.display = "inline-block";
+        switchPdfView("stats");
+      }
+
+      document.getElementById("otsLegend").innerHTML = hasKey ? `
         <span><i class="legend-dot" style="background: #2E7D32;"></i>Đúng</span>
         <span><i class="legend-dot" style="background: #D32F2F;"></i>Sai / Trống</span>
+        <span><i class="legend-dot" style="background: #FFF3E0; border: 2px solid #F57C00;"></i>Cờ</span>
+      ` : `
+        <span><i class="legend-dot" style="background: #43A047;"></i>Đã làm</span>
+        <span><i class="legend-dot" style="background: #EF5350;"></i>Chưa làm</span>
         <span><i class="legend-dot" style="background: #FFF3E0; border: 2px solid #F57C00;"></i>Cờ</span>
       `;
 
@@ -6172,7 +6660,7 @@ CẤU TRÚC JSON CHUẨN:
         ribbon.classList.remove("visible");
       }
 
-      document.getElementById("otsResultBanner").classList.add("visible");
+      if (!app.ots.isPdfMode) document.getElementById("otsResultBanner").classList.add("visible");
       document.getElementById("otsBannerScore").textContent = `${scoreStr} / 10`;
       document.getElementById("otsBannerRatio").textContent = `(${okCount} / ${qs.length} câu đúng)`;
       document.getElementById("otsBannerMetrics").innerHTML = `
@@ -6199,6 +6687,12 @@ CẤU TRÚC JSON CHUẨN:
 
       // Save full attempt snapshot to Leaderboard / History & update Streak
       const qs = app.ots.exam.questions;
+      const shouldRecordScore = !app.ots.isPdfMode || app.ots.hasAnswerKey;
+      if (!shouldRecordScore) {
+        recordStudyActivity(Math.max(1, okCount + wrongCount));
+        showToast("Đã nộp bài PDF! Dán bảng đáp án để chấm điểm thang 10 ngay.");
+        return;
+      }
       app.history.unshift({
         id: `mock-${Date.now()}`,
         mode: "mock",
@@ -6252,12 +6746,396 @@ CẤU TRÚC JSON CHUẨN:
       });
     }
 
+    /* =========================================================================
+       11B. CHẾ ĐỘ THI TRỰC TIẾP TỪ FILE PDF (PDF.JS + BẢNG CHỌN ABCD + PIE CHART PSC OTS)
+       ========================================================================= */
+    let pdfJsLoadPromise = null;
+    function ensurePdfJs() {
+      if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+      if (pdfJsLoadPromise) return pdfJsLoadPromise;
+      pdfJsLoadPromise = new Promise((resolve) => {
+        const script = document.createElement("script");
+        script.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+        script.async = true;
+        const timer = setTimeout(() => resolve(null), 6500);
+        script.onload = () => {
+          clearTimeout(timer);
+          if (window.pdfjsLib) {
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+              "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+            resolve(window.pdfjsLib);
+          } else {
+            resolve(null);
+          }
+        };
+        script.onerror = () => {
+          clearTimeout(timer);
+          resolve(null);
+        };
+        document.head.appendChild(script);
+      });
+      return pdfJsLoadPromise;
+    }
+
+    function parseAnswerKey(rawText, totalCount) {
+      const map = {};
+      const text = String(rawText || "").trim();
+      if (!text) return map;
+
+      // Pass 1: Match numbered pairs like "1A", "1 A", "1. A", "Câu 1: A", "12) C", multi-column tables "1 A 8 A 15 D"
+      const pairRegex = /(?:^|[\s,;|])(?:câu\s*)?(\d{1,3})\s*[:.\-)]?\s*([ABCD])(?=$|[\s,;|.])/gi;
+      let match;
+      let pairCount = 0;
+      while ((match = pairRegex.exec(text)) !== null) {
+        const num = Number(match[1]);
+        const ans = match[2].toUpperCase();
+        if (num >= 1 && num <= Math.max(totalCount, 300)) {
+          map[num] = ans;
+          pairCount++;
+        }
+      }
+      if (pairCount >= 2) return map;
+
+      // Pass 2: Plain sequence of A/B/C/D tokens (e.g. "ACAAADAACA..." or "A C A A A D")
+      const cleanLetters = text.toUpperCase().replace(/[^ABCD]/g, "");
+      for (let i = 0; i < cleanLetters.length && i < Math.max(totalCount, 300); i++) {
+        map[i + 1] = cleanLetters[i];
+      }
+      return map;
+    }
+
+    function updatePdfKeyPreviewStatus() {
+      const total = Math.max(1, Number(document.getElementById("pdfQuestionCountInput").value || 40));
+      const keyMap = parseAnswerKey(document.getElementById("pdfAnswerKeyInput").value, total);
+      const count = Object.keys(keyMap).filter((k) => Number(k) <= total).length;
+      const statusEl = document.getElementById("pdfAnswerKeyStatus");
+      if (count === 0) {
+        statusEl.textContent = "Chưa nhập đáp án (có thể dán chấm sau khi nộp)";
+        statusEl.style.color = "var(--text-muted)";
+      } else {
+        statusEl.textContent = `✓ Đã nhận diện ${count} / ${total} đáp án đúng`;
+        statusEl.style.color = count >= total ? "var(--success)" : "var(--warning)";
+      }
+    }
+
+    async function scanPdfForQuestionsAndAnswers(file) {
+      const pdfjs = await ensurePdfJs();
+      if (!pdfjs) return null;
+      const buf = await file.arrayBuffer();
+      const doc = await pdfjs.getDocument({ data: buf }).promise;
+      let fullText = "";
+      for (let pageNum = 1; pageNum <= doc.numPages; pageNum++) {
+        const page = await doc.getPage(pageNum);
+        const tc = await page.getTextContent();
+        fullText += "\n" + tc.items.map((it) => it.str).join(" ");
+      }
+
+      // Detect max question number from "Câu 1:", "Câu 42:"
+      let maxQ = 0;
+      const qRx = /câu\s+(\d{1,3})\s*[:.]/gi;
+      let m;
+      while ((m = qRx.exec(fullText)) !== null) {
+        const n = Number(m[1]);
+        if (n > maxQ && n <= 200) maxQ = n;
+      }
+
+      // Pass A: Detect answer table section if present ("BẢNG ĐÁP ÁN")
+      let keyText = "";
+      const keyIdx = fullText.search(/bảng\s+đáp\s+án/i);
+      if (keyIdx !== -1) {
+        const tail = fullText.slice(keyIdx);
+        const parsed = parseAnswerKey(tail, maxQ || 100);
+        if (Object.keys(parsed).length >= 5) {
+          const orderedNums = Object.keys(parsed).map(Number).sort((a, b) => a - b);
+          if (orderedNums[orderedNums.length - 1] > maxQ) maxQ = orderedNums[orderedNums.length - 1];
+          keyText = orderedNums.map((n) => `${n}.${parsed[n]}`).join(" ");
+        }
+      }
+
+      // Pass B: Detailed answer PDF fallback ("Câu 1 ... Đáp án đúng: A" or "Câu 1: ... -> A")
+      if (!keyText) {
+        const detailMap = {};
+        const blocks = fullText.split(/(?=câu\s+\d{1,3}\s*[:.])/i);
+        blocks.forEach((blk) => {
+          const nm = blk.match(/^câu\s+(\d{1,3})\s*[:.]/i);
+          if (!nm) return;
+          const qNum = Number(nm[1]);
+          const am = blk.match(/đáp\s+án(?:\s+đúng)?\s*[:\-]?\s*([ABCD])(?=$|[\s,.;)])/i);
+          if (am && qNum >= 1 && qNum <= 200) detailMap[qNum] = am[1].toUpperCase();
+        });
+        const orderedNums = Object.keys(detailMap).map(Number).sort((a, b) => a - b);
+        if (orderedNums.length >= 3) {
+          if (orderedNums[orderedNums.length - 1] > maxQ) maxQ = orderedNums[orderedNums.length - 1];
+          keyText = orderedNums.map((n) => `${n}.${detailMap[n]}`).join(" ");
+        }
+      }
+      return { doc, numPages: doc.numPages, maxQ, keyText };
+    }
+
+    function openPdfExamModal() {
+      document.getElementById("pdfModalAlert").className = "form-alert";
+      document.getElementById("pdfModalAlert").textContent = "";
+      updatePdfKeyPreviewStatus();
+      document.getElementById("pdfExamModal").classList.add("open");
+    }
+
+    function closePdfExamModal() {
+      document.getElementById("pdfExamModal").classList.remove("open");
+    }
+
+    function buildPscPieChartSvg(greenPct, redPct, greenLabel, redLabel) {
+      const g = Math.max(0, Math.min(100, greenPct));
+      const r = Math.max(0, Math.min(100, redPct));
+      const cx = 260, cy = 165, rad = 132;
+      let shapes = "";
+
+      if (g >= 99.9) {
+        shapes = `<circle cx="${cx}" cy="${cy}" r="${rad}" fill="#8BC34A" stroke="#FFFFFF" stroke-width="1.5" />`;
+      } else if (g <= 0.1) {
+        shapes = `<circle cx="${cx}" cy="${cy}" r="${rad}" fill="#C62828" stroke="#FFFFFF" stroke-width="1.5" />`;
+      } else {
+        // Place red slice cleanly centered on the right (3 o'clock) just like the PSC OTS photo!
+        const redAngle = (r / 100) * 2 * Math.PI;
+        const startA = -redAngle / 2;
+        const endA = redAngle / 2;
+        const x1 = cx + rad * Math.cos(startA);
+        const y1 = cy + rad * Math.sin(startA);
+        const x2 = cx + rad * Math.cos(endA);
+        const y2 = cy + rad * Math.sin(endA);
+        const largeRed = redAngle > Math.PI ? 1 : 0;
+        const largeGreen = (2 * Math.PI - redAngle) > Math.PI ? 1 : 0;
+
+        shapes = `
+          <path d="M ${cx} ${cy} L ${x2.toFixed(2)} ${y2.toFixed(2)} A ${rad} ${rad} 0 ${largeGreen} 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z"
+                fill="#8BC34A" stroke="#FFFFFF" stroke-width="1.5" />
+          <path d="M ${cx} ${cy} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${rad} ${rad} 0 ${largeRed} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z"
+                fill="#C62828" stroke="#FFFFFF" stroke-width="1.5" />
+        `;
+      }
+
+      const callouts = `
+        ${g > 0 ? `
+          <line x1="${cx - rad}" y1="${cy}" x2="${cx - rad - 34}" y2="${cy}" stroke="#64748B" stroke-width="1.2" />
+          <rect x="${cx - rad - 84}" y="${cy - 13}" width="50" height="26" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1" />
+          <text x="${cx - rad - 59}" y="${cy + 4}" text-anchor="middle" font-size="12" font-weight="800" fill="#15803D">${Math.round(g)}%</text>
+          <text x="${cx - rad - 59}" y="${cy + 27}" text-anchor="middle" font-size="11" font-weight="700" fill="#15803D">${escapeHtml(greenLabel)}</text>
+        ` : ""}
+        ${r > 0 ? `
+          <line x1="${cx + rad}" y1="${cy}" x2="${cx + rad + 34}" y2="${cy}" stroke="#64748B" stroke-width="1.2" />
+          <rect x="${cx + rad + 34}" y="${cy - 13}" width="50" height="26" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1" />
+          <text x="${cx + rad + 59}" y="${cy + 4}" text-anchor="middle" font-size="12" font-weight="800" fill="#B91C1C">${Math.round(r)}%</text>
+          <text x="${cx + rad + 59}" y="${cy + 27}" text-anchor="middle" font-size="11" font-weight="700" fill="#B91C1C">${escapeHtml(redLabel)}</text>
+        ` : ""}
+      `;
+
+      return `<svg viewBox="0 0 520 330" style="width:100%; height:auto; display:block;" role="img" aria-label="Biểu đồ thống kê bài làm">${shapes}${callouts}</svg>`;
+    }
+
+    function renderOtsPiePanel({ okCount, wrongCount, skipCount, total, scoreStr, hasKey }) {
+      const answered = okCount + wrongCount;
+      const svgWrap = document.getElementById("otsPieSvgWrap");
+      const msgEl = document.getElementById("otsPieFinishMsg");
+      const subEl = document.getElementById("otsPieSubText");
+      const lateBox = document.getElementById("otsLateKeyBox");
+
+      if (hasKey) {
+        const greenPct = total > 0 ? (okCount / total) * 100 : 0;
+        const redPct = 100 - greenPct;
+        svgWrap.innerHTML = buildPscPieChartSvg(greenPct, redPct, "Đúng", "Sai/Trống");
+        msgEl.textContent = `Bạn đã hoàn tất nộp bài thi. Điểm số bạn đạt được là: ${scoreStr}`;
+        subEl.textContent = `Đúng: ${okCount}/${total} câu (${greenPct.toFixed(1)}%) • Sai: ${wrongCount} • Bỏ trống: ${skipCount}`;
+        lateBox.style.display = "none";
+      } else {
+        const donePct = total > 0 ? (answered / total) * 100 : 0;
+        const todoPct = 100 - donePct;
+        svgWrap.innerHTML = buildPscPieChartSvg(donePct, todoPct, "Đã làm", "Chưa làm");
+        msgEl.textContent = `Bạn đã hoàn tất nộp bài thi PDF (${answered}/${total} câu đã chọn).`;
+        subEl.textContent = "Dán chuỗi hoặc bảng đáp án bên dưới để máy tự động chấm điểm thang 10 ngay!";
+        lateBox.style.display = "block";
+      }
+    }
+
+    function renderPdfKeyComparisonGrid() {
+      const grid = document.getElementById("otsPdfKeyGrid");
+      const qs = app.ots.exam.questions;
+      const ok = qs.filter((q) => q.answer && app.ots.answers[q.id] === q.answer).length;
+      document.getElementById("otsPdfKeySummaryBadge").textContent =
+        app.ots.hasAnswerKey ? `Đúng ${ok} / ${qs.length}` : `Đã chọn ${Object.keys(app.ots.answers).length} / ${qs.length}`;
+
+      grid.innerHTML = qs.map((q) => {
+        const chosen = app.ots.answers[q.id] || "—";
+        const ans = q.answer || "?";
+        let cls = "pdf-key-item";
+        let icon = "";
+        if (app.ots.hasAnswerKey && q.answer) {
+          const isOk = chosen === ans;
+          cls += isOk ? " ok" : " err";
+          icon = isOk ? "✓" : "✗";
+        }
+        return `
+          <div class="${cls}">
+            <span>Câu ${q.id}</span>
+            <span>Chọn: <strong>${chosen}</strong> ${app.ots.hasAnswerKey ? `| Đ/A: <strong>${ans}</strong> ${icon}` : ""}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    let pdfRenderToken = 0;
+    async function renderPdfPagesToCanvas() {
+      const stage = document.getElementById("otsPdfCanvasStage");
+      const iframe = document.getElementById("otsPdfIframe");
+      const doc = app.ots.pdfDoc;
+      if (!doc) {
+        stage.classList.remove("visible");
+        iframe.src = app.ots.pdfUrl || "";
+        iframe.classList.add("visible");
+        return;
+      }
+
+      const myToken = ++pdfRenderToken;
+      stage.innerHTML = `<div class="empty-state">Đang hiển thị ${doc.numPages} trang đề thi PDF...</div>`;
+      stage.classList.add("visible");
+      iframe.classList.remove("visible");
+
+      const viewportWidth = Math.max(360, (document.getElementById("otsPaperViewport").clientWidth || 960) - 64);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const frag = document.createDocumentFragment();
+
+      for (let i = 1; i <= doc.numPages; i++) {
+        if (myToken !== pdfRenderToken) return;
+        const page = await doc.getPage(i);
+        const baseVp = page.getViewport({ scale: 1 });
+        const fitScale = (viewportWidth / baseVp.width) * app.ots.zoom;
+        const cssVp = page.getViewport({ scale: fitScale });
+        const renderVp = page.getViewport({ scale: fitScale * dpr });
+
+        const wrap = document.createElement("div");
+        wrap.className = "pdf-page-wrap";
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.floor(renderVp.width);
+        canvas.height = Math.floor(renderVp.height);
+        canvas.style.width = `${Math.floor(cssVp.width)}px`;
+        canvas.style.height = `${Math.floor(cssVp.height)}px`;
+
+        const ctx = canvas.getContext("2d");
+        await page.render({ canvasContext: ctx, viewport: renderVp }).promise;
+        if (myToken !== pdfRenderToken) return;
+
+        wrap.appendChild(canvas);
+        const badge = document.createElement("div");
+        badge.className = "pdf-page-badge";
+        badge.textContent = `Trang ${i} / ${doc.numPages}`;
+        wrap.appendChild(badge);
+        frag.appendChild(wrap);
+      }
+
+      if (myToken !== pdfRenderToken) return;
+      stage.innerHTML = "";
+      stage.appendChild(frag);
+    }
+
+    function switchPdfView(viewName) {
+      app.ots.pdfViewMode = viewName;
+      document.querySelectorAll("#otsPdfViewTabs .filter-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.pdfview === viewName);
+      });
+
+      const canvasStage = document.getElementById("otsPdfCanvasStage");
+      const iframe = document.getElementById("otsPdfIframe");
+      const piePanel = document.getElementById("otsPiePanel");
+      const keyWrap = document.getElementById("otsPdfKeyTableWrap");
+
+      canvasStage.classList.remove("visible");
+      iframe.classList.remove("visible");
+      piePanel.classList.remove("visible");
+      keyWrap.classList.remove("visible");
+
+      if (viewName === "exam") {
+        if (app.ots.pdfDoc) renderPdfPagesToCanvas();
+        else {
+          iframe.src = app.ots.pdfUrl || "";
+          iframe.classList.add("visible");
+        }
+      } else if (viewName === "native") {
+        iframe.src = app.ots.pdfUrl || "";
+        iframe.classList.add("visible");
+      } else if (viewName === "answerpdf") {
+        iframe.src = app.ots.pdfAnswerUrl || "";
+        iframe.classList.add("visible");
+      } else if (viewName === "stats") {
+        piePanel.classList.add("visible");
+      } else if (viewName === "keytable") {
+        renderPdfKeyComparisonGrid();
+        keyWrap.classList.add("visible");
+      }
+    }
+
+    function startPdfExamFromModal() {
+      const alertEl = document.getElementById("pdfModalAlert");
+      alertEl.className = "form-alert";
+      if (!app.pdfDraft.file || !app.pdfDraft.blobUrl) {
+        alertEl.className = "form-alert error";
+        alertEl.textContent = "Vui lòng chọn 1 file PDF đề thi trước khi bắt đầu.";
+        return;
+      }
+
+      const title = document.getElementById("pdfExamTitleInput").value.trim() || app.pdfDraft.file.name.replace(/\.pdf$/i, "");
+      const qCount = Math.min(200, Math.max(1, Number(document.getElementById("pdfQuestionCountInput").value || 40)));
+      const duration = Math.min(300, Math.max(1, Number(document.getElementById("pdfDurationInput").value || 60)));
+      const keyMap = parseAnswerKey(document.getElementById("pdfAnswerKeyInput").value, qCount);
+      const hasKey = Object.keys(keyMap).some((k) => Number(k) <= qCount);
+
+      const questions = Array.from({ length: qCount }, (_, i) => ({
+        id: i + 1,
+        chapter: 1,
+        question: `Câu ${i + 1} (Xem nội dung trên file PDF)`,
+        options: { A: "Phương án A", B: "Phương án B", C: "Phương án C", D: "Phương án D" },
+        answer: keyMap[i + 1] || "",
+        explanation: keyMap[i + 1] ? `Đáp án đúng theo bảng đáp án: ${keyMap[i + 1]}` : "Chưa nhập đáp án."
+      }));
+
+      const pdfExamObj = {
+        id: `pdf-${Date.now()}`,
+        isPdf: true,
+        title: title.toUpperCase(),
+        subject: title,
+        examCode: "PDF",
+        durationMinutes: duration,
+        note: "Không được sử dụng tài liệu",
+        questions
+      };
+
+      closePdfExamModal();
+
+      app.ots.active = true;
+      app.ots.isPdfMode = true;
+      app.ots.pdfUrl = app.pdfDraft.blobUrl;
+      app.ots.pdfAnswerUrl = app.pdfDraft.answerBlobUrl || null;
+      app.ots.pdfDoc = app.pdfDraft.pdfDoc || null;
+      app.ots.pdfFileName = app.pdfDraft.file.name;
+      app.ots.hasAnswerKey = hasKey;
+      app.ots.returnScreen = app.screen === "leaderboard" ? "leaderboard" : "dashboard";
+      app.ots.reviewRecord = null;
+      app.ots.autoNext = true;
+      document.getElementById("otsAutoNextCheckbox").checked = true;
+
+      document.body.classList.add("ots-active");
+      document.getElementById("portalShell").classList.add("hidden");
+      document.getElementById("otsRoom").classList.add("active");
+      loadOtsExam(pdfExamObj, false, true);
+      showToast(`📄 Đã mở đề PDF "${app.pdfDraft.file.name}" (${qCount} câu)! Chọn A/B/C/D ở cột trái.`);
+    }
+
     function setOtsZoom(z) {
       app.ots.zoom = Math.min(2.4, Math.max(0.75, Math.round(z * 100) / 100));
       app.prefs.otsZoom = app.ots.zoom;
       lsSet(STORAGE.PREFS, app.prefs);
       document.getElementById("otsExamPaper").style.setProperty("--zoom", app.ots.zoom);
       document.getElementById("otsZoomReset").textContent = `${Math.round(app.ots.zoom * 100)}%`;
+      if (app.ots.active && app.ots.isPdfMode && app.ots.pdfViewMode === "exam" && app.ots.pdfDoc) {
+        renderPdfPagesToCanvas();
+      }
     }
 
     function setPracticeZoom(z) {
@@ -6739,6 +7617,222 @@ CẤU TRÚC JSON CHUẨN:
       // OTS Review Ribbon Back Button
       document.getElementById("otsReviewBackBtn").addEventListener("click", exitOtsRoom);
 
+      // PDF Exam Modal & Upload Handlers
+      document.getElementById("portalPdfExamBtn").addEventListener("click", openPdfExamModal);
+      document.getElementById("dashPdfExamBtn").addEventListener("click", openPdfExamModal);
+      document.getElementById("otsPdfBtn").addEventListener("click", openPdfExamModal);
+      document.getElementById("pdfModalCloseBtn").addEventListener("click", closePdfExamModal);
+      document.getElementById("pdfModalCancelBtn").addEventListener("click", closePdfExamModal);
+      document.getElementById("pdfExamModal").addEventListener("click", (e) => {
+        if (e.target.id === "pdfExamModal") closePdfExamModal();
+      });
+
+      const pdfDz = document.getElementById("pdfDropzone");
+      const pdfInp = document.getElementById("pdfExamFileInput");
+      pdfDz.addEventListener("click", () => pdfInp.click());
+
+      const handlePdfFileSelected = async (file) => {
+        if (!file || (!file.name.toLowerCase().endsWith(".pdf") && file.type !== "application/pdf")) {
+          const al = document.getElementById("pdfModalAlert");
+          al.className = "form-alert error";
+          al.textContent = "Vui lòng chọn đúng tệp định dạng .pdf";
+          return;
+        }
+        if (app.pdfDraft.blobUrl) URL.revokeObjectURL(app.pdfDraft.blobUrl);
+        app.pdfDraft.file = file;
+        app.pdfDraft.blobUrl = URL.createObjectURL(file);
+        app.pdfDraft.pdfDoc = null;
+
+        const cleanName = file.name.replace(/\.pdf$/i, "").replace(/[_-]+/g, " ").trim();
+        document.getElementById("pdfExamTitleInput").value = cleanName;
+        document.getElementById("pdfDropzoneText").textContent = `✅ Đã chọn: ${file.name}`;
+        document.getElementById("pdfDropzoneSub").textContent = "Đang đọc số trang & tự nhận diện câu hỏi...";
+        document.getElementById("pdfModalAlert").className = "form-alert";
+
+        try {
+          const info = await scanPdfForQuestionsAndAnswers(file);
+          if (info) {
+            app.pdfDraft.pdfDoc = info.doc;
+            document.getElementById("pdfDropzoneSub").textContent =
+              `Đã sẵn sàng (${info.numPages} trang${info.maxQ ? ` • Phát hiện ${info.maxQ} câu` : ""})`;
+            if (info.maxQ > 0) document.getElementById("pdfQuestionCountInput").value = info.maxQ;
+            if (info.keyText && !document.getElementById("pdfAnswerKeyInput").value.trim()) {
+              document.getElementById("pdfAnswerKeyInput").value = info.keyText;
+              showToast(`✨ Đã tự quét được bảng đáp án từ ${file.name}!`);
+            }
+            updatePdfKeyPreviewStatus();
+          } else {
+            document.getElementById("pdfDropzoneSub").textContent = "Sẵn sàng mở bằng trình xem PDF gốc của trình duyệt.";
+          }
+        } catch {
+          document.getElementById("pdfDropzoneSub").textContent = "Sẵn sàng mở bằng trình xem PDF gốc của trình duyệt.";
+        }
+      };
+
+      pdfInp.addEventListener("change", (e) => {
+        if (e.target.files?.[0]) { handlePdfFileSelected(e.target.files[0]); pdfInp.value = ""; }
+      });
+      pdfDz.addEventListener("dragover", (e) => { e.preventDefault(); pdfDz.classList.add("dragover"); });
+      pdfDz.addEventListener("dragleave", () => pdfDz.classList.remove("dragover"));
+      pdfDz.addEventListener("drop", (e) => {
+        e.preventDefault();
+        pdfDz.classList.remove("dragover");
+        if (e.dataTransfer.files?.[0]) handlePdfFileSelected(e.dataTransfer.files[0]);
+      });
+
+      document.getElementById("pdfUrlLoadBtn").addEventListener("click", async () => {
+        const rawUrl = document.getElementById("pdfUrlInput").value.trim();
+        const al = document.getElementById("pdfModalAlert");
+        al.className = "form-alert";
+        if (!rawUrl) {
+          al.className = "form-alert error";
+          al.textContent = "Vui lòng nhập đường link file .pdf trước khi nhấn tải.";
+          return;
+        }
+        document.getElementById("pdfDropzoneText").textContent = "⏳ Đang tải file PDF từ đường link...";
+        document.getElementById("pdfDropzoneSub").textContent = rawUrl;
+        try {
+          const res = await fetch(rawUrl);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const blob = await res.blob();
+          let fname = decodeURIComponent(rawUrl.split("?")[0].split("/").pop() || "de-thi.pdf");
+          if (!fname.toLowerCase().endsWith(".pdf")) fname += ".pdf";
+          const file = new File([blob], fname, { type: "application/pdf" });
+          await handlePdfFileSelected(file);
+        } catch (err) {
+          al.className = "form-alert error";
+          al.textContent = "Không tải được PDF từ link này (có thể do chặn CORS). Hãy tải file PDF về máy rồi kéo thả vào khung phía trên.";
+          document.getElementById("pdfDropzoneText").textContent = "📄 Nhấn để chọn file PDF đề thi từ máy tính (hoặc kéo thả vào đây)";
+        }
+      });
+
+      document.getElementById("pdfAnswerFileInput").addEventListener("change", async (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        if (app.pdfDraft.answerBlobUrl) URL.revokeObjectURL(app.pdfDraft.answerBlobUrl);
+        app.pdfDraft.answerFile = f;
+        app.pdfDraft.answerBlobUrl = URL.createObjectURL(f);
+        document.getElementById("pdfAnswerFileBadge").textContent = `📑 Đáp án: ${f.name}`;
+        try {
+          const info = await scanPdfForQuestionsAndAnswers(f);
+          if (info && info.keyText && !document.getElementById("pdfAnswerKeyInput").value.trim()) {
+            document.getElementById("pdfAnswerKeyInput").value = info.keyText;
+            updatePdfKeyPreviewStatus();
+            showToast("✨ Đã tự trích xuất bảng đáp án từ file PDF đáp án!");
+          }
+        } catch {}
+        e.target.value = "";
+      });
+
+      document.getElementById("pdfScanAutoBtn").addEventListener("click", async () => {
+        const target = app.pdfDraft.answerFile || app.pdfDraft.file;
+        if (!target) { showToast("Hãy chọn file PDF trước khi quét."); return; }
+        const info = await scanPdfForQuestionsAndAnswers(target);
+        if (!info) { showToast("Không thể tải bộ đọc PDF.js (cần kết nối mạng). Bạn vẫn có thể dán đáp án thủ công."); return; }
+        if (info.maxQ > 0) document.getElementById("pdfQuestionCountInput").value = info.maxQ;
+        if (info.keyText) {
+          document.getElementById("pdfAnswerKeyInput").value = info.keyText;
+          updatePdfKeyPreviewStatus();
+          showToast(`✨ Quét xong: ${info.maxQ} câu và bảng đáp án!`);
+        } else {
+          showToast(info.maxQ > 0 ? `Phát hiện ${info.maxQ} câu hỏi (không thấy bảng đáp án trong PDF).` : "Không tìm thấy bảng đáp án tự động — bạn hãy dán đáp án thủ công nhé.");
+        }
+      });
+
+      document.getElementById("pdfAnswerKeyInput").addEventListener("input", updatePdfKeyPreviewStatus);
+      document.getElementById("pdfQuestionCountInput").addEventListener("input", updatePdfKeyPreviewStatus);
+      document.getElementById("startPdfExamConfirmBtn").addEventListener("click", startPdfExamFromModal);
+
+      // PDF Toolbar View Tabs & Pie Chart Toggle
+      document.querySelectorAll("#otsPdfViewTabs .filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchPdfView(btn.dataset.pdfview));
+      });
+
+      document.getElementById("otsTogglePieBtn").addEventListener("click", () => {
+        const pie = document.getElementById("otsPiePanel");
+        const qBox = document.getElementById("otsQuestionsContainer");
+        const showingPie = pie.classList.toggle("visible");
+        qBox.style.display = showingPie ? "none" : "";
+        document.getElementById("otsTogglePieBtn").textContent = showingPie ? "📝 Xem chi tiết câu hỏi" : "📊 Biểu đồ thống kê";
+      });
+
+      document.getElementById("otsPieBackToDetailBtn").addEventListener("click", () => {
+        if (app.ots.isPdfMode) {
+          switchPdfView("exam");
+        } else {
+          document.getElementById("otsPiePanel").classList.remove("visible");
+          document.getElementById("otsQuestionsContainer").style.display = "";
+          document.getElementById("otsTogglePieBtn").textContent = "📊 Biểu đồ thống kê";
+        }
+      });
+
+      document.getElementById("otsPieRetryBtn").addEventListener("click", () => {
+        loadOtsExam(app.ots.exam, false, app.ots.isPdfMode);
+        showToast("Đã đặt lại bài thi!");
+      });
+
+      // Late answer key grading on PDF Stats Screen
+      document.getElementById("otsLateKeyInput").addEventListener("input", (e) => {
+        const tot = app.ots.exam.questions.length;
+        const map = parseAnswerKey(e.target.value, tot);
+        const cnt = Object.keys(map).filter((k) => Number(k) <= tot).length;
+        document.getElementById("otsLateKeyCount").textContent = cnt > 0 ? `✓ Đã nhận diện ${cnt}/${tot} đáp án` : "Nhập đáp án để tự chấm thang 10";
+      });
+
+      document.getElementById("otsApplyLateKeyBtn").addEventListener("click", () => {
+        const tot = app.ots.exam.questions.length;
+        const map = parseAnswerKey(document.getElementById("otsLateKeyInput").value, tot);
+        const cnt = Object.keys(map).filter((k) => Number(k) <= tot).length;
+        if (cnt === 0) { showToast("Chưa nhận diện được đáp án hợp lệ (A/B/C/D)."); return; }
+
+        app.ots.exam.questions.forEach((q) => {
+          if (map[q.id]) {
+            q.answer = map[q.id];
+            q.explanation = `Đáp án đúng: ${map[q.id]}`;
+          }
+        });
+        app.ots.hasAnswerKey = true;
+        const elapsedSec = Math.max(1, app.ots.totalSec - app.ots.remainSec);
+        const { okCount, wrongCount, skipCount, scoreStr } = applyOtsGradedUI({ elapsedSec, autoTimeout: false, reviewRecord: null });
+
+        app.history.unshift({
+          id: `mock-${Date.now()}`,
+          mode: "mock",
+          examId: app.ots.exam.id,
+          label: `${app.ots.exam.title} (PDF)`,
+          studentName: app.student.name,
+          studentId: app.student.id,
+          correct: okCount,
+          wrong: wrongCount,
+          skipped: skipCount,
+          total: tot,
+          score: Number(scoreStr),
+          durationSec: elapsedSec,
+          answers: { ...app.ots.answers },
+          flags: Array.from(app.ots.flags),
+          examSnapshot: { ...app.ots.exam },
+          timestamp: new Date().toLocaleString("vi-VN")
+        });
+        persistHistory();
+        showToast(`🎉 Đã chấm xong đề PDF! Điểm của bạn: ${scoreStr}/10`);
+      });
+
+      // Auto-next checkbox
+      document.getElementById("otsAutoNextCheckbox").addEventListener("change", (e) => {
+        app.ots.autoNext = e.target.checked;
+      });
+
+      // Scratchpad (Giấy nháp)
+      document.getElementById("otsScratchBtn").addEventListener("click", () => {
+        document.getElementById("otsScratchpad").classList.toggle("open");
+      });
+      document.getElementById("closeScratchBtn").addEventListener("click", () => {
+        document.getElementById("otsScratchpad").classList.remove("open");
+      });
+      document.getElementById("clearScratchBtn").addEventListener("click", () => {
+        document.getElementById("otsScratchTextarea").value = "";
+      });
+
       // Theory search
       document.getElementById("theorySearchInput").addEventListener("input", (e) => {
         app.theoryQuery = e.target.value;
@@ -6803,7 +7897,7 @@ CẤU TRÚC JSON CHUẨN:
           msg: "Toàn bộ đáp án và đồng hồ sẽ đặt lại từ đầu. Bạn muốn thi lại ngay?",
           okText: "Làm lại",
           showStats: false,
-          onOk: () => { loadOtsExam(app.ots.exam); showToast("Đã đặt lại bài thi!"); }
+          onOk: () => { loadOtsExam(app.ots.exam, false, app.ots.isPdfMode); showToast("Đã đặt lại bài thi!"); }
         });
       };
       document.getElementById("otsRetryBtn").addEventListener("click", retryOts);
@@ -6907,7 +8001,7 @@ CẤU TRÚC JSON CHUẨN:
         const tag = (e.target.tagName || "").toLowerCase();
         if (tag === "input" || tag === "textarea" || tag === "select") return;
         if (document.querySelector(".modal-backdrop.open")) {
-          if (e.key === "Escape") { closeConfirm(); closeManagerModal(); closeChapterReviewModal(); }
+          if (e.key === "Escape") { closeConfirm(); closeManagerModal(); closeChapterReviewModal(); closePdfExamModal(); }
           return;
         }
         if (!app.ots.active) return;
