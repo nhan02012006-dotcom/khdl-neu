@@ -1917,6 +1917,7 @@
       padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
+    #confirmModal { z-index: 750; }
 
     .modal-dialog {
       background: var(--bg-surface);
@@ -2610,6 +2611,7 @@
                   <div class="exam-selector-row">
                     <label for="dashExamSelect" style="font-size: 13px; font-weight: 700; color: var(--text-secondary);" data-i18n="selectExamLabel">Chọn mã đề:</label>
                     <select id="dashExamSelect" class="exam-select"></select>
+                    <button type="button" class="btn btn-danger-outline btn-sm" id="dashDeleteExamBtn" style="display: none; white-space: nowrap;" title="Xóa đề tự thêm đang chọn khỏi kho lưu trữ">🗑 Xóa đề này</button>
                   </div>
                   <div class="mock-metrics">
                     <span class="mock-metric-chip">📝 <span id="dashExamQCount">42 câu</span></span>
@@ -5550,6 +5552,8 @@ CẤU TRÚC JSON CHUẨN:
       `).join("");
 
       const activeExam = exams.find((e) => e.id === app.selectedDashExamId) || DEFAULT_EXAM;
+      const dashDelBtn = document.getElementById("dashDeleteExamBtn");
+      if (dashDelBtn) dashDelBtn.style.display = activeExam.isDefault ? "none" : "inline-flex";
       document.getElementById("kpiDuration").textContent = `${String(activeExam.durationMinutes).padStart(2, "0")}:00`;
       document.getElementById("dashExamQCount").textContent = `${activeExam.questions.length} ${app.prefs.lang === "en" ? "questions" : "câu"}`;
       document.getElementById("dashExamDuration").textContent = `${String(activeExam.durationMinutes).padStart(2, "0")}:00`;
@@ -7177,25 +7181,80 @@ CẤU TRÚC JSON CHUẨN:
       el.textContent = msg;
     }
 
+    function getExamSignature(ex) {
+      const firstQs = (ex.questions || []).slice(0, 3).map((q) => (q.question || "").trim().toLowerCase()).join("|");
+      return `${(ex.title || "").trim().toLowerCase()}::${String(ex.examCode || "").trim().toLowerCase()}::${(ex.questions || []).length}::${firstQs}`;
+    }
+
+    function countDuplicateCustomExams() {
+      const seen = new Set(DEFAULT_EXAMS.map(getExamSignature));
+      let dupes = 0;
+      app.savedExams.forEach((ex) => {
+        const sig = getExamSignature(ex);
+        if (seen.has(sig)) dupes++;
+        else seen.add(sig);
+      });
+      return dupes;
+    }
+
+    function deleteCustomExamById(id) {
+      const target = app.savedExams.find((x) => x.id === id);
+      if (!target) return;
+      openConfirm({
+        title: "Xác nhận xóa đề thi",
+        msg: `Bạn có chắc muốn xóa đề "${target.title}" (Mã ${target.examCode || "?"} • ${target.questions.length} câu) khỏi kho lưu trữ trên máy không?`,
+        okText: "🗑 Xóa đề này",
+        showStats: false,
+        onOk: () => {
+          app.savedExams = app.savedExams.filter((x) => x.id !== id);
+          lsSet(STORAGE.EXAMS, app.savedExams);
+          if (app.selectedDashExamId === id) {
+            const remaining = getAllExams();
+            app.selectedDashExamId = remaining[0]?.id || DEFAULT_EXAM.id;
+          }
+          if (app.ots.active && app.ots.exam.id === id) loadOtsExam(DEFAULT_EXAM);
+          renderSavedExamsModal();
+          renderDashboard();
+          if (app.screen === "leaderboard") renderLeaderboard();
+          showToast(`🗑 Đã xóa đề "${target.title}" khỏi kho lưu trữ.`);
+        }
+      });
+    }
+
     function renderSavedExamsModal() {
       const list = document.getElementById("savedExamList");
       const all = getAllExams();
-      let html = all.map((ex) => {
+      const dupeCount = countDuplicateCustomExams();
+
+      let html = "";
+      if (dupeCount > 0) {
+        html += `
+          <div class="exam-item" style="background: var(--warning-bg); border-color: var(--warning);">
+            <div>
+              <h4 style="color: var(--warning);">⚠️ Phát hiện ${dupeCount} đề tự thêm bị trùng lặp</h4>
+              <p>Nhấn nút bên cạnh để xóa nhanh các bản trùng và giữ lại 1 bản duy nhất.</p>
+            </div>
+            <button type="button" class="btn btn-warning-active btn-sm" id="dedupeExamsBtn" style="white-space: nowrap;">🧹 Xóa ${dupeCount} đề trùng</button>
+          </div>
+        `;
+      }
+
+      html += all.map((ex) => {
         const isCurrent = app.ots.active && app.ots.exam.id === ex.id;
         return `
           <div class="exam-item ${isCurrent ? "current" : ""}">
             <div>
               <h4>
                 <span>${escapeHtml(ex.title)}</span>
-                ${ex.isDefault ? `<span class="tag-pill default">Đề mặc định</span>` : ""}
+                ${ex.isDefault ? `<span class="tag-pill default">Đề mặc định</span>` : `<span class="tag-pill chapter-tag">Đề tự thêm</span>`}
                 ${isCurrent ? `<span class="tag-pill">Đang thi</span>` : ""}
               </h4>
               <p>Mã đề: <strong>${escapeHtml(ex.examCode)}</strong> • ${ex.questions.length} câu • ${ex.durationMinutes} phút</p>
             </div>
-            <div style="display:flex; gap:6px; align-items:center;">
+            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
               <button type="button" class="btn btn-primary btn-sm mgr-open-btn" data-id="${escapeHtml(ex.id)}">🖥️ Thi thử</button>
               <button type="button" class="btn btn-outline btn-sm mgr-export-btn" data-id="${escapeHtml(ex.id)}">⬇ JSON</button>
-              ${!ex.isDefault ? `<button type="button" class="btn btn-danger-outline btn-sm mgr-del-btn" data-id="${escapeHtml(ex.id)}">🗑</button>` : ""}
+              ${!ex.isDefault ? `<button type="button" class="btn btn-danger-outline btn-sm mgr-del-btn" data-id="${escapeHtml(ex.id)}" title="Xóa đề này">🗑 Xóa đề</button>` : ""}
             </div>
           </div>
         `;
@@ -7214,6 +7273,30 @@ CẤU TRÚC JSON CHUẨN:
       }
 
       list.innerHTML = html;
+
+      document.getElementById("dedupeExamsBtn")?.addEventListener("click", () => {
+        const seen = new Set(DEFAULT_EXAMS.map(getExamSignature));
+        const kept = [];
+        let removed = 0;
+        app.savedExams.forEach((ex) => {
+          const sig = getExamSignature(ex);
+          if (seen.has(sig)) {
+            removed++;
+          } else {
+            seen.add(sig);
+            kept.push(ex);
+          }
+        });
+        app.savedExams = kept;
+        lsSet(STORAGE.EXAMS, app.savedExams);
+        if (!getAllExams().some((e) => e.id === app.selectedDashExamId)) {
+          app.selectedDashExamId = DEFAULT_EXAM.id;
+        }
+        renderSavedExamsModal();
+        renderDashboard();
+        if (app.screen === "leaderboard") renderLeaderboard();
+        showToast(`🧹 Đã xóa gọn ${removed} đề bị trùng lặp!`);
+      });
 
       list.querySelectorAll(".mgr-open-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -7243,13 +7326,7 @@ CẤU TRÚC JSON CHUẨN:
 
       list.querySelectorAll(".mgr-del-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const id = btn.dataset.id;
-          app.savedExams = app.savedExams.filter((x) => x.id !== id);
-          lsSet(STORAGE.EXAMS, app.savedExams);
-          if (app.ots.active && app.ots.exam.id === id) loadOtsExam(DEFAULT_EXAM);
-          renderSavedExamsModal();
-          renderDashboard();
-          showToast("Đã xóa đề khỏi kho lưu trữ.");
+          deleteCustomExamById(btn.dataset.id);
         });
       });
 
@@ -7516,6 +7593,10 @@ CẤU TRÚC JSON CHUẨN:
       document.getElementById("dashExamSelect").addEventListener("change", (e) => {
         app.selectedDashExamId = e.target.value;
         renderDashboard();
+      });
+
+      document.getElementById("dashDeleteExamBtn").addEventListener("click", () => {
+        deleteCustomExamById(app.selectedDashExamId);
       });
 
       document.getElementById("startMockExamBtn").addEventListener("click", () => {
