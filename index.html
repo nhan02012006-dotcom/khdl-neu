@@ -2725,7 +2725,8 @@
       border-bottom-color: #4A3714;
     }
 
-    .note-paper-textarea {
+    .note-paper-textarea,
+    .note-paper-editor {
       width: 100%;
       min-height: 290px;
       border: none;
@@ -2744,10 +2745,25 @@
       font-size: 13.5px;
       font-weight: 500;
       line-height: 28px;
-      resize: vertical;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
     }
-    .note-paper-textarea:focus { outline: none; }
-    body.soft-mode .note-paper-textarea {
+    .note-paper-textarea:focus,
+    .note-paper-editor:focus { outline: none; }
+    .note-paper-editor:empty::before {
+      content: attr(data-placeholder);
+      color: #9CA3AF;
+      pointer-events: none;
+      display: block;
+    }
+    .exam-note-drawer .note-paper-editor {
+      flex: 1;
+      min-height: 0;
+      height: 100%;
+    }
+    body.soft-mode .note-paper-textarea,
+    body.soft-mode .note-paper-editor {
       background-color: #14221D;
       background-image: repeating-linear-gradient(
         to bottom,
@@ -2758,6 +2774,64 @@
       );
       color: #E6F8F0;
     }
+    body.soft-mode .note-paper-editor:empty::before { color: #6B9486; }
+
+    /* Highlight toolbar & swatches */
+    .note-hl-bar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      padding: 5px 11px;
+      background: #FFFDF5;
+      border-bottom: 1px solid #FDE68A;
+      flex-shrink: 0;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #92400E;
+    }
+    body.soft-mode .note-hl-bar {
+      background: #162420;
+      border-bottom-color: #3B2E13;
+      color: #FDE68A;
+    }
+
+    .hl-swatch-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      height: 24px;
+      padding: 0 8px;
+      border-radius: 6px;
+      border: 1.5px solid rgba(0, 0, 0, 0.14);
+      font-size: 11.2px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .hl-swatch-btn:hover { transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+    .hl-swatch-btn.hl-btn-yellow { background: #FEF08A; color: #713F12; border-color: #EAB308; }
+    .hl-swatch-btn.hl-btn-green  { background: #BBF7D0; color: #14532D; border-color: #22C55E; }
+    .hl-swatch-btn.hl-btn-pink   { background: #FBCFE8; color: #831843; border-color: #EC4899; }
+    .hl-swatch-btn.hl-btn-blue   { background: #BAE6FD; color: #0C4A6E; border-color: #0EA5E9; }
+    .hl-swatch-btn.hl-btn-clear  { background: var(--bg-surface); color: var(--text-muted); border-color: var(--border-soft); }
+
+    /* Highlighted text marks inside Note editor */
+    .note-hl {
+      border-radius: 4px;
+      padding: 1px 3px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    .note-hl.hl-yellow { background: #FEF08A; color: #713F12; }
+    .note-hl.hl-green  { background: #BBF7D0; color: #14532D; }
+    .note-hl.hl-pink   { background: #FBCFE8; color: #831843; }
+    .note-hl.hl-blue   { background: #BAE6FD; color: #0C4A6E; }
+    body.soft-mode .note-hl.hl-yellow { background: rgba(250, 204, 21, 0.34); color: #FEF9C3; }
+    body.soft-mode .note-hl.hl-green  { background: rgba(34, 197, 94, 0.32); color: #DCFCE7; }
+    body.soft-mode .note-hl.hl-pink   { background: rgba(236, 72, 153, 0.34); color: #FCE7F3; }
+    body.soft-mode .note-hl.hl-blue   { background: rgba(56, 189, 248, 0.32); color: #E0F2FE; }
 
     .exam-note-foot {
       display: flex;
@@ -3355,9 +3429,18 @@
             <button type="button" class="btn-note-mini" id="otsNoteClearBtn" title="Xóa nội dung Note của đề này" style="color: var(--danger); border-color: var(--danger-border);">🗑 Xóa</button>
           </div>
         </div>
-        <textarea id="otsNoteTextarea" class="note-paper-textarea" placeholder="Ghi lại lỗi sai hay nhầm, mẹo nhớ nhanh hoặc kiến thức cần ôn lại cho đề này...
-• Vừa cuộn xem từng câu bên trái, vừa gõ ghi chú ở đây — tờ Note luôn ghim cố định không bị mất!
-• Bấm '+ Note câu này' ở dưới mỗi câu để chép nhanh câu sai vào đây."></textarea>
+        <div class="note-hl-bar" data-hl-target="otsNoteEditor">
+          <span>🖍️ Highlight:</span>
+          <button type="button" class="hl-swatch-btn hl-btn-yellow" data-hl="yellow" title="Bôi đen chữ rồi bấm để Highlight vàng">Vàng</button>
+          <button type="button" class="hl-swatch-btn hl-btn-green" data-hl="green" title="Bôi đen chữ rồi bấm để Highlight xanh">Xanh</button>
+          <button type="button" class="hl-swatch-btn hl-btn-pink" data-hl="pink" title="Bôi đen chữ rồi bấm để Highlight hồng">Hồng</button>
+          <button type="button" class="hl-swatch-btn hl-btn-blue" data-hl="blue" title="Bôi đen chữ rồi bấm để Highlight xanh dương">Dương</button>
+          <button type="button" class="hl-swatch-btn hl-btn-clear" data-hl="clear" title="Bỏ highlight ở đoạn đang chọn">✕ Bỏ</button>
+        </div>
+        <div id="otsNoteEditor" class="note-paper-editor" contenteditable="true" spellcheck="false" data-placeholder="Ghi lại lỗi sai hay nhầm, mẹo nhớ nhanh hoặc kiến thức cần ôn lại cho đề này...
+• Vừa cuộn xem từng câu bên trái, vừa gõ ghi chú ở đây — tờ Note luôn ghim cố định!
+• Bôi đen đoạn chữ quan trọng rồi bấm nút Highlight màu phía trên để đánh dấu nổi bật.
+• Bấm '+ Note câu này' ở dưới mỗi câu để chép nhanh câu sai vào đây."></div>
         <div class="exam-note-foot">
           <span id="otsNoteSaveState">✓ Tự động lưu trên máy bạn</span>
           <span id="otsNoteUpdatedAt"></span>
@@ -3395,7 +3478,15 @@
             <button type="button" class="btn-note-mini" id="modalNoteClearBtn" style="color: var(--danger); border-color: var(--danger-border);">🗑 Xóa note</button>
           </div>
         </div>
-        <textarea id="modalNoteTextarea" class="note-paper-textarea" style="min-height: 360px; padding: 10px 18px 20px;" placeholder="Chưa có ghi chú nào cho đề này. Bạn có thể ghi lại các câu hay sai, công thức cần nhớ, hoặc thi thử xong bấm '+ Note câu này' dưới mỗi câu sai để lưu nhanh vào đây!"></textarea>
+        <div class="note-hl-bar" data-hl-target="modalNoteEditor" style="padding: 6px 16px;">
+          <span>🖍️ Highlight:</span>
+          <button type="button" class="hl-swatch-btn hl-btn-yellow" data-hl="yellow" title="Bôi đen chữ rồi bấm để Highlight vàng">Vàng</button>
+          <button type="button" class="hl-swatch-btn hl-btn-green" data-hl="green" title="Bôi đen chữ rồi bấm để Highlight xanh">Xanh</button>
+          <button type="button" class="hl-swatch-btn hl-btn-pink" data-hl="pink" title="Bôi đen chữ rồi bấm để Highlight hồng">Hồng</button>
+          <button type="button" class="hl-swatch-btn hl-btn-blue" data-hl="blue" title="Bôi đen chữ rồi bấm để Highlight xanh dương">Dương</button>
+          <button type="button" class="hl-swatch-btn hl-btn-clear" data-hl="clear" title="Bỏ highlight ở đoạn đang chọn">✕ Bỏ</button>
+        </div>
+        <div id="modalNoteEditor" class="note-paper-editor" contenteditable="true" spellcheck="false" style="min-height: 360px; max-height: 58vh; padding: 10px 18px 20px;" data-placeholder="Chưa có ghi chú nào cho đề này. Bạn có thể ghi lại các câu hay sai, bôi đen chữ để Highlight nổi bật, hoặc thi thử xong bấm '+ Note câu này' dưới mỗi câu sai để lưu nhanh vào đây!"></div>
       </div>
       <div class="modal-footer" style="justify-content: space-between;">
         <span id="modalNoteSaveState" style="font-size: 12px; font-weight: 700; color: var(--text-muted);">✓ Tự động lưu trên máy bạn</span>
@@ -7708,8 +7799,15 @@ CẤU TRÚC JSON CHUẨN:
     }
 
     /* =========================================================================
-       11C. TỜ NOTE LỖI SAI CHO TỪNG ĐỀ (LƯU VĨNH VIỄN TRONG LOCALSTORAGE)
+       11C. TỜ NOTE LỖI SAI CHO TỪNG ĐỀ (HỖ TRỢ HIGHLIGHT NHIỀU MÀU + LOCALSTORAGE)
        ========================================================================= */
+    const NOTE_HL_MAP = {
+      yellow: { hex: "#fef08a", cls: "hl-yellow" },
+      green:  { hex: "#bbf7d0", cls: "hl-green" },
+      pink:   { hex: "#fbcfe8", cls: "hl-pink" },
+      blue:   { hex: "#bae6fd", cls: "hl-blue" }
+    };
+
     function getExamNoteKey(exam) {
       if (!exam) return "unknown";
       if (exam.isPdf) return `pdf::${String(exam.title || "pdf").trim().toLowerCase()}`;
@@ -7718,7 +7816,7 @@ CẤU TRÚC JSON CHUẨN:
 
     function getExamNoteObj(exam) {
       const key = getExamNoteKey(exam);
-      return app.examNotes[key] || { text: "", updatedAt: "", examTitle: exam?.title || "" };
+      return app.examNotes[key] || { text: "", html: "", updatedAt: "", examTitle: exam?.title || "" };
     }
 
     function hasExamNote(exam) {
@@ -7726,18 +7824,195 @@ CẤU TRÚC JSON CHUẨN:
       return Boolean(obj && obj.text && obj.text.trim().length > 0);
     }
 
-    function saveExamNoteText(exam, text) {
-      if (!exam) return;
+    function detectHlClassFromBg(bgStr) {
+      const s = String(bgStr || "").toLowerCase().replace(/\s+/g, "");
+      if (!s || s === "transparent" || s === "rgba(0,0,0,0)" || s === "initial" || s === "inherit") return "";
+      if (s.includes("254,240,138") || s.includes("#fef08a") || s.includes("250,204,21")) return "hl-yellow";
+      if (s.includes("187,247,208") || s.includes("#bbf7d0") || s.includes("34,197,94")) return "hl-green";
+      if (s.includes("251,207,232") || s.includes("#fbcfe8") || s.includes("236,72,153")) return "hl-pink";
+      if (s.includes("186,230,253") || s.includes("#bae6fd") || s.includes("56,189,248")) return "hl-blue";
+      return "hl-yellow";
+    }
+
+    function sanitizeNoteHtml(rawHtml) {
+      const tmp = document.createElement("div");
+      tmp.innerHTML = String(rawHtml || "");
+      const walk = (node) => {
+        const frag = document.createDocumentFragment();
+        Array.from(node.childNodes).forEach((child) => {
+          if (child.nodeType === Node.TEXT_NODE) {
+            frag.appendChild(document.createTextNode(child.textContent));
+            return;
+          }
+          if (child.nodeType !== Node.ELEMENT_NODE) return;
+          const tag = child.tagName.toLowerCase();
+          if (tag === "br") {
+            frag.appendChild(document.createElement("br"));
+            return;
+          }
+          if (tag === "mark") {
+            const hlCls = ["hl-yellow", "hl-green", "hl-pink", "hl-blue"].find((c) => child.classList.contains(c))
+              || detectHlClassFromBg(child.style?.backgroundColor);
+            if (hlCls) {
+              const mk = document.createElement("mark");
+              mk.className = `note-hl ${hlCls}`;
+              mk.appendChild(walk(child));
+              frag.appendChild(mk);
+            } else {
+              frag.appendChild(walk(child));
+            }
+            return;
+          }
+          if (tag === "span" || tag === "font") {
+            const hlCls = detectHlClassFromBg(child.style?.backgroundColor);
+            if (hlCls) {
+              const mk = document.createElement("mark");
+              mk.className = `note-hl ${hlCls}`;
+              mk.appendChild(walk(child));
+              frag.appendChild(mk);
+            } else {
+              frag.appendChild(walk(child));
+            }
+            return;
+          }
+          if (tag === "div" || tag === "p") {
+            const blk = document.createElement("div");
+            blk.appendChild(walk(child));
+            frag.appendChild(blk);
+            return;
+          }
+          if (tag === "b" || tag === "strong" || tag === "i" || tag === "u") {
+            const el = document.createElement(tag);
+            el.appendChild(walk(child));
+            frag.appendChild(el);
+            return;
+          }
+          frag.appendChild(walk(child));
+        });
+        return frag;
+      };
+      const out = document.createElement("div");
+      out.appendChild(walk(tmp));
+      return out.innerHTML;
+    }
+
+    function setNoteEditorFromObj(editorEl, noteObj) {
+      if (!editorEl) return;
+      if (noteObj && noteObj.html && noteObj.text && noteObj.text.trim()) {
+        editorEl.innerHTML = sanitizeNoteHtml(noteObj.html);
+      } else if (noteObj && noteObj.text && noteObj.text.trim()) {
+        editorEl.innerHTML = escapeHtml(noteObj.text).replace(/\n/g, "<br>");
+      } else {
+        editorEl.innerHTML = "";
+      }
+    }
+
+    function getNoteEditorPlainText(editorEl) {
+      if (!editorEl) return "";
+      return String(editorEl.innerText || "").replace(/\u00A0/g, " ").replace(/\r\n/g, "\n");
+    }
+
+    function moveCaretToEnd(el) {
+      if (!el) return;
+      el.focus();
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      range.collapse(false);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      el.scrollTop = el.scrollHeight;
+    }
+
+    function saveExamNoteEditor(exam, editorEl) {
+      if (!exam || !editorEl) return "";
       const key = getExamNoteKey(exam);
-      const trimmed = String(text || "");
+      const plain = getNoteEditorPlainText(editorEl);
       const nowStr = new Date().toLocaleString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
-      if (!trimmed.trim()) {
+      if (!plain.trim()) {
         delete app.examNotes[key];
       } else {
-        app.examNotes[key] = { text: trimmed, updatedAt: nowStr, examTitle: exam.title || "" };
+        app.examNotes[key] = {
+          text: plain,
+          html: sanitizeNoteHtml(editorEl.innerHTML),
+          updatedAt: nowStr,
+          examTitle: exam.title || ""
+        };
       }
       lsSet(STORAGE.EXAM_NOTES, app.examNotes);
       return nowStr;
+    }
+
+    function appendTextLinesToEditor(editorEl, textBlock) {
+      if (!editorEl) return;
+      const existing = getNoteEditorPlainText(editorEl).trim();
+      const lines = String(textBlock || "").split("\n");
+      if (existing.length > 0) {
+        editorEl.appendChild(document.createElement("br"));
+      }
+      lines.forEach((ln, idx) => {
+        if (idx > 0) editorEl.appendChild(document.createElement("br"));
+        editorEl.appendChild(document.createTextNode(ln));
+      });
+    }
+
+    function applyHighlightToNoteEditor(editorEl, colorKey) {
+      if (!editorEl) return;
+      const sel = window.getSelection();
+      if (!sel || sel.rangeCount === 0 || !editorEl.contains(sel.anchorNode)) {
+        showToast("🖍️ Hãy bôi đen đoạn chữ trong tờ Note rồi bấm nút màu để Highlight nhé!");
+        return;
+      }
+      const range = sel.getRangeAt(0);
+      if (range.collapsed) {
+        // If clearing and caret is directly inside a highlight <mark>, unwrap that mark!
+        if (colorKey === "clear") {
+          let cur = sel.anchorNode;
+          while (cur && cur !== editorEl) {
+            if (cur.nodeType === Node.ELEMENT_NODE && cur.tagName.toLowerCase() === "mark") {
+              const parent = cur.parentNode;
+              while (cur.firstChild) parent.insertBefore(cur.firstChild, cur);
+              parent.removeChild(cur);
+              editorEl.dispatchEvent(new Event("input", { bubbles: true }));
+              showToast("Đã bỏ highlight!");
+              return;
+            }
+            cur = cur.parentNode;
+          }
+        }
+        showToast("🖍️ Hãy bôi đen đoạn chữ trong tờ Note rồi bấm nút màu để Highlight nhé!");
+        return;
+      }
+
+      editorEl.focus();
+      try {
+        document.execCommand("styleWithCSS", false, true);
+        if (colorKey === "clear") {
+          // Remove existing <mark> wrapping inside selection cleanly
+          const marks = Array.from(editorEl.querySelectorAll("mark.note-hl"));
+          let unwrappedAny = false;
+          marks.forEach((mk) => {
+            if (range.intersectsNode(mk)) {
+              const parent = mk.parentNode;
+              while (mk.firstChild) parent.insertBefore(mk.firstChild, mk);
+              parent.removeChild(mk);
+              unwrappedAny = true;
+            }
+          });
+          if (!unwrappedAny) {
+            document.execCommand("hiliteColor", false, "transparent");
+          }
+        } else {
+          const spec = NOTE_HL_MAP[colorKey] || NOTE_HL_MAP.yellow;
+          document.execCommand("hiliteColor", false, spec.hex);
+        }
+      } catch {}
+
+      // Normalize generated spans into clean <mark class="note-hl hl-...">
+      const cleanHtml = sanitizeNoteHtml(editorEl.innerHTML);
+      editorEl.innerHTML = cleanHtml;
+      sel.removeAllRanges();
+      editorEl.dispatchEvent(new Event("input", { bubbles: true }));
     }
 
     function openOtsNoteDrawer(prefillLine = "", shouldFocus = true) {
@@ -7745,20 +8020,18 @@ CẤU TRÚC JSON CHUẨN:
       if (!exam) return;
       document.getElementById("otsScratchpad")?.classList.remove("open");
       const drawer = document.getElementById("otsNoteDrawer");
-      const ta = document.getElementById("otsNoteTextarea");
+      const ed = document.getElementById("otsNoteEditor");
       const noteObj = getExamNoteObj(exam);
 
       document.getElementById("otsNoteExamTitle").textContent = `${exam.title} (Mã ${exam.examCode || "?"})`;
-      ta.value = noteObj.text || "";
+      setNoteEditorFromObj(ed, noteObj);
       document.getElementById("otsNoteUpdatedAt").textContent = noteObj.updatedAt ? `Cập nhật: ${noteObj.updatedAt}` : "Chưa có ghi chú";
       document.getElementById("otsNoteSaveState").textContent = "✓ Tự động lưu trên máy bạn";
       document.getElementById("otsNoteInsertWrongBtn").style.display = app.ots.submitted ? "inline-block" : "none";
 
       if (prefillLine) {
-        const cur = ta.value;
-        const sep = cur.trim().length > 0 ? (cur.endsWith("\n") ? "" : "\n") : "";
-        ta.value = cur + sep + prefillLine;
-        const ts = saveExamNoteText(exam, ta.value);
+        appendTextLinesToEditor(ed, prefillLine);
+        const ts = saveExamNoteEditor(exam, ed);
         document.getElementById("otsNoteUpdatedAt").textContent = `Cập nhật: ${ts}`;
         document.getElementById("otsNoteSaveState").textContent = "✓ Đã thêm & lưu tự động";
       }
@@ -7767,9 +8040,7 @@ CẤU TRÚC JSON CHUẨN:
       const bBtn = document.getElementById("otsBannerNoteBtn");
       if (bBtn) bBtn.textContent = "📒 Ẩn cột Note";
       if (shouldFocus) {
-        ta.focus();
-        ta.selectionStart = ta.selectionEnd = ta.value.length;
-        ta.scrollTop = ta.scrollHeight;
+        moveCaretToEnd(ed);
       }
     }
 
@@ -7796,7 +8067,7 @@ CẤU TRÚC JSON CHUẨN:
         return;
       }
 
-      const ta = document.getElementById("otsNoteTextarea");
+      const ed = document.getElementById("otsNoteEditor");
       const stamp = new Date().toLocaleString("vi-VN", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
       const lines = wrongs.map((q) => {
         const pick = app.ots.answers[q.id] ? `Chọn ${app.ots.answers[q.id]}` : "Bỏ trống";
@@ -7805,13 +8076,12 @@ CẤU TRÚC JSON CHUẨN:
           : ` — ${String(q.question || "").replace(/\s+/g, " ").trim().slice(0, 75)}${q.question.length > 75 ? "..." : ""}`;
         return `• Câu ${q.id} (${pick} → Đúng ${q.answer})${snippet}`;
       });
-      const block = `--- Lỗi sai cần nhớ (${stamp} • ${wrongs.length} câu) ---\n${lines.join("\n")}\n`;
-      const sep = ta.value.trim().length > 0 ? "\n\n" : "";
-      ta.value = ta.value.trimEnd() + sep + block;
-      const ts = saveExamNoteText(exam, ta.value);
+      const block = `--- Lỗi sai cần nhớ (${stamp} • ${wrongs.length} câu) ---\n${lines.join("\n")}`;
+      appendTextLinesToEditor(ed, block);
+      const ts = saveExamNoteEditor(exam, ed);
       document.getElementById("otsNoteUpdatedAt").textContent = `Cập nhật: ${ts}`;
       document.getElementById("otsNoteSaveState").textContent = `✓ Đã chép ${wrongs.length} câu sai & lưu`;
-      ta.scrollTop = ta.scrollHeight;
+      ed.scrollTop = ed.scrollHeight;
       showToast(`✨ Đã chép ${wrongs.length} câu sai/bỏ trống vào tờ Note!`);
     }
 
@@ -7820,16 +8090,13 @@ CẤU TRÚC JSON CHUẨN:
       app.noteModalExam = exam;
       const noteObj = getExamNoteObj(exam);
       document.getElementById("examNoteModalTitle").textContent = `📒 Tờ Note lỗi sai — ${exam.title}`;
-      const ta = document.getElementById("modalNoteTextarea");
-      ta.value = noteObj.text || "";
+      const ed = document.getElementById("modalNoteEditor");
+      setNoteEditorFromObj(ed, noteObj);
       document.getElementById("modalNoteSaveState").textContent = noteObj.updatedAt
         ? `✓ Lần lưu gần nhất: ${noteObj.updatedAt}`
         : "✓ Tự động lưu trên máy bạn";
       document.getElementById("examNoteModal").classList.add("open");
-      setTimeout(() => {
-        ta.focus();
-        ta.selectionStart = ta.selectionEnd = ta.value.length;
-      }, 60);
+      setTimeout(() => moveCaretToEnd(ed), 60);
     }
 
     function closeExamNoteModal() {
@@ -8614,29 +8881,51 @@ CẤU TRÚC JSON CHUẨN:
       document.getElementById("otsPieNoteBtn").addEventListener("click", () => openOtsNoteDrawer());
       document.getElementById("closeOtsNoteBtn").addEventListener("click", closeOtsNoteDrawer);
       document.getElementById("otsNoteInsertWrongBtn").addEventListener("click", insertWrongQuestionsIntoOtsNote);
-      document.getElementById("otsNoteTextarea").addEventListener("input", (e) => {
+
+      const otsEd = document.getElementById("otsNoteEditor");
+      const modalEd = document.getElementById("modalNoteEditor");
+
+      // Plain-text paste guard so external HTML never breaks notebook styling
+      [otsEd, modalEd].forEach((ed) => {
+        ed.addEventListener("paste", (e) => {
+          e.preventDefault();
+          const text = (e.clipboardData || window.clipboardData).getData("text/plain");
+          document.execCommand("insertText", false, text);
+        });
+      });
+
+      // Highlight swatch bars (mousedown preventDefault preserves user text selection!)
+      document.querySelectorAll(".note-hl-bar").forEach((bar) => {
+        const targetEl = document.getElementById(bar.dataset.hlTarget);
+        bar.querySelectorAll(".hl-swatch-btn").forEach((btn) => {
+          btn.addEventListener("mousedown", (e) => e.preventDefault());
+          btn.addEventListener("click", () => applyHighlightToNoteEditor(targetEl, btn.dataset.hl));
+        });
+      });
+
+      otsEd.addEventListener("input", () => {
         if (!app.ots.exam) return;
-        const ts = saveExamNoteText(app.ots.exam, e.target.value);
+        const plain = getNoteEditorPlainText(otsEd);
+        const ts = saveExamNoteEditor(app.ots.exam, otsEd);
         document.getElementById("otsNoteSaveState").textContent = "✓ Đã lưu tự động";
-        document.getElementById("otsNoteUpdatedAt").textContent = e.target.value.trim() ? `Cập nhật: ${ts}` : "Trống";
+        document.getElementById("otsNoteUpdatedAt").textContent = plain.trim() ? `Cập nhật: ${ts}` : "Trống";
       });
       document.getElementById("otsNoteCopyBtn").addEventListener("click", async () => {
-        const txt = document.getElementById("otsNoteTextarea").value;
+        const txt = getNoteEditorPlainText(otsEd);
         if (!txt.trim()) { showToast("Tờ Note đang trống."); return; }
         try { await navigator.clipboard.writeText(txt); showToast("📋 Đã sao chép tờ Note!"); }
-        catch { document.getElementById("otsNoteTextarea").select(); document.execCommand("copy"); showToast("📋 Đã sao chép tờ Note!"); }
+        catch { showToast("Không sao chép tự động được — bạn hãy bôi đen rồi Ctrl+C nhé."); }
       });
       document.getElementById("otsNoteClearBtn").addEventListener("click", () => {
-        const ta = document.getElementById("otsNoteTextarea");
-        if (!ta.value.trim()) return;
+        if (!getNoteEditorPlainText(otsEd).trim()) return;
         openConfirm({
           title: "Xóa tờ Note lỗi sai",
           msg: "Bạn có chắc muốn xóa sạch ghi chú lỗi sai của đề này không?",
           okText: "🗑 Xóa sạch Note",
           showStats: false,
           onOk: () => {
-            ta.value = "";
-            saveExamNoteText(app.ots.exam, "");
+            otsEd.innerHTML = "";
+            saveExamNoteEditor(app.ots.exam, otsEd);
             document.getElementById("otsNoteUpdatedAt").textContent = "Chưa có ghi chú";
             showToast("Đã xóa nội dung tờ Note của đề này.");
           }
@@ -8649,30 +8938,30 @@ CẤU TRÚC JSON CHUẨN:
       document.getElementById("examNoteModal").addEventListener("click", (e) => {
         if (e.target.id === "examNoteModal") closeExamNoteModal();
       });
-      document.getElementById("modalNoteTextarea").addEventListener("input", (e) => {
+      modalEd.addEventListener("input", () => {
         if (!app.noteModalExam) return;
-        const ts = saveExamNoteText(app.noteModalExam, e.target.value);
-        document.getElementById("modalNoteSaveState").textContent = e.target.value.trim()
+        const plain = getNoteEditorPlainText(modalEd);
+        const ts = saveExamNoteEditor(app.noteModalExam, modalEd);
+        document.getElementById("modalNoteSaveState").textContent = plain.trim()
           ? `✓ Đã lưu tự động lúc ${ts}`
           : "✓ Đã xóa ghi chú";
       });
       document.getElementById("modalNoteCopyBtn").addEventListener("click", async () => {
-        const txt = document.getElementById("modalNoteTextarea").value;
+        const txt = getNoteEditorPlainText(modalEd);
         if (!txt.trim()) { showToast("Tờ Note đang trống."); return; }
         try { await navigator.clipboard.writeText(txt); showToast("📋 Đã sao chép tờ Note!"); }
-        catch { document.getElementById("modalNoteTextarea").select(); document.execCommand("copy"); showToast("📋 Đã sao chép tờ Note!"); }
+        catch { showToast("Không sao chép tự động được — bạn hãy bôi đen rồi Ctrl+C nhé."); }
       });
       document.getElementById("modalNoteClearBtn").addEventListener("click", () => {
-        const ta = document.getElementById("modalNoteTextarea");
-        if (!ta.value.trim() || !app.noteModalExam) return;
+        if (!getNoteEditorPlainText(modalEd).trim() || !app.noteModalExam) return;
         openConfirm({
           title: "Xóa tờ Note lỗi sai",
           msg: `Xóa toàn bộ ghi chú của "${app.noteModalExam.title}"?`,
           okText: "🗑 Xóa Note",
           showStats: false,
           onOk: () => {
-            ta.value = "";
-            saveExamNoteText(app.noteModalExam, "");
+            modalEd.innerHTML = "";
+            saveExamNoteEditor(app.noteModalExam, modalEd);
             document.getElementById("modalNoteSaveState").textContent = "✓ Đã xóa ghi chú";
             showToast("Đã xóa tờ Note.");
           }
@@ -8850,7 +9139,7 @@ CẤU TRÚC JSON CHUẨN:
       // Keyboard shortcuts inside OTS Room
       document.addEventListener("keydown", (e) => {
         const tag = (e.target.tagName || "").toLowerCase();
-        if (tag === "input" || tag === "textarea" || tag === "select") return;
+        if (tag === "input" || tag === "textarea" || tag === "select" || e.target.isContentEditable) return;
         if (document.querySelector(".modal-backdrop.open")) {
           if (e.key === "Escape") { closeConfirm(); closeManagerModal(); closeChapterReviewModal(); closePdfExamModal(); closeExamNoteModal(); }
           return;
