@@ -2644,6 +2644,149 @@
     }
     .scratchpad-textarea:focus { outline: none; }
 
+    /* Per-Exam Mistake Note Sheet (Tờ Note lỗi sai) */
+    .exam-note-drawer {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 410px;
+      max-width: calc(100vw - 28px);
+      background: var(--bg-surface);
+      border: 2px solid #F59E0B;
+      border-radius: 14px;
+      box-shadow: 0 12px 32px rgba(6, 78, 59, 0.22);
+      z-index: 470;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .exam-note-drawer.open { display: flex; }
+
+    .exam-note-head {
+      background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+      color: #78350F;
+      padding: 10px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1.5px solid #F59E0B;
+    }
+    body.soft-mode .exam-note-head {
+      background: linear-gradient(135deg, #3B2E13 0%, #4A3714 100%);
+      color: #FDE68A;
+      border-bottom-color: #B45309;
+    }
+
+    .exam-note-head-title {
+      font-size: 13.5px;
+      font-weight: 900;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .exam-note-head-title small {
+      font-size: 11px;
+      font-weight: 700;
+      opacity: 0.85;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .exam-note-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 7px 11px;
+      background: #FFFBEB;
+      border-bottom: 1px dashed #FCD34D;
+    }
+    body.soft-mode .exam-note-toolbar {
+      background: #1B2622;
+      border-bottom-color: #4A3714;
+    }
+
+    .note-paper-textarea {
+      width: 100%;
+      min-height: 290px;
+      border: none;
+      padding: 8px 14px 16px 16px;
+      background-color: #FFFDF5;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 27px,
+        rgba(180, 145, 70, 0.22) 27px,
+        rgba(180, 145, 70, 0.22) 28px
+      );
+      background-attachment: local;
+      color: #1F2937;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 28px;
+      resize: vertical;
+    }
+    .note-paper-textarea:focus { outline: none; }
+    body.soft-mode .note-paper-textarea {
+      background-color: #14221D;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 27px,
+        rgba(110, 231, 183, 0.12) 27px,
+        rgba(110, 231, 183, 0.12) 28px
+      );
+      color: #E6F8F0;
+    }
+
+    .exam-note-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 12px;
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border-light);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .btn-note-mini {
+      background: #FFFBEB;
+      color: #92400E;
+      border: 1px solid #F59E0B;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .btn-note-mini:hover { background: #FEF3C7; transform: translateY(-1px); }
+    body.soft-mode .btn-note-mini {
+      background: #3B2E13;
+      color: #FDE68A;
+      border-color: #B45309;
+    }
+
+    .btn-has-note {
+      background: #FEF3C7 !important;
+      color: #92400E !important;
+      border: 1.5px solid #F59E0B !important;
+    }
+    .btn-has-note:hover { background: #FDE68A !important; }
+    body.soft-mode .btn-has-note {
+      background: #3B2E13 !important;
+      color: #FDE68A !important;
+      border-color: #D97706 !important;
+    }
+
     .form-grid-3 {
       display: grid;
       grid-template-columns: 2fr 1fr 1fr;
@@ -3129,6 +3272,7 @@
                 <button type="button" class="filter-btn" data-filter="flagged">Câu đặt cờ</button>
               </div>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-warning-outline btn-sm" id="otsBannerNoteBtn">📒 Tờ Note lỗi sai</button>
                 <button type="button" class="btn btn-soft btn-sm" id="otsTogglePieBtn">📊 Biểu đồ thống kê</button>
                 <button type="button" class="btn btn-primary btn-sm" id="otsBannerRetryBtn">↻ Làm lại đề này</button>
               </div>
@@ -3155,6 +3299,7 @@
             </div>
 
             <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+              <button type="button" class="btn btn-warning-outline btn-sm" id="otsPieNoteBtn">📒 Mở tờ Note lỗi sai</button>
               <button type="button" class="btn btn-soft btn-sm" id="otsPieBackToDetailBtn">📄 Xem lại đề &amp; chi tiết đáp án</button>
               <button type="button" class="btn btn-primary btn-sm" id="otsPieRetryBtn">↻ Thi lại đề này</button>
             </div>
@@ -3189,6 +3334,61 @@
         </div>
       </div>
       <textarea id="otsScratchTextarea" class="scratchpad-textarea" placeholder="Ghi nháp công thức, tính toán nhanh trong lúc làm bài..."></textarea>
+    </div>
+
+    <!-- Floating Per-Exam Error Note Drawer (Tờ Note lỗi sai) -->
+    <div class="exam-note-drawer" id="otsNoteDrawer" role="dialog" aria-label="Tờ Note lỗi sai">
+      <div class="exam-note-head">
+        <div class="exam-note-head-title">
+          <span>📒 Tờ Note lỗi sai</span>
+          <small id="otsNoteExamTitle">ĐỀ CUỐI KÌ SỐ 27</small>
+        </div>
+        <button type="button" class="modal-close" id="closeOtsNoteBtn" style="width:26px; height:26px; font-size:15px;">×</button>
+      </div>
+      <div class="exam-note-toolbar">
+        <button type="button" class="btn-note-mini" id="otsNoteInsertWrongBtn" title="Tự động liệt kê các câu sai / bỏ trống vào tờ Note">✨ Chép các câu sai</button>
+        <div style="display:flex; gap:5px;">
+          <button type="button" class="btn-note-mini" id="otsNoteCopyBtn" title="Sao chép nội dung Note">📋 Copy</button>
+          <button type="button" class="btn-note-mini" id="otsNoteClearBtn" title="Xóa nội dung Note của đề này" style="color: var(--danger); border-color: var(--danger-border);">🗑 Xóa</button>
+        </div>
+      </div>
+      <textarea id="otsNoteTextarea" class="note-paper-textarea" placeholder="Ghi lại lỗi sai hay nhầm, mẹo nhớ nhanh hoặc kiến thức cần ôn lại cho đề này...
+Ví dụ:
+• Câu 12: Nhầm giữa loc (nhãn) và iloc (vị trí số nguyên)
+• Nhấn nút '+ Note câu này' ngay dưới lời giải từng câu để chép nhanh!"></textarea>
+      <div class="exam-note-foot">
+        <span id="otsNoteSaveState">✓ Tự động lưu trên máy bạn</span>
+        <span id="otsNoteUpdatedAt"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: XEM & SỬA TỜ NOTE LỖI SAI TỪ BẢNG ĐIỀU KHIỂN
+       ========================================================================= -->
+  <div class="modal-backdrop" id="examNoteModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog" style="max-width: 680px;">
+      <div class="modal-header" style="background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%); border-bottom-color: #F59E0B;">
+        <h2 class="modal-title" id="examNoteModalTitle" style="color: #78350F;">📒 Tờ Note lỗi sai</h2>
+        <button type="button" class="modal-close" id="examNoteModalCloseBtn">×</button>
+      </div>
+      <div class="modal-body" style="padding: 0;">
+        <div class="exam-note-toolbar" style="padding: 9px 16px;">
+          <span style="font-size: 12px; font-weight: 700; color: #92400E;">Ghi chú riêng cho đề này — tự lưu trong trình duyệt để ôn lại trước khi thi!</span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn-note-mini" id="modalNoteCopyBtn">📋 Copy</button>
+            <button type="button" class="btn-note-mini" id="modalNoteClearBtn" style="color: var(--danger); border-color: var(--danger-border);">🗑 Xóa note</button>
+          </div>
+        </div>
+        <textarea id="modalNoteTextarea" class="note-paper-textarea" style="min-height: 360px; padding: 10px 18px 20px;" placeholder="Chưa có ghi chú nào cho đề này. Bạn có thể ghi lại các câu hay sai, công thức cần nhớ, hoặc thi thử xong bấm '+ Note câu này' dưới mỗi câu sai để lưu nhanh vào đây!"></textarea>
+      </div>
+      <div class="modal-footer" style="justify-content: space-between;">
+        <span id="modalNoteSaveState" style="font-size: 12px; font-weight: 700; color: var(--text-muted);">✓ Tự động lưu trên máy bạn</span>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-primary btn-sm" id="modalNoteStartExamBtn">🚀 Vào thi đề này</button>
+          <button type="button" class="btn btn-outline btn-sm" id="examNoteModalDoneBtn">Đóng</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -5366,7 +5566,8 @@ CẤU TRÚC JSON CHUẨN:
       STREAK: "khdl_neu_streak_v1",
       CHAPTER_PROG: "khdl_neu_chapter_prog_v1",
       PREFS: "khdl_neu_prefs_v1",
-      STUDENT: "khdl_neu_student_v1"
+      STUDENT: "khdl_neu_student_v1",
+      EXAM_NOTES: "khdl_neu_exam_notes_v1"
     };
 
     const app = {
@@ -5376,6 +5577,8 @@ CẤU TRÚC JSON CHUẨN:
       student: { id: "11220001", name: "Nguyễn Thanh Nhàn", dob: "01/01/2004" },
       savedExams: [],
       customChapterQuestions: [], // extra questions imported specifically for chapter practice
+      examNotes: {},              // { [noteKey]: { text, updatedAt, examTitle } }
+      noteModalExam: null,
       history: [],
       historyModeFilter: "all",   // "all" | "mock" | "chapter"
       chapterProgress: {},        // { [chapterId]: { answeredIds: [], correctIds: [] } }
@@ -5857,6 +6060,7 @@ CẤU TRÚC JSON CHUẨN:
                 </div>
                 <div class="final-exam-actions">
                   <button type="button" class="btn btn-primary btn-sm dash-start-exam-btn" data-id="${escapeHtml(ex.id)}">🚀 ${app.prefs.lang === "en" ? "Start" : "Thi ngay"}</button>
+                  <button type="button" class="btn btn-outline btn-sm dash-note-exam-btn ${hasExamNote(ex) ? "btn-has-note" : ""}" data-id="${escapeHtml(ex.id)}" title="${hasExamNote(ex) ? "Xem / sửa tờ Note lỗi sai đã lưu của đề này" : "Mở tờ Note lỗi sai cho đề này"}">📒 ${hasExamNote(ex) ? "Note ✓" : "Note"}</button>
                   ${canRev ? `<button type="button" class="btn btn-soft btn-sm dash-review-best-btn" data-rid="${escapeHtml(st.bestRecord.id)}" title="Xem lại bài đạt điểm cao nhất">👁️ Xem lại</button>` : ""}
                   ${!ex.isDefault ? `<button type="button" class="btn btn-danger-outline btn-sm dash-del-exam-btn" data-id="${escapeHtml(ex.id)}" title="Xóa đề này">🗑</button>` : ""}
                 </div>
@@ -5890,6 +6094,13 @@ CẤU TRÚC JSON CHUẨN:
           if (!ex) return;
           app.selectedDashExamId = ex.id;
           enterOtsRoom(ex);
+        });
+      });
+
+      listEl.querySelectorAll(".dash-note-exam-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const ex = exams.find((x) => x.id === btn.dataset.id);
+          if (ex) openExamNoteModal(ex);
         });
       });
 
@@ -6518,6 +6729,7 @@ CẤU TRÚC JSON CHUẨN:
 
     function exitOtsRoom() {
       stopOtsTimer();
+      closeOtsNoteDrawer();
       const backTarget = app.ots.returnScreen || "dashboard";
       app.ots.active = false;
       app.ots.reviewRecord = null;
@@ -6529,6 +6741,7 @@ CẤU TRÚC JSON CHUẨN:
 
     function loadOtsExam(exam, isReviewInit = false, isPdfMode = Boolean(exam && exam.isPdf)) {
       stopOtsTimer();
+      closeOtsNoteDrawer();
       app.ots.exam = exam;
       app.ots.idx = 0;
       app.ots.answers = {};
@@ -6910,10 +7123,19 @@ CẤU TRÚC JSON CHUẨN:
             exp.innerHTML = `
               <div class="explanation-header">
                 <span style="color: var(--primary-dark);">💡 Đáp án &amp; Giải thích (Đáp án đúng: ${q.answer})</span>
-                <span style="color: ${isOk ? "var(--success)" : "var(--danger)"};">${escapeHtml(verdict)}</span>
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <span style="color: ${isOk ? "var(--success)" : "var(--danger)"};">${escapeHtml(verdict)}</span>
+                  <button type="button" class="btn-note-mini exp-add-note-btn" data-qid="${q.id}" title="Chép nhanh câu này vào Tờ Note lỗi sai của đề">📒 + Note câu này</button>
+                </div>
               </div>
               <div style="white-space: pre-wrap;">${escapeHtml(q.explanation)}</div>
             `;
+            exp.querySelector(".exp-add-note-btn")?.addEventListener("click", (ev) => {
+              ev.stopPropagation();
+              const shortQ = String(q.question || "").replace(/\s+/g, " ").trim().slice(0, 90);
+              const pickTxt = chosen ? `Chọn ${chosen}` : "Bỏ trống";
+              openOtsNoteDrawer(`• Câu ${q.id} (${pickTxt} → Đúng ${q.answer}): ${shortQ}${q.question.length > 90 ? "..." : ""} — Lý do sai: `);
+            });
           }
         }
       });
@@ -7284,12 +7506,23 @@ CẤU TRÚC JSON CHUẨN:
           icon = isOk ? "✓" : "✗";
         }
         return `
-          <div class="${cls}">
+          <div class="${cls}" style="cursor:pointer;" data-qid="${q.id}" title="Nhấn để ghi chú câu ${q.id} vào Tờ Note lỗi sai">
             <span>Câu ${q.id}</span>
             <span>Chọn: <strong>${chosen}</strong> ${app.ots.hasAnswerKey ? `| Đ/A: <strong>${ans}</strong> ${icon}` : ""}</span>
           </div>
         `;
       }).join("");
+
+      grid.querySelectorAll(".pdf-key-item").forEach((el) => {
+        el.addEventListener("click", () => {
+          const qid = Number(el.dataset.qid);
+          const q = qs.find((x) => x.id === qid);
+          if (!q) return;
+          const pick = app.ots.answers[q.id] ? `Chọn ${app.ots.answers[q.id]}` : "Bỏ trống";
+          const ansPart = q.answer ? ` → Đúng ${q.answer}` : "";
+          openOtsNoteDrawer(`• Câu ${q.id} (${pick}${ansPart}): `);
+        });
+      });
     }
 
     let pdfRenderToken = 0;
@@ -7453,8 +7686,135 @@ CẤU TRÚC JSON CHUẨN:
       const clamped = Math.min(2.2, Math.max(0.75, Math.round(z * 100) / 100));
       app.prefs.pracZoom = clamped;
       lsSet(STORAGE.PREFS, app.prefs);
-      document.getElementById("practiceCard").style.setProperty("--pzoom", clamped);
-      document.getElementById("pracZoomReset").textContent = `${Math.round(clamped * 100)}%`;
+      const pc = document.getElementById("practiceCard");
+      if (pc) pc.style.setProperty("--pzoom", clamped);
+      const pr = document.getElementById("pracZoomReset");
+      if (pr) pr.textContent = `${Math.round(clamped * 100)}%`;
+    }
+
+    /* =========================================================================
+       11C. TỜ NOTE LỖI SAI CHO TỪNG ĐỀ (LƯU VĨNH VIỄN TRONG LOCALSTORAGE)
+       ========================================================================= */
+    function getExamNoteKey(exam) {
+      if (!exam) return "unknown";
+      if (exam.isPdf) return `pdf::${String(exam.title || "pdf").trim().toLowerCase()}`;
+      return String(exam.id || exam.title || "default");
+    }
+
+    function getExamNoteObj(exam) {
+      const key = getExamNoteKey(exam);
+      return app.examNotes[key] || { text: "", updatedAt: "", examTitle: exam?.title || "" };
+    }
+
+    function hasExamNote(exam) {
+      const obj = getExamNoteObj(exam);
+      return Boolean(obj && obj.text && obj.text.trim().length > 0);
+    }
+
+    function saveExamNoteText(exam, text) {
+      if (!exam) return;
+      const key = getExamNoteKey(exam);
+      const trimmed = String(text || "");
+      const nowStr = new Date().toLocaleString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+      if (!trimmed.trim()) {
+        delete app.examNotes[key];
+      } else {
+        app.examNotes[key] = { text: trimmed, updatedAt: nowStr, examTitle: exam.title || "" };
+      }
+      lsSet(STORAGE.EXAM_NOTES, app.examNotes);
+      return nowStr;
+    }
+
+    function openOtsNoteDrawer(prefillLine = "") {
+      const exam = app.ots.exam;
+      if (!exam) return;
+      document.getElementById("otsScratchpad")?.classList.remove("open");
+      const drawer = document.getElementById("otsNoteDrawer");
+      const ta = document.getElementById("otsNoteTextarea");
+      const noteObj = getExamNoteObj(exam);
+
+      document.getElementById("otsNoteExamTitle").textContent = `${exam.title} (Mã ${exam.examCode || "?"})`;
+      ta.value = noteObj.text || "";
+      document.getElementById("otsNoteUpdatedAt").textContent = noteObj.updatedAt ? `Cập nhật: ${noteObj.updatedAt}` : "Chưa có ghi chú";
+      document.getElementById("otsNoteSaveState").textContent = "✓ Tự động lưu trên máy bạn";
+      document.getElementById("otsNoteInsertWrongBtn").style.display = app.ots.submitted ? "inline-block" : "none";
+
+      if (prefillLine) {
+        const cur = ta.value;
+        const sep = cur.trim().length > 0 ? (cur.endsWith("\n") ? "" : "\n") : "";
+        ta.value = cur + sep + prefillLine;
+        const ts = saveExamNoteText(exam, ta.value);
+        document.getElementById("otsNoteUpdatedAt").textContent = `Cập nhật: ${ts}`;
+        document.getElementById("otsNoteSaveState").textContent = "✓ Đã thêm & lưu tự động";
+      }
+
+      drawer.classList.add("open");
+      ta.focus();
+      ta.selectionStart = ta.selectionEnd = ta.value.length;
+      ta.scrollTop = ta.scrollHeight;
+    }
+
+    function closeOtsNoteDrawer() {
+      document.getElementById("otsNoteDrawer")?.classList.remove("open");
+    }
+
+    function insertWrongQuestionsIntoOtsNote() {
+      const exam = app.ots.exam;
+      if (!exam || !app.ots.submitted) {
+        showToast("Hãy nộp bài trước để máy tự lọc các câu làm sai nhé!");
+        return;
+      }
+      const hasKey = !app.ots.isPdfMode || app.ots.hasAnswerKey;
+      if (!hasKey) {
+        showToast("Đề PDF này chưa nhập đáp án nên chưa phân biệt được câu sai.");
+        return;
+      }
+      const wrongs = exam.questions.filter((q) => q.answer && app.ots.answers[q.id] !== q.answer);
+      if (wrongs.length === 0) {
+        showToast("🎉 Xuất sắc! Bạn không sai câu nào trong bài này!");
+        return;
+      }
+
+      const ta = document.getElementById("otsNoteTextarea");
+      const stamp = new Date().toLocaleString("vi-VN", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+      const lines = wrongs.map((q) => {
+        const pick = app.ots.answers[q.id] ? `Chọn ${app.ots.answers[q.id]}` : "Bỏ trống";
+        const snippet = app.ots.isPdfMode
+          ? ""
+          : ` — ${String(q.question || "").replace(/\s+/g, " ").trim().slice(0, 75)}${q.question.length > 75 ? "..." : ""}`;
+        return `• Câu ${q.id} (${pick} → Đúng ${q.answer})${snippet}`;
+      });
+      const block = `--- Lỗi sai cần nhớ (${stamp} • ${wrongs.length} câu) ---\n${lines.join("\n")}\n`;
+      const sep = ta.value.trim().length > 0 ? "\n\n" : "";
+      ta.value = ta.value.trimEnd() + sep + block;
+      const ts = saveExamNoteText(exam, ta.value);
+      document.getElementById("otsNoteUpdatedAt").textContent = `Cập nhật: ${ts}`;
+      document.getElementById("otsNoteSaveState").textContent = `✓ Đã chép ${wrongs.length} câu sai & lưu`;
+      ta.scrollTop = ta.scrollHeight;
+      showToast(`✨ Đã chép ${wrongs.length} câu sai/bỏ trống vào tờ Note!`);
+    }
+
+    function openExamNoteModal(exam) {
+      if (!exam) return;
+      app.noteModalExam = exam;
+      const noteObj = getExamNoteObj(exam);
+      document.getElementById("examNoteModalTitle").textContent = `📒 Tờ Note lỗi sai — ${exam.title}`;
+      const ta = document.getElementById("modalNoteTextarea");
+      ta.value = noteObj.text || "";
+      document.getElementById("modalNoteSaveState").textContent = noteObj.updatedAt
+        ? `✓ Lần lưu gần nhất: ${noteObj.updatedAt}`
+        : "✓ Tự động lưu trên máy bạn";
+      document.getElementById("examNoteModal").classList.add("open");
+      setTimeout(() => {
+        ta.focus();
+        ta.selectionStart = ta.selectionEnd = ta.value.length;
+      }, 60);
+    }
+
+    function closeExamNoteModal() {
+      document.getElementById("examNoteModal")?.classList.remove("open");
+      app.noteModalExam = null;
+      renderDashboard();
     }
 
     /* =========================================================================
@@ -8214,6 +8574,7 @@ CẤU TRÚC JSON CHUẨN:
 
       // Scratchpad (Giấy nháp)
       document.getElementById("otsScratchBtn").addEventListener("click", () => {
+        closeOtsNoteDrawer();
         document.getElementById("otsScratchpad").classList.toggle("open");
       });
       document.getElementById("closeScratchBtn").addEventListener("click", () => {
@@ -8221,6 +8582,85 @@ CẤU TRÚC JSON CHUẨN:
       });
       document.getElementById("clearScratchBtn").addEventListener("click", () => {
         document.getElementById("otsScratchTextarea").value = "";
+      });
+
+      // Per-Exam Error Note Drawer (in OTS Room)
+      document.getElementById("otsBannerNoteBtn").addEventListener("click", () => {
+        const d = document.getElementById("otsNoteDrawer");
+        if (d.classList.contains("open")) closeOtsNoteDrawer();
+        else openOtsNoteDrawer();
+      });
+      document.getElementById("otsPieNoteBtn").addEventListener("click", () => openOtsNoteDrawer());
+      document.getElementById("closeOtsNoteBtn").addEventListener("click", closeOtsNoteDrawer);
+      document.getElementById("otsNoteInsertWrongBtn").addEventListener("click", insertWrongQuestionsIntoOtsNote);
+      document.getElementById("otsNoteTextarea").addEventListener("input", (e) => {
+        if (!app.ots.exam) return;
+        const ts = saveExamNoteText(app.ots.exam, e.target.value);
+        document.getElementById("otsNoteSaveState").textContent = "✓ Đã lưu tự động";
+        document.getElementById("otsNoteUpdatedAt").textContent = e.target.value.trim() ? `Cập nhật: ${ts}` : "Trống";
+      });
+      document.getElementById("otsNoteCopyBtn").addEventListener("click", async () => {
+        const txt = document.getElementById("otsNoteTextarea").value;
+        if (!txt.trim()) { showToast("Tờ Note đang trống."); return; }
+        try { await navigator.clipboard.writeText(txt); showToast("📋 Đã sao chép tờ Note!"); }
+        catch { document.getElementById("otsNoteTextarea").select(); document.execCommand("copy"); showToast("📋 Đã sao chép tờ Note!"); }
+      });
+      document.getElementById("otsNoteClearBtn").addEventListener("click", () => {
+        const ta = document.getElementById("otsNoteTextarea");
+        if (!ta.value.trim()) return;
+        openConfirm({
+          title: "Xóa tờ Note lỗi sai",
+          msg: "Bạn có chắc muốn xóa sạch ghi chú lỗi sai của đề này không?",
+          okText: "🗑 Xóa sạch Note",
+          showStats: false,
+          onOk: () => {
+            ta.value = "";
+            saveExamNoteText(app.ots.exam, "");
+            document.getElementById("otsNoteUpdatedAt").textContent = "Chưa có ghi chú";
+            showToast("Đã xóa nội dung tờ Note của đề này.");
+          }
+        });
+      });
+
+      // Dashboard Exam Note Modal
+      document.getElementById("examNoteModalCloseBtn").addEventListener("click", closeExamNoteModal);
+      document.getElementById("examNoteModalDoneBtn").addEventListener("click", closeExamNoteModal);
+      document.getElementById("examNoteModal").addEventListener("click", (e) => {
+        if (e.target.id === "examNoteModal") closeExamNoteModal();
+      });
+      document.getElementById("modalNoteTextarea").addEventListener("input", (e) => {
+        if (!app.noteModalExam) return;
+        const ts = saveExamNoteText(app.noteModalExam, e.target.value);
+        document.getElementById("modalNoteSaveState").textContent = e.target.value.trim()
+          ? `✓ Đã lưu tự động lúc ${ts}`
+          : "✓ Đã xóa ghi chú";
+      });
+      document.getElementById("modalNoteCopyBtn").addEventListener("click", async () => {
+        const txt = document.getElementById("modalNoteTextarea").value;
+        if (!txt.trim()) { showToast("Tờ Note đang trống."); return; }
+        try { await navigator.clipboard.writeText(txt); showToast("📋 Đã sao chép tờ Note!"); }
+        catch { document.getElementById("modalNoteTextarea").select(); document.execCommand("copy"); showToast("📋 Đã sao chép tờ Note!"); }
+      });
+      document.getElementById("modalNoteClearBtn").addEventListener("click", () => {
+        const ta = document.getElementById("modalNoteTextarea");
+        if (!ta.value.trim() || !app.noteModalExam) return;
+        openConfirm({
+          title: "Xóa tờ Note lỗi sai",
+          msg: `Xóa toàn bộ ghi chú của "${app.noteModalExam.title}"?`,
+          okText: "🗑 Xóa Note",
+          showStats: false,
+          onOk: () => {
+            ta.value = "";
+            saveExamNoteText(app.noteModalExam, "");
+            document.getElementById("modalNoteSaveState").textContent = "✓ Đã xóa ghi chú";
+            showToast("Đã xóa tờ Note.");
+          }
+        });
+      });
+      document.getElementById("modalNoteStartExamBtn").addEventListener("click", () => {
+        const ex = app.noteModalExam;
+        closeExamNoteModal();
+        if (ex) enterOtsRoom(ex);
       });
 
       // Theory search
@@ -8391,7 +8831,7 @@ CẤU TRÚC JSON CHUẨN:
         const tag = (e.target.tagName || "").toLowerCase();
         if (tag === "input" || tag === "textarea" || tag === "select") return;
         if (document.querySelector(".modal-backdrop.open")) {
-          if (e.key === "Escape") { closeConfirm(); closeManagerModal(); closeChapterReviewModal(); closePdfExamModal(); }
+          if (e.key === "Escape") { closeConfirm(); closeManagerModal(); closeChapterReviewModal(); closePdfExamModal(); closeExamNoteModal(); }
           return;
         }
         if (!app.ots.active) return;
@@ -8415,6 +8855,7 @@ CẤU TRÚC JSON CHUẨN:
       }
       app.savedExams = lsGet(STORAGE.EXAMS, []);
       app.customChapterQuestions = lsGet(STORAGE.CHAPTER_BANKS, []);
+      app.examNotes = lsGet(STORAGE.EXAM_NOTES, {});
       app.history = lsGet(STORAGE.HISTORY, []);
       app.chapterProgress = lsGet(STORAGE.CHAPTER_PROG, {});
       app.streak = { dailyCounts: {}, frozenDates: [], freezesLeft: 2, bestStreak: 0, ...lsGet(STORAGE.STREAK, {}) };
