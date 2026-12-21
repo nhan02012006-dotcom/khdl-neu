@@ -518,10 +518,10 @@
       color: var(--text-muted);
     }
 
-    /* Dashboard 2-Column Body */
+    /* Dashboard 2-Column Body (Exam List focus) */
     .dash-grid {
       display: grid;
-      grid-template-columns: minmax(0, 2fr) minmax(300px, 0.92fr);
+      grid-template-columns: minmax(0, 2.25fr) minmax(280px, 0.85fr);
       gap: 18px;
       align-items: start;
     }
@@ -558,43 +558,210 @@
       font-weight: 600;
     }
 
-    /* Mock Exam Feature Card */
+    /* Big Final Exam List Card */
     .mock-exam-card {
       background: var(--bg-card-grad);
       border: 2px solid var(--border-primary);
-      margin-bottom: 18px;
+      padding: 20px 22px;
     }
 
-    .mock-exam-body {
+    .exam-list-toolbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 18px;
+      gap: 10px;
       flex-wrap: wrap;
+      padding: 11px 13px;
+      margin-bottom: 14px;
+      border-radius: 11px;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-light);
     }
 
-    .mock-exam-info {
+    .exam-list-search {
       flex: 1;
-      min-width: 260px;
+      min-width: 200px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 13.2px;
+      font-weight: 600;
     }
 
-    .exam-selector-row {
+    .exam-list-search:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-glow);
+    }
+
+    .final-exam-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .final-exam-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 15px 18px;
+      border-radius: 13px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-soft);
+      box-shadow: var(--shadow-xs);
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .final-exam-row:hover {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-1px);
+    }
+
+    .final-exam-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .exam-code-tile {
+      width: 58px;
+      height: 58px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--border-primary), var(--primary));
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px var(--primary-glow);
+      line-height: 1.1;
+    }
+
+    .exam-code-tile small {
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      opacity: 0.9;
+      letter-spacing: 0.05em;
+    }
+
+    .exam-code-tile strong {
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .final-exam-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .final-exam-title-row {
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-bottom: 12px;
       flex-wrap: wrap;
+      margin-bottom: 5px;
+    }
+
+    .final-exam-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1.3;
+    }
+
+    .final-exam-sub {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.6px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .final-exam-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .exam-best-box {
+      min-width: 128px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-light);
+      background: var(--bg-subtle);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.2;
+    }
+
+    .exam-best-box .best-lbl {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .exam-best-box .best-val {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--text-muted);
+    }
+
+    .exam-best-box.score-high {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+    .exam-best-box.score-high .best-val,
+    .exam-best-box.score-high .best-lbl { color: var(--success); }
+
+    .exam-best-box.score-mid {
+      background: var(--warning-bg);
+      border-color: var(--warning);
+    }
+    .exam-best-box.score-mid .best-val,
+    .exam-best-box.score-mid .best-lbl { color: var(--warning); }
+
+    .exam-best-box.score-low {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+    .exam-best-box.score-low .best-val,
+    .exam-best-box.score-low .best-lbl { color: var(--danger); }
+
+    .final-exam-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .exam-select {
       flex: 1;
-      min-width: 220px;
+      min-width: 200px;
       padding: 8px 12px;
       border-radius: 8px;
       border: 1.5px solid var(--border-soft);
       background: var(--bg-subtle);
       color: var(--text-main);
-      font-size: 13.5px;
+      font-size: 13.2px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -603,6 +770,11 @@
       outline: none;
       border-color: var(--primary);
       box-shadow: 0 0 0 3px var(--primary-glow);
+    }
+
+    @media (max-width: 720px) {
+      .final-exam-row { flex-direction: column; align-items: stretch; }
+      .final-exam-right { justify-content: space-between; width: 100%; }
     }
 
     .mock-metrics {
@@ -2570,83 +2742,62 @@
             <div class="welcome-kicker">✨ <span data-i18n="courseBadge">Khoa học dữ liệu trong Kinh tế và Kinh doanh</span></div>
             <h1 id="welcomeHeading">Chào mừng trở lại, Nguyễn Thanh Nhàn!</h1>
             <p data-i18n="welcomeDesc">
-              Luyện tập từng chương có giải thích tức thì hoặc vào phòng thi thử chuẩn OTS Client 60 phút để kiểm tra tốc độ và kiến thức.
+              Không gian luyện đề thi cuối kì chuẩn OTS Client 60 phút — nạp đề JSON hoặc đăng file PDF thi trực tiếp, chấm điểm hệ 10 &amp; giải thích chi tiết.
             </p>
           </div>
           <div class="overview-stats">
             <div class="kpi-card">
-              <span class="kpi-val" id="kpiExams">1</span>
-              <span class="kpi-lbl" data-i18n="kpiExams">Mã đề thi</span>
+              <span class="kpi-val" id="kpiExams">3</span>
+              <span class="kpi-lbl" data-i18n="kpiExams">Đề thi cuối kì</span>
             </div>
             <div class="kpi-card">
-              <span class="kpi-val">8</span>
-              <span class="kpi-lbl" data-i18n="kpiChapters">Chương học</span>
-            </div>
-            <div class="kpi-card">
-              <span class="kpi-val" id="kpiQuestions">42</span>
+              <span class="kpi-val" id="kpiQuestions">125</span>
               <span class="kpi-lbl" data-i18n="kpiQuestions">Tổng câu hỏi</span>
             </div>
             <div class="kpi-card">
-              <span class="kpi-val" id="kpiDuration">60:00</span>
-              <span class="kpi-lbl" data-i18n="kpiDuration">Thời gian thi</span>
+              <span class="kpi-val" id="kpiAttempts">0</span>
+              <span class="kpi-lbl" data-i18n="kpiAttempts">Lượt đã thi</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-val" id="kpiBestOverall">—</span>
+              <span class="kpi-lbl" data-i18n="kpiBestOverall">Điểm cao nhất</span>
             </div>
           </div>
         </div>
 
         <div class="dash-grid">
-          <!-- Left Column: Mock Exam + 8 Chapters -->
+          <!-- Left Column: Big Final Exam List -->
           <div>
-            <!-- Mock Exam Card -->
             <div class="card mock-exam-card">
-              <div class="section-head">
+              <div class="section-head" style="margin-bottom: 12px;">
                 <div>
-                  <h2 class="section-title">🖥️ <span data-i18n="mockExamTitle">Phòng thi thử chuẩn OTS Client</span></h2>
-                  <p class="section-sub" data-i18n="mockExamSub">Mô phỏng giao diện thi máy thật, đếm ngược, cắm cờ, chấm điểm hệ 10 &amp; lời giải chi tiết.</p>
+                  <h2 class="section-title" style="font-size: 19px;">🖥️ <span data-i18n="mockExamTitle">Danh sách Đề thi cuối kì (OTS Client)</span></h2>
+                  <p class="section-sub" data-i18n="mockExamSub">Chọn đề để vào thẳng phòng thi máy 60 phút, xem điểm cao nhất sau các lần thi và đối chiếu giải thích chi tiết.</p>
                 </div>
-                <span class="badge-pill" data-i18n="noMaterials">Không dùng tài liệu</span>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                  <button type="button" class="btn btn-primary btn-sm" id="dashPdfExamBtn">📄 <span data-i18n="startPdfExamBtn">Đăng file PDF thi ngay</span></button>
+                  <button type="button" class="btn btn-soft btn-sm" id="dashImportBtn">➕ <span data-i18n="importMoreExams">Nạp thêm đề JSON</span></button>
+                </div>
               </div>
 
-              <div class="mock-exam-body">
-                <div class="mock-exam-info">
-                  <div class="exam-selector-row">
-                    <label for="dashExamSelect" style="font-size: 13px; font-weight: 700; color: var(--text-secondary);" data-i18n="selectExamLabel">Chọn mã đề:</label>
-                    <select id="dashExamSelect" class="exam-select"></select>
-                    <select id="dashExamSortSelect" class="exam-select" style="flex: 0 0 auto; min-width: 165px; font-size: 12.5px;" title="Sắp xếp danh sách đề thi">
-                      <option value="newest">🕒 Mới đăng nhất</option>
-                      <option value="oldest">⏳ Cũ nhất trước</option>
-                      <option value="alpha_asc">🔤 Tên đề A → Z</option>
-                      <option value="alpha_desc">🔡 Tên đề Z → A</option>
-                      <option value="code_asc">🔢 Mã đề tăng dần</option>
-                      <option value="code_desc">🔢 Mã đề giảm dần</option>
-                      <option value="qcount_desc">📝 Số câu nhiều nhất</option>
-                    </select>
-                    <button type="button" class="btn btn-danger-outline btn-sm" id="dashDeleteExamBtn" style="display: none; white-space: nowrap;" title="Xóa đề tự thêm đang chọn khỏi kho lưu trữ">🗑 Xóa đề này</button>
-                  </div>
-                  <div class="mock-metrics">
-                    <span class="mock-metric-chip">📝 <span id="dashExamQCount">42 câu</span></span>
-                    <span class="mock-metric-chip">⏱️ <span id="dashExamDuration">60:00</span></span>
-                    <span class="mock-metric-chip best">🏅 <span data-i18n="bestScoreLabel">Điểm cao nhất:</span> <strong id="dashBestScore">Chưa thi</strong></span>
-                    <span class="mock-metric-chip">📊 <span id="dashAttemptCount">0 lượt thi</span></span>
-                  </div>
-                </div>
-                <div class="mock-exam-actions">
-                  <button type="button" class="btn btn-primary btn-lg" id="startMockExamBtn">🚀 <span data-i18n="startExamBtn">Bắt đầu thi thử</span></button>
-                  <button type="button" class="btn btn-soft btn-sm" id="dashPdfExamBtn">📄 <span data-i18n="startPdfExamBtn">Đăng file PDF thi ngay</span></button>
-                  <button type="button" class="btn btn-outline btn-sm" id="dashImportBtn">➕ <span data-i18n="importMoreExams">Nạp thêm đề JSON</span></button>
+              <div class="exam-list-toolbar">
+                <input type="search" id="dashExamSearch" class="exam-list-search" placeholder="🔍 Tìm nhanh theo tên đề hoặc mã đề..." />
+                <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+                  <label for="dashExamSortSelect" style="font-size: 12.2px; font-weight: 800; color: var(--primary-dark);">↕️ Sắp xếp:</label>
+                  <select id="dashExamSortSelect" class="exam-select" style="flex: 0 0 auto; min-width: 175px; padding: 6px 10px; font-size: 12.5px;" title="Sắp xếp danh sách đề thi">
+                    <option value="newest">🕒 Mới đăng nhất</option>
+                    <option value="oldest">⏳ Cũ nhất trước</option>
+                    <option value="alpha_asc">🔤 Tên đề A → Z</option>
+                    <option value="alpha_desc">🔡 Tên đề Z → A</option>
+                    <option value="code_asc">🔢 Mã đề tăng dần</option>
+                    <option value="code_desc">🔢 Mã đề giảm dần</option>
+                    <option value="best_desc">🏅 Điểm cao nhất</option>
+                    <option value="qcount_desc">📝 Số câu nhiều nhất</option>
+                  </select>
                 </div>
               </div>
-            </div>
 
-            <!-- 8 Chapters Practice Grid -->
-            <div class="card">
-              <div class="section-head">
-                <div>
-                  <h2 class="section-title">📚 <span data-i18n="chapterPracticeTitle">Luyện tập theo chương (8 chương)</span></h2>
-                  <p class="section-sub" data-i18n="chapterPracticeSub">Chọn bất kỳ chương nào để luyện ngay — trả lời biết đúng/sai tức thì kèm giải thích chi tiết.</p>
-                </div>
-                <button type="button" class="btn btn-soft btn-sm" id="practiceAllBtn">⚡ <span data-i18n="practiceAllBtn">Luyện nhanh tất cả</span></button>
-              </div>
-              <div class="chapters-grid" id="chaptersGrid"></div>
+              <div class="final-exam-list" id="dashExamList"></div>
             </div>
           </div>
 
@@ -2783,10 +2934,9 @@
               <h2 class="section-title">🕒 <span data-i18n="recentHistoryTitle">Lịch sử bài làm chi tiết</span></h2>
               <span class="badge-pill" id="lbTotalAllBadge">0 bản ghi</span>
             </div>
-            <div class="history-filter-pills" id="historyModePills">
+            <div class="history-filter-pills" id="historyModePills" style="display: none;">
               <button type="button" class="filter-btn active" data-hmode="all">Tất cả</button>
               <button type="button" class="filter-btn" data-hmode="mock">🖥️ Thi thử OTS</button>
-              <button type="button" class="filter-btn" data-hmode="chapter">📚 Luyện chương</button>
             </div>
             <div class="data-table-wrap" id="historyTableWrap"></div>
           </div>
@@ -3194,6 +3344,7 @@
                 <option value="alpha_desc">🔡 Tên đề Z → A</option>
                 <option value="code_asc">🔢 Mã đề tăng dần</option>
                 <option value="code_desc">🔢 Mã đề giảm dần</option>
+                <option value="best_desc">🏅 Điểm cao nhất</option>
                 <option value="qcount_desc">📝 Số câu nhiều nhất</option>
               </select>
             </div>
@@ -3206,10 +3357,10 @@
           <div class="upload-dropzone" id="jsonDropzone">
             <input type="file" id="jsonFileInput" accept=".json,application/json" style="display: none;" />
             <p>📄 Nhấn để chọn tệp JSON từ máy tính (hoặc kéo thả vào đây)</p>
-            <small>Hỗ trợ nạp thành Đề thi thử OTS mới hoặc bổ sung câu hỏi vào Luyện tập theo chương</small>
+            <small>Hỗ trợ nạp thành Đề thi cuối kì OTS mới và lưu ngay trên máy bạn</small>
           </div>
 
-          <div class="import-mode-row">
+          <div class="import-mode-row" style="display: none;">
             <span>Loại dữ liệu nạp:</span>
             <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
               <input type="radio" name="importType" value="exam" checked /> Đề thi thử (và đồng bộ vào chương)
@@ -5136,21 +5287,18 @@ CẤU TRÚC JSON CHUẨN:
         pdfExamNav: "Thi từ PDF",
         startPdfExamBtn: "Đăng file PDF thi ngay",
         courseBadge: "Khoa học dữ liệu trong Kinh tế và Kinh doanh",
-        welcomeDesc: "Luyện tập từng chương có giải thích tức thì hoặc vào phòng thi thử chuẩn OTS Client 60 phút để kiểm tra tốc độ và kiến thức.",
-        kpiExams: "Mã đề thi",
-        kpiChapters: "Chương học",
+        welcomeDesc: "Không gian luyện đề thi cuối kì chuẩn OTS Client 60 phút — nạp đề JSON hoặc đăng file PDF thi trực tiếp, chấm điểm hệ 10 & giải thích chi tiết.",
+        kpiExams: "Đề thi cuối kì",
         kpiQuestions: "Tổng câu hỏi",
-        kpiDuration: "Thời gian thi",
-        mockExamTitle: "Phòng thi thử chuẩn OTS Client",
-        mockExamSub: "Mô phỏng giao diện thi máy thật, đếm ngược, cắm cờ, chấm điểm hệ 10 & lời giải chi tiết.",
+        kpiAttempts: "Lượt đã thi",
+        kpiBestOverall: "Điểm cao nhất",
+        mockExamTitle: "Danh sách Đề thi cuối kì (OTS Client)",
+        mockExamSub: "Chọn đề để vào thẳng phòng thi máy 60 phút, xem điểm cao nhất sau các lần thi và đối chiếu giải thích chi tiết.",
         noMaterials: "Không dùng tài liệu",
         selectExamLabel: "Chọn mã đề:",
         bestScoreLabel: "Điểm cao nhất:",
         startExamBtn: "Bắt đầu thi thử",
         importMoreExams: "Nạp thêm đề JSON",
-        chapterPracticeTitle: "Luyện tập theo chương (8 chương)",
-        chapterPracticeSub: "Chọn bất kỳ chương nào để luyện ngay — trả lời biết đúng/sai tức thì kèm giải thích chi tiết.",
-        practiceAllBtn: "Luyện nhanh tất cả",
         streakTitle: "Chuỗi ngày học (Streak)",
         streakCurrentLbl: "Chuỗi hiện tại",
         streakBestLbl: "Kỷ lục",
@@ -5178,21 +5326,18 @@ CẤU TRÚC JSON CHUẨN:
         pdfExamNav: "PDF Exam",
         startPdfExamBtn: "Upload PDF Exam",
         courseBadge: "Data Science in Economics & Business",
-        welcomeDesc: "Practice chapter-by-chapter with instant explanations or take a 60-minute OTS Client simulated exam.",
-        kpiExams: "Exam Sets",
-        kpiChapters: "Chapters",
+        welcomeDesc: "Dedicated 60-minute OTS Client final exam simulator — import JSON exams or upload PDFs directly with 10-point grading & explanations.",
+        kpiExams: "Final Exams",
         kpiQuestions: "Questions",
-        kpiDuration: "Exam Time",
-        mockExamTitle: "OTS Client Mock Exam Room",
-        mockExamSub: "Realistic exam client with countdown, flagging, 10-point grading & detailed explanations.",
+        kpiAttempts: "Attempts",
+        kpiBestOverall: "Best Score",
+        mockExamTitle: "Final Exam List (OTS Client)",
+        mockExamSub: "Select any exam to start a 60-minute OTS simulation, track your best scores and review detailed explanations.",
         noMaterials: "Closed-book exam",
         selectExamLabel: "Select Exam:",
         bestScoreLabel: "Best score:",
         startExamBtn: "Start Mock Exam",
         importMoreExams: "Import JSON Exam",
-        chapterPracticeTitle: "Practice by Chapter (8 Chapters)",
-        chapterPracticeSub: "Click any chapter to practice immediately with instant feedback and detailed rationale.",
-        practiceAllBtn: "Quick Practice All",
         streakTitle: "Study Streak",
         streakCurrentLbl: "Current Streak",
         streakBestLbl: "Best",
@@ -5226,6 +5371,7 @@ CẤU TRÚC JSON CHUẨN:
 
     const app = {
       screen: "dashboard",
+      dashExamQuery: "",
       prefs: { lang: "vi", sound: true, softMode: false, examSort: "newest" },
       student: { id: "11220001", name: "Nguyễn Thanh Nhàn", dob: "01/01/2004" },
       savedExams: [],
@@ -5405,8 +5551,25 @@ CẤU TRÚC JSON CHUẨN:
       return "";
     }
 
+    function getExamAttemptStats(examId) {
+      const attempts = app.history.filter((h) => h.mode === "mock" && h.examId === examId);
+      if (attempts.length === 0) {
+        return { count: 0, bestScore: -1, bestRecord: null, latestRecord: null };
+      }
+      let bestRec = attempts[0];
+      attempts.forEach((h) => {
+        if (Number(h.score) > Number(bestRec.score)) bestRec = h;
+      });
+      return {
+        count: attempts.length,
+        bestScore: Number(bestRec.score),
+        bestRecord: bestRec,
+        latestRecord: attempts[0]
+      };
+    }
+
     function setExamSort(mode) {
-      const valid = ["newest", "oldest", "alpha_asc", "alpha_desc", "code_asc", "code_desc", "qcount_desc"];
+      const valid = ["newest", "oldest", "alpha_asc", "alpha_desc", "code_asc", "code_desc", "best_desc", "qcount_desc"];
       app.prefs.examSort = valid.includes(mode) ? mode : "newest";
       lsSet(STORAGE.PREFS, app.prefs);
       const dSel = document.getElementById("dashExamSortSelect");
@@ -5426,7 +5589,11 @@ CẤU TRÚC JSON CHUẨN:
       const cmpText = (a, b) => String(a || "").localeCompare(String(b || ""), "vi", { numeric: true, sensitivity: "base" });
 
       return list
-        .map((ex, idx) => ({ ex, ts: getExamTimestamp(ex, idx) }))
+        .map((ex, idx) => ({
+          ex,
+          ts: getExamTimestamp(ex, idx),
+          best: sortMode === "best_desc" ? getExamAttemptStats(ex.id).bestScore : -1
+        }))
         .sort((a, b) => {
           if (sortMode === "newest") return b.ts - a.ts;
           if (sortMode === "oldest") return a.ts - b.ts;
@@ -5434,6 +5601,7 @@ CẤU TRÚC JSON CHUẨN:
           if (sortMode === "alpha_desc") return cmpText(b.ex.title, a.ex.title) || cmpText(b.ex.examCode, a.ex.examCode);
           if (sortMode === "code_asc") return cmpText(a.ex.examCode, b.ex.examCode) || cmpText(a.ex.title, b.ex.title);
           if (sortMode === "code_desc") return cmpText(b.ex.examCode, a.ex.examCode) || cmpText(b.ex.title, a.ex.title);
+          if (sortMode === "best_desc") return (b.best - a.best) || cmpText(a.ex.title, b.ex.title);
           if (sortMode === "qcount_desc") return (b.ex.questions.length - a.ex.questions.length) || cmpText(a.ex.title, b.ex.title);
           return b.ts - a.ts;
         })
@@ -5604,6 +5772,7 @@ CẤU TRÚC JSON CHUẨN:
     function renderDashboard() {
       const exams = getAllExams();
       const pool = getAllQuestionsPool();
+      const mockHistory = app.history.filter((h) => h.mode === "mock");
 
       document.getElementById("welcomeHeading").textContent =
         app.prefs.lang === "en"
@@ -5612,66 +5781,129 @@ CẤU TRÚC JSON CHUẨN:
 
       document.getElementById("kpiExams").textContent = exams.length;
       document.getElementById("kpiQuestions").textContent = pool.length;
-
-      // Populate exam selector
-      const sel = document.getElementById("dashExamSelect");
-      if (!exams.some((e) => e.id === app.selectedDashExamId)) {
-        app.selectedDashExamId = DEFAULT_EXAM.id;
-      }
-      sel.innerHTML = exams.map((ex) => `
-        <option value="${escapeHtml(ex.id)}" ${ex.id === app.selectedDashExamId ? "selected" : ""}>
-          ${escapeHtml(ex.title)} (Mã ${escapeHtml(ex.examCode)} • ${ex.questions.length} câu • ${ex.durationMinutes}p)
-        </option>
-      `).join("");
+      document.getElementById("kpiAttempts").textContent = mockHistory.length;
+      document.getElementById("kpiBestOverall").textContent =
+        mockHistory.length > 0 ? Math.max(...mockHistory.map((h) => Number(h.score))).toFixed(2) : "—";
 
       const dashSortSel = document.getElementById("dashExamSortSelect");
       if (dashSortSel) dashSortSel.value = app.prefs.examSort || "newest";
-      const activeExam = exams.find((e) => e.id === app.selectedDashExamId) || DEFAULT_EXAM;
-      const dashDelBtn = document.getElementById("dashDeleteExamBtn");
-      if (dashDelBtn) dashDelBtn.style.display = activeExam.isDefault ? "none" : "inline-flex";
-      document.getElementById("kpiDuration").textContent = `${String(activeExam.durationMinutes).padStart(2, "0")}:00`;
-      document.getElementById("dashExamQCount").textContent = `${activeExam.questions.length} ${app.prefs.lang === "en" ? "questions" : "câu"}`;
-      document.getElementById("dashExamDuration").textContent = `${String(activeExam.durationMinutes).padStart(2, "0")}:00`;
 
-      const mockAttempts = app.history.filter((h) => h.mode === "mock" && h.examId === activeExam.id);
-      const best = mockAttempts.length > 0
-        ? Math.max(...mockAttempts.map((h) => Number(h.score))).toFixed(2) + " / 10"
-        : (app.prefs.lang === "en" ? "Not taken" : "Chưa thi");
-      document.getElementById("dashBestScore").textContent = best;
-      document.getElementById("dashAttemptCount").textContent =
-        `${mockAttempts.length} ${app.prefs.lang === "en" ? "attempts" : "lượt thi"}`;
+      // Filter by search query
+      const q = (app.dashExamQuery || "").trim().toLowerCase();
+      const filtered = q
+        ? exams.filter((ex) =>
+            `${ex.title} ${ex.examCode} ${ex.subject || ""}`.toLowerCase().includes(q)
+          )
+        : exams;
 
-      // Render 8 chapters grid
-      const grid = document.getElementById("chaptersGrid");
-      grid.innerHTML = CHAPTERS.map((ch) => {
-        const chQs = getQuestionsByChapter(ch.id);
-        const prog = app.chapterProgress[ch.id] || { correctIds: [] };
-        const validSet = new Set(chQs.map((q) => q.question.trim().toLowerCase()));
-        const mastered = (prog.correctIds || []).filter((k) => validSet.has(k)).length;
-        const pct = chQs.length > 0 ? Math.round((mastered / chQs.length) * 100) : 0;
-        const chTitle = app.prefs.lang === "en" ? ch.nameEn : ch.name;
-        return `
-          <button type="button" class="chapter-card" data-chapter="${ch.id}">
-            <div class="chapter-top">
-              <span class="chapter-num">C${ch.id}</span>
-              <div class="chapter-title-wrap">
-                <div class="chapter-name">${escapeHtml(chTitle)}</div>
-                <div class="chapter-desc">${escapeHtml(ch.desc)}</div>
-              </div>
+      const listEl = document.getElementById("dashExamList");
+      const dupeCount = countDuplicateCustomExams();
+      let html = "";
+
+      if (dupeCount > 0 && !q) {
+        html += `
+          <div class="final-exam-row" style="background: var(--warning-bg); border-color: var(--warning); padding: 11px 15px;">
+            <div style="font-size: 13px; font-weight: 700; color: var(--warning);">
+              ⚠️ Phát hiện <strong>${dupeCount} đề tự thêm bị trùng lặp</strong> — nhấn để xóa gọn và giữ lại 1 bản duy nhất.
             </div>
-            <div class="chapter-foot">
-              <div class="chapter-meta">
-                <span>${chQs.length} ${app.prefs.lang === "en" ? "questions" : "câu hỏi"}</span>
-                <span style="color: var(--primary);">${mastered}/${chQs.length} (${pct}%)</span>
-              </div>
-              <div class="mini-bar"><div class="mini-bar-fill" style="width: ${pct}%;"></div></div>
-            </div>
-          </button>
+            <button type="button" class="btn btn-warning-active btn-sm" id="dashDedupeBtn" style="white-space: nowrap;">🧹 Xóa ${dupeCount} đề trùng</button>
+          </div>
         `;
-      }).join("");
+      }
 
-      grid.querySelectorAll(".chapter-card").forEach((btn) => {
-        btn.addEventListener("click", () => startChapterPractice(Number(btn.dataset.chapter)));
+      if (filtered.length === 0) {
+        html += `<div class="empty-state">Không tìm thấy đề thi nào khớp với từ khóa "${escapeHtml(app.dashExamQuery)}".</div>`;
+      } else {
+        html += filtered.map((ex) => {
+          const st = getExamAttemptStats(ex.id);
+          const upTime = formatExamUploadTime(ex);
+          let bestCls = "";
+          let bestMain = app.prefs.lang === "en" ? "Not taken" : "Chưa thi";
+          let bestSub = app.prefs.lang === "en" ? "0 attempts" : "Chưa có điểm";
+          if (st.count > 0) {
+            bestCls = st.bestScore >= 8 ? "score-high" : (st.bestScore >= 5 ? "score-mid" : "score-low");
+            bestMain = `${st.bestScore.toFixed(2)} / 10`;
+            bestSub = app.prefs.lang === "en"
+              ? `Best (${st.count} ${st.count === 1 ? "try" : "tries"})`
+              : `Cao nhất (${st.count} lần)`;
+          }
+          const canRev = st.bestRecord && hasReviewData(st.bestRecord);
+          return `
+            <div class="final-exam-row" data-exam-id="${escapeHtml(ex.id)}">
+              <div class="final-exam-left">
+                <div class="exam-code-tile">
+                  <small>Mã đề</small>
+                  <strong>${escapeHtml(ex.examCode || "?")}</strong>
+                </div>
+                <div class="final-exam-meta">
+                  <div class="final-exam-title-row">
+                    <span class="final-exam-title">${escapeHtml(ex.title)}</span>
+                    ${ex.isDefault
+                      ? `<span class="tag-pill default">Đề mặc định</span>`
+                      : `<span class="tag-pill chapter-tag">Đề tự thêm</span>`}
+                  </div>
+                  <div class="final-exam-sub">
+                    <span>📝 ${ex.questions.length} ${app.prefs.lang === "en" ? "questions" : "câu"}</span>
+                    <span>⏱️ ${ex.durationMinutes} ${app.prefs.lang === "en" ? "min" : "phút"}</span>
+                    <span>📊 ${st.count} ${app.prefs.lang === "en" ? "attempts" : "lượt thi"}</span>
+                    ${upTime ? `<span>🕒 ${upTime}</span>` : ""}
+                  </div>
+                </div>
+              </div>
+              <div class="final-exam-right">
+                <div class="exam-best-box ${bestCls}" title="Điểm cao nhất trong các lần thi đề này">
+                  <span class="best-lbl">🏅 ${bestSub}</span>
+                  <span class="best-val">${bestMain}</span>
+                </div>
+                <div class="final-exam-actions">
+                  <button type="button" class="btn btn-primary btn-sm dash-start-exam-btn" data-id="${escapeHtml(ex.id)}">🚀 ${app.prefs.lang === "en" ? "Start" : "Thi ngay"}</button>
+                  ${canRev ? `<button type="button" class="btn btn-soft btn-sm dash-review-best-btn" data-rid="${escapeHtml(st.bestRecord.id)}" title="Xem lại bài đạt điểm cao nhất">👁️ Xem lại</button>` : ""}
+                  ${!ex.isDefault ? `<button type="button" class="btn btn-danger-outline btn-sm dash-del-exam-btn" data-id="${escapeHtml(ex.id)}" title="Xóa đề này">🗑</button>` : ""}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      listEl.innerHTML = html;
+
+      document.getElementById("dashDedupeBtn")?.addEventListener("click", () => {
+        const seen = new Set(DEFAULT_EXAMS.map(getExamSignature));
+        const kept = [];
+        let removed = 0;
+        app.savedExams.forEach((ex) => {
+          const sig = getExamSignature(ex);
+          if (seen.has(sig)) removed++;
+          else { seen.add(sig); kept.push(ex); }
+        });
+        app.savedExams = kept;
+        lsSet(STORAGE.EXAMS, app.savedExams);
+        renderDashboard();
+        if (document.getElementById("managerModal").classList.contains("open")) renderSavedExamsModal();
+        showToast(`🧹 Đã xóa gọn ${removed} đề bị trùng lặp!`);
+      });
+
+      listEl.querySelectorAll(".dash-start-exam-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const ex = exams.find((x) => x.id === btn.dataset.id);
+          if (!ex) return;
+          app.selectedDashExamId = ex.id;
+          enterOtsRoom(ex);
+        });
+      });
+
+      listEl.querySelectorAll(".dash-review-best-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const rec = app.history.find((h) => h.id === btn.dataset.rid);
+          if (rec) openAttemptReview(rec);
+        });
+      });
+
+      listEl.querySelectorAll(".dash-del-exam-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          deleteCustomExamById(btn.dataset.id);
+        });
       });
 
       renderStreakWidget();
@@ -5705,7 +5937,7 @@ CẤU TRÚC JSON CHUẨN:
       const wrap = document.getElementById("dashRecentAttempts");
       if (!wrap) return;
       if (app.history.length === 0) {
-        wrap.innerHTML = `<div style="font-size:12.5px; color:var(--text-muted); text-align:center; padding:12px 6px;">Chưa có bài làm nào. Hãy thi thử hoặc luyện chương để lưu lịch sử xem lại tại đây!</div>`;
+        wrap.innerHTML = `<div style="font-size:12.5px; color:var(--text-muted); text-align:center; padding:12px 6px;">Chưa có lượt thi nào. Hãy chọn một đề bên trái để thi thử và lưu lịch sử tại đây!</div>`;
         return;
       }
 
@@ -7670,13 +7902,9 @@ CẤU TRÚC JSON CHUẨN:
       });
 
       // Dashboard controls
-      document.getElementById("dashExamSelect").addEventListener("change", (e) => {
-        app.selectedDashExamId = e.target.value;
+      document.getElementById("dashExamSearch").addEventListener("input", (e) => {
+        app.dashExamQuery = e.target.value;
         renderDashboard();
-      });
-
-      document.getElementById("dashDeleteExamBtn").addEventListener("click", () => {
-        deleteCustomExamById(app.selectedDashExamId);
       });
 
       const onSortChange = (e) => {
@@ -7686,13 +7914,6 @@ CẤU TRÚC JSON CHUẨN:
       };
       document.getElementById("dashExamSortSelect").addEventListener("change", onSortChange);
       document.getElementById("mgrExamSortSelect").addEventListener("change", onSortChange);
-
-      document.getElementById("startMockExamBtn").addEventListener("click", () => {
-        const ex = getAllExams().find((e) => e.id === app.selectedDashExamId) || DEFAULT_EXAM;
-        enterOtsRoom(ex);
-      });
-
-      document.getElementById("practiceAllBtn").addEventListener("click", () => startChapterPractice("all"));
 
       // Streak Heatmap nav & Freeze button
       document.getElementById("hmPrevMonth").addEventListener("click", () => {
