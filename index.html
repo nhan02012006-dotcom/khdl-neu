@@ -2611,6 +2611,15 @@
                   <div class="exam-selector-row">
                     <label for="dashExamSelect" style="font-size: 13px; font-weight: 700; color: var(--text-secondary);" data-i18n="selectExamLabel">Chọn mã đề:</label>
                     <select id="dashExamSelect" class="exam-select"></select>
+                    <select id="dashExamSortSelect" class="exam-select" style="flex: 0 0 auto; min-width: 165px; font-size: 12.5px;" title="Sắp xếp danh sách đề thi">
+                      <option value="newest">🕒 Mới đăng nhất</option>
+                      <option value="oldest">⏳ Cũ nhất trước</option>
+                      <option value="alpha_asc">🔤 Tên đề A → Z</option>
+                      <option value="alpha_desc">🔡 Tên đề Z → A</option>
+                      <option value="code_asc">🔢 Mã đề tăng dần</option>
+                      <option value="code_desc">🔢 Mã đề giảm dần</option>
+                      <option value="qcount_desc">📝 Số câu nhiều nhất</option>
+                    </select>
                     <button type="button" class="btn btn-danger-outline btn-sm" id="dashDeleteExamBtn" style="display: none; white-space: nowrap;" title="Xóa đề tự thêm đang chọn khỏi kho lưu trữ">🗑 Xóa đề này</button>
                   </div>
                   <div class="mock-metrics">
@@ -3172,9 +3181,23 @@
       <div class="modal-body">
         <!-- Tab 1: Saved Exams & Custom Chapter Sets -->
         <div class="tab-pane active" id="mtab-saved">
-          <p style="font-size: 12.8px; color: var(--text-muted); margin-bottom: 12px;">
-            Tất cả đề thi thử và bộ câu hỏi bổ sung được lưu trong <code>localStorage</code> ngay trên trình duyệt của bạn.
-          </p>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+            <p style="font-size: 12.6px; color: var(--text-muted); margin: 0; flex: 1; min-width: 220px;">
+              Tất cả đề thi thử và bộ câu hỏi bổ sung được lưu trong <code>localStorage</code> ngay trên máy bạn.
+            </p>
+            <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+              <label for="mgrExamSortSelect" style="font-size: 12.2px; font-weight: 800; color: var(--primary-dark);">↕️ Sắp xếp:</label>
+              <select id="mgrExamSortSelect" class="exam-select" style="min-width: 170px; padding: 5px 9px; font-size: 12.5px;">
+                <option value="newest">🕒 Mới đăng nhất</option>
+                <option value="oldest">⏳ Cũ nhất trước</option>
+                <option value="alpha_asc">🔤 Tên đề A → Z</option>
+                <option value="alpha_desc">🔡 Tên đề Z → A</option>
+                <option value="code_asc">🔢 Mã đề tăng dần</option>
+                <option value="code_desc">🔢 Mã đề giảm dần</option>
+                <option value="qcount_desc">📝 Số câu nhiều nhất</option>
+              </select>
+            </div>
+          </div>
           <div class="exam-list" id="savedExamList"></div>
         </div>
 
@@ -5203,7 +5226,7 @@ CẤU TRÚC JSON CHUẨN:
 
     const app = {
       screen: "dashboard",
-      prefs: { lang: "vi", sound: true, softMode: false },
+      prefs: { lang: "vi", sound: true, softMode: false, examSort: "newest" },
       student: { id: "11220001", name: "Nguyễn Thanh Nhàn", dob: "01/01/2004" },
       savedExams: [],
       customChapterQuestions: [], // extra questions imported specifically for chapter practice
@@ -5361,10 +5384,60 @@ CẤU TRÚC JSON CHUẨN:
     /* =========================================================================
        7. DATA AGGREGATORS (EXAMS & CHAPTER QUESTION BANKS)
        ========================================================================= */
+    function getExamTimestamp(ex, fallbackIdx = 0) {
+      if (Number.isFinite(Number(ex.createdAt)) && Number(ex.createdAt) > 0) return Number(ex.createdAt);
+      const m = String(ex.id || "").match(/^custom-(\d{10,})$/);
+      if (m) return Number(m[1]);
+      if (ex.isDefault) {
+        const idx = DEFAULT_EXAMS.findIndex((d) => d.id === ex.id);
+        return 1000 + (DEFAULT_EXAMS.length - (idx >= 0 ? idx : 0));
+      }
+      return 500000 - fallbackIdx;
+    }
+
+    function formatExamUploadTime(ex) {
+      const ts = getExamTimestamp(ex);
+      if (!ex.isDefault && ts > 1000000000000) {
+        const d = new Date(ts);
+        const pad = (n) => String(n).padStart(2, "0");
+        return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      }
+      return "";
+    }
+
+    function setExamSort(mode) {
+      const valid = ["newest", "oldest", "alpha_asc", "alpha_desc", "code_asc", "code_desc", "qcount_desc"];
+      app.prefs.examSort = valid.includes(mode) ? mode : "newest";
+      lsSet(STORAGE.PREFS, app.prefs);
+      const dSel = document.getElementById("dashExamSortSelect");
+      const mSel = document.getElementById("mgrExamSortSelect");
+      if (dSel) dSel.value = app.prefs.examSort;
+      if (mSel) mSel.value = app.prefs.examSort;
+      renderDashboard();
+      if (document.getElementById("managerModal").classList.contains("open")) renderSavedExamsModal();
+      if (app.screen === "leaderboard") renderLeaderboard();
+    }
+
     function getAllExams() {
       const builtInCodes = new Set(DEFAULT_EXAMS.map((e) => `${e.examCode}::${e.title}`));
       const extras = app.savedExams.filter((e) => !builtInCodes.has(`${e.examCode}::${e.title}`));
-      return [...DEFAULT_EXAMS, ...extras];
+      const list = [...DEFAULT_EXAMS, ...extras];
+      const sortMode = app.prefs.examSort || "newest";
+      const cmpText = (a, b) => String(a || "").localeCompare(String(b || ""), "vi", { numeric: true, sensitivity: "base" });
+
+      return list
+        .map((ex, idx) => ({ ex, ts: getExamTimestamp(ex, idx) }))
+        .sort((a, b) => {
+          if (sortMode === "newest") return b.ts - a.ts;
+          if (sortMode === "oldest") return a.ts - b.ts;
+          if (sortMode === "alpha_asc") return cmpText(a.ex.title, b.ex.title) || cmpText(a.ex.examCode, b.ex.examCode);
+          if (sortMode === "alpha_desc") return cmpText(b.ex.title, a.ex.title) || cmpText(b.ex.examCode, a.ex.examCode);
+          if (sortMode === "code_asc") return cmpText(a.ex.examCode, b.ex.examCode) || cmpText(a.ex.title, b.ex.title);
+          if (sortMode === "code_desc") return cmpText(b.ex.examCode, a.ex.examCode) || cmpText(b.ex.title, a.ex.title);
+          if (sortMode === "qcount_desc") return (b.ex.questions.length - a.ex.questions.length) || cmpText(a.ex.title, b.ex.title);
+          return b.ts - a.ts;
+        })
+        .map((x) => x.ex);
     }
 
     function getAllQuestionsPool() {
@@ -5551,6 +5624,8 @@ CẤU TRÚC JSON CHUẨN:
         </option>
       `).join("");
 
+      const dashSortSel = document.getElementById("dashExamSortSelect");
+      if (dashSortSel) dashSortSel.value = app.prefs.examSort || "newest";
       const activeExam = exams.find((e) => e.id === app.selectedDashExamId) || DEFAULT_EXAM;
       const dashDelBtn = document.getElementById("dashDeleteExamBtn");
       if (dashDelBtn) dashDelBtn.style.display = activeExam.isDefault ? "none" : "inline-flex";
@@ -7223,6 +7298,8 @@ CẤU TRÚC JSON CHUẨN:
 
     function renderSavedExamsModal() {
       const list = document.getElementById("savedExamList");
+      const mSortSel = document.getElementById("mgrExamSortSelect");
+      if (mSortSel) mSortSel.value = app.prefs.examSort || "newest";
       const all = getAllExams();
       const dupeCount = countDuplicateCustomExams();
 
@@ -7241,6 +7318,7 @@ CẤU TRÚC JSON CHUẨN:
 
       html += all.map((ex) => {
         const isCurrent = app.ots.active && app.ots.exam.id === ex.id;
+        const upTime = formatExamUploadTime(ex);
         return `
           <div class="exam-item ${isCurrent ? "current" : ""}">
             <div>
@@ -7249,7 +7327,7 @@ CẤU TRÚC JSON CHUẨN:
                 ${ex.isDefault ? `<span class="tag-pill default">Đề mặc định</span>` : `<span class="tag-pill chapter-tag">Đề tự thêm</span>`}
                 ${isCurrent ? `<span class="tag-pill">Đang thi</span>` : ""}
               </h4>
-              <p>Mã đề: <strong>${escapeHtml(ex.examCode)}</strong> • ${ex.questions.length} câu • ${ex.durationMinutes} phút</p>
+              <p>Mã đề: <strong>${escapeHtml(ex.examCode)}</strong> • ${ex.questions.length} câu • ${ex.durationMinutes} phút${upTime ? ` • 🕒 ${upTime}` : ""}</p>
             </div>
             <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
               <button type="button" class="btn btn-primary btn-sm mgr-open-btn" data-id="${escapeHtml(ex.id)}">🖥️ Thi thử</button>
@@ -7435,8 +7513,10 @@ CẤU TRÚC JSON CHUẨN:
         const rawQs = Array.isArray(parsed) ? parsed : parsed.questions;
         const qs = validateQuestionsArray(rawQs, fallbackCh);
         const dur = Number(parsed.durationMinutes ?? parsed.duration ?? 60);
+        const nowMs = Date.now();
         const newExam = {
-          id: `custom-${Date.now()}`,
+          id: `custom-${nowMs}`,
+          createdAt: nowMs,
           isDefault: false,
           title: String(parsed.title ?? "ĐỀ THI MỚI").trim(),
           subject: String(parsed.subject ?? "Khoa học dữ liệu trong Kinh tế và Kinh doanh").trim(),
@@ -7598,6 +7678,14 @@ CẤU TRÚC JSON CHUẨN:
       document.getElementById("dashDeleteExamBtn").addEventListener("click", () => {
         deleteCustomExamById(app.selectedDashExamId);
       });
+
+      const onSortChange = (e) => {
+        const label = e.target.options[e.target.selectedIndex]?.textContent || "";
+        setExamSort(e.target.value);
+        showToast(`↕️ Đã sắp xếp đề theo: ${label}`);
+      };
+      document.getElementById("dashExamSortSelect").addEventListener("change", onSortChange);
+      document.getElementById("mgrExamSortSelect").addEventListener("change", onSortChange);
 
       document.getElementById("startMockExamBtn").addEventListener("click", () => {
         const ex = getAllExams().find((e) => e.id === app.selectedDashExamId) || DEFAULT_EXAM;
