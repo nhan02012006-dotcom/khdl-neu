@@ -68,7 +68,7 @@
       --radius-lg: 16px;
       --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
       --font-mono: "Cascadia Code", "Consolas", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-      --ots-header-h: 96px;
+      --ots-header-h: 108px;
       --ots-sidebar-w: 292px;
     }
 
@@ -2644,23 +2644,37 @@
     }
     .scratchpad-textarea:focus { outline: none; }
 
-    /* Per-Exam Mistake Note Sheet (Tờ Note lỗi sai) */
+    /* Per-Exam Mistake Note Sheet (Docked Right Pane inside OTS Workspace) */
     .exam-note-drawer {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      width: 410px;
-      max-width: calc(100vw - 28px);
+      width: 345px;
+      flex-shrink: 0;
+      height: 100%;
       background: var(--bg-surface);
-      border: 2px solid #F59E0B;
-      border-radius: 14px;
-      box-shadow: 0 12px 32px rgba(6, 78, 59, 0.22);
-      z-index: 470;
+      border-left: 2px solid #F59E0B;
+      box-shadow: -4px 0 18px rgba(6, 78, 59, 0.10);
       display: none;
       flex-direction: column;
       overflow: hidden;
+      z-index: 20;
     }
     .exam-note-drawer.open { display: flex; }
+
+    .exam-note-drawer .note-paper-textarea {
+      flex: 1;
+      min-height: 0;
+      height: 100%;
+      resize: none;
+    }
+
+    @media (max-width: 960px) {
+      .exam-note-drawer {
+        width: 100%;
+        height: 310px;
+        border-left: none;
+        border-top: 2px solid #F59E0B;
+        box-shadow: 0 -4px 16px rgba(6, 78, 59, 0.10);
+      }
+    }
 
     .exam-note-head {
       background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
@@ -2671,6 +2685,7 @@
       justify-content: space-between;
       gap: 8px;
       border-bottom: 1.5px solid #F59E0B;
+      flex-shrink: 0;
     }
     body.soft-mode .exam-note-head {
       background: linear-gradient(135deg, #3B2E13 0%, #4A3714 100%);
@@ -2703,6 +2718,7 @@
       padding: 7px 11px;
       background: #FFFBEB;
       border-bottom: 1px dashed #FCD34D;
+      flex-shrink: 0;
     }
     body.soft-mode .exam-note-toolbar {
       background: #1B2622;
@@ -3322,6 +3338,31 @@
           <div id="otsQuestionsContainer"></div>
         </article>
       </section>
+
+      <!-- Docked Right Column: Per-Exam Error Note Sheet (always pinned in Review / Post-Submit) -->
+      <aside class="exam-note-drawer" id="otsNoteDrawer" role="complementary" aria-label="Tờ Note lỗi sai">
+        <div class="exam-note-head">
+          <div class="exam-note-head-title">
+            <span>📒 Tờ Note lỗi sai</span>
+            <small id="otsNoteExamTitle">ĐỀ CUỐI KÌ SỐ 27</small>
+          </div>
+          <button type="button" class="modal-close" id="closeOtsNoteBtn" title="Thu gọn cột Note" style="width:26px; height:26px; font-size:15px;">×</button>
+        </div>
+        <div class="exam-note-toolbar">
+          <button type="button" class="btn-note-mini" id="otsNoteInsertWrongBtn" title="Tự động liệt kê các câu sai / bỏ trống vào tờ Note">✨ Chép các câu sai</button>
+          <div style="display:flex; gap:5px;">
+            <button type="button" class="btn-note-mini" id="otsNoteCopyBtn" title="Sao chép nội dung Note">📋 Copy</button>
+            <button type="button" class="btn-note-mini" id="otsNoteClearBtn" title="Xóa nội dung Note của đề này" style="color: var(--danger); border-color: var(--danger-border);">🗑 Xóa</button>
+          </div>
+        </div>
+        <textarea id="otsNoteTextarea" class="note-paper-textarea" placeholder="Ghi lại lỗi sai hay nhầm, mẹo nhớ nhanh hoặc kiến thức cần ôn lại cho đề này...
+• Vừa cuộn xem từng câu bên trái, vừa gõ ghi chú ở đây — tờ Note luôn ghim cố định không bị mất!
+• Bấm '+ Note câu này' ở dưới mỗi câu để chép nhanh câu sai vào đây."></textarea>
+        <div class="exam-note-foot">
+          <span id="otsNoteSaveState">✓ Tự động lưu trên máy bạn</span>
+          <span id="otsNoteUpdatedAt"></span>
+        </div>
+      </aside>
     </main>
 
     <!-- Floating Scratchpad (Giấy nháp) -->
@@ -3334,32 +3375,6 @@
         </div>
       </div>
       <textarea id="otsScratchTextarea" class="scratchpad-textarea" placeholder="Ghi nháp công thức, tính toán nhanh trong lúc làm bài..."></textarea>
-    </div>
-
-    <!-- Floating Per-Exam Error Note Drawer (Tờ Note lỗi sai) -->
-    <div class="exam-note-drawer" id="otsNoteDrawer" role="dialog" aria-label="Tờ Note lỗi sai">
-      <div class="exam-note-head">
-        <div class="exam-note-head-title">
-          <span>📒 Tờ Note lỗi sai</span>
-          <small id="otsNoteExamTitle">ĐỀ CUỐI KÌ SỐ 27</small>
-        </div>
-        <button type="button" class="modal-close" id="closeOtsNoteBtn" style="width:26px; height:26px; font-size:15px;">×</button>
-      </div>
-      <div class="exam-note-toolbar">
-        <button type="button" class="btn-note-mini" id="otsNoteInsertWrongBtn" title="Tự động liệt kê các câu sai / bỏ trống vào tờ Note">✨ Chép các câu sai</button>
-        <div style="display:flex; gap:5px;">
-          <button type="button" class="btn-note-mini" id="otsNoteCopyBtn" title="Sao chép nội dung Note">📋 Copy</button>
-          <button type="button" class="btn-note-mini" id="otsNoteClearBtn" title="Xóa nội dung Note của đề này" style="color: var(--danger); border-color: var(--danger-border);">🗑 Xóa</button>
-        </div>
-      </div>
-      <textarea id="otsNoteTextarea" class="note-paper-textarea" placeholder="Ghi lại lỗi sai hay nhầm, mẹo nhớ nhanh hoặc kiến thức cần ôn lại cho đề này...
-Ví dụ:
-• Câu 12: Nhầm giữa loc (nhãn) và iloc (vị trí số nguyên)
-• Nhấn nút '+ Note câu này' ngay dưới lời giải từng câu để chép nhanh!"></textarea>
-      <div class="exam-note-foot">
-        <span id="otsNoteSaveState">✓ Tự động lưu trên máy bạn</span>
-        <span id="otsNoteUpdatedAt"></span>
-      </div>
     </div>
   </div>
 
@@ -6106,8 +6121,7 @@ CẤU TRÚC JSON CHUẨN:
 
       listEl.querySelectorAll(".dash-review-best-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const rec = app.history.find((h) => h.id === btn.dataset.rid);
-          if (rec) openAttemptReview(rec);
+          openHistoryReview(btn.dataset.rid);
         });
       });
 
@@ -7205,6 +7219,7 @@ CẤU TRÚC JSON CHUẨN:
 
       syncOtsSidebar();
       updateOtsStats();
+      openOtsNoteDrawer("", false);
       document.getElementById("otsPaperViewport").scrollTo({ top: 0, behavior: "smooth" });
       return { okCount, wrongCount, skipCount, scoreStr };
     }
@@ -7725,7 +7740,7 @@ CẤU TRÚC JSON CHUẨN:
       return nowStr;
     }
 
-    function openOtsNoteDrawer(prefillLine = "") {
+    function openOtsNoteDrawer(prefillLine = "", shouldFocus = true) {
       const exam = app.ots.exam;
       if (!exam) return;
       document.getElementById("otsScratchpad")?.classList.remove("open");
@@ -7749,13 +7764,19 @@ CẤU TRÚC JSON CHUẨN:
       }
 
       drawer.classList.add("open");
-      ta.focus();
-      ta.selectionStart = ta.selectionEnd = ta.value.length;
-      ta.scrollTop = ta.scrollHeight;
+      const bBtn = document.getElementById("otsBannerNoteBtn");
+      if (bBtn) bBtn.textContent = "📒 Ẩn cột Note";
+      if (shouldFocus) {
+        ta.focus();
+        ta.selectionStart = ta.selectionEnd = ta.value.length;
+        ta.scrollTop = ta.scrollHeight;
+      }
     }
 
     function closeOtsNoteDrawer() {
       document.getElementById("otsNoteDrawer")?.classList.remove("open");
+      const bBtn = document.getElementById("otsBannerNoteBtn");
+      if (bBtn) bBtn.textContent = "📒 Mở cột Note";
     }
 
     function insertWrongQuestionsIntoOtsNote() {
