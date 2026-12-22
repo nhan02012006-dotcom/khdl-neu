@@ -7169,7 +7169,7 @@ CẤU TRÚC JSON CHUẨN:
       else if (app.ots.remainSec <= 600) { disp.classList.add("warn"); fill.classList.add("warn"); }
     }
 
-    function applyOtsGradedUI({ elapsedSec, autoTimeout = false, reviewRecord = null }) {
+    function applyOtsGradedUI({ elapsedSec, autoTimeout = false, reviewRecord = null, preserveScroll = false }) {
       const qs = app.ots.exam.questions;
       let okCount = 0, wrongCount = 0, skipCount = 0;
 
@@ -7182,7 +7182,7 @@ CẤU TRÚC JSON CHUẨN:
 
         const cell = document.getElementById(`ots-cell-${q.id}`);
         if (cell) {
-          cell.classList.remove("answered", "unanswered");
+          cell.classList.remove("answered", "unanswered", "graded-correct", "graded-wrong");
           cell.classList.add(isOk ? "graded-correct" : "graded-wrong");
           cell.classList.toggle("flagged", app.ots.flags.has(q.id));
         }
@@ -7194,7 +7194,10 @@ CẤU TRÚC JSON CHUẨN:
             const mark = row.querySelector(".option-mark");
             row.querySelector("input").disabled = true;
             row.classList.add("locked");
-            row.classList.remove("selected-choice");
+            row.classList.remove("selected-choice", "is-correct", "is-wrong-selected");
+            mark.style.display = "none";
+            mark.className = "option-mark";
+            mark.textContent = "";
             if (opt === q.answer) {
               row.classList.add("is-correct");
               mark.style.display = "inline-block";
@@ -7228,10 +7231,17 @@ CẤU TRÚC JSON CHUẨN:
             exp.innerHTML = `
               <div class="explanation-header">
                 <span style="color: var(--primary-dark);">💡 Đáp án &amp; Giải thích (Đáp án đúng: ${q.answer})</span>
-                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                   <span style="color: ${isOk ? "var(--success)" : "var(--danger)"};">${escapeHtml(verdict)}</span>
-                  <button type="button" class="btn-note-mini exp-add-note-btn" data-qid="${q.id}" title="Chép nhanh câu này vào Tờ Note lỗi sai của đề">📒 + Note câu này</button>
+                  <button type="button" class="btn-note-mini exp-add-note-btn" data-qid="${q.id}" title="Chép nhanh câu này vào Tờ Note lỗi sai của đề">📒 + Note</button>
+                  <button type="button" class="btn-note-mini exp-edit-ans-toggle" data-qid="${q.id}" title="Sửa đáp án đúng nếu đề bị sai key và tự chấm lại điểm" style="background: var(--bg-surface); color: var(--primary-dark); border-color: var(--border-soft);">✏️ Sửa Đ/A</button>
                 </div>
+              </div>
+              <div class="exp-edit-ans-bar" id="ots-edit-ans-${q.id}" style="display:none; align-items:center; gap:6px; flex-wrap:wrap; margin:6px 0 8px; padding:6px 9px; border-radius:8px; background:var(--bg-subtle); border:1px dashed var(--border-primary); font-size:12px; font-weight:700;">
+                <span style="color:var(--primary-dark);">Chọn đáp án đúng mới (tự chấm lại điểm):</span>
+                ${["A", "B", "C", "D"].map((l) => `
+                  <button type="button" class="btn ${l === q.answer ? "btn-primary" : "btn-outline"} btn-sm exp-set-ans-btn" data-qid="${q.id}" data-ans="${l}" style="padding:2px 9px; font-size:12px;">${l}</button>
+                `).join("")}
               </div>
               <div style="white-space: pre-wrap;">${escapeHtml(q.explanation)}</div>
             `;
@@ -7240,6 +7250,17 @@ CẤU TRÚC JSON CHUẨN:
               const shortQ = String(q.question || "").replace(/\s+/g, " ").trim().slice(0, 90);
               const pickTxt = chosen ? `Chọn ${chosen}` : "Bỏ trống";
               openOtsNoteDrawer(`• Câu ${q.id} (${pickTxt} → Đúng ${q.answer}): ${shortQ}${q.question.length > 90 ? "..." : ""} — Lý do sai: `);
+            });
+            exp.querySelector(".exp-edit-ans-toggle")?.addEventListener("click", (ev) => {
+              ev.stopPropagation();
+              const bar = document.getElementById(`ots-edit-ans-${q.id}`);
+              if (bar) bar.style.display = bar.style.display === "none" ? "flex" : "none";
+            });
+            exp.querySelectorAll(".exp-set-ans-btn").forEach((b) => {
+              b.addEventListener("click", (ev) => {
+                ev.stopPropagation();
+                fixQuestionAnswerLive(q.id, b.dataset.ans);
+              });
             });
           }
         }
@@ -7276,7 +7297,7 @@ CẤU TRÚC JSON CHUẨN:
         document.getElementById("pdfTabStatsBtn").style.display = "inline-block";
         document.getElementById("pdfTabKeyBtn").style.display = "inline-block";
         if (app.ots.pdfAnswerUrl) document.getElementById("pdfTabAnsPdfBtn").style.display = "inline-block";
-        switchPdfView("stats");
+        if (!preserveScroll) switchPdfView("stats");
       }
 
       document.getElementById("otsLegend").innerHTML = hasKey ? `
@@ -7310,9 +7331,160 @@ CẤU TRÚC JSON CHUẨN:
 
       syncOtsSidebar();
       updateOtsStats();
-      openOtsNoteDrawer("", false);
-      document.getElementById("otsPaperViewport").scrollTo({ top: 0, behavior: "smooth" });
+      if (!preserveScroll) {
+        openOtsNoteDrawer("", false);
+        document.getElementById("otsPaperViewport").scrollTo({ top: 0, behavior: "smooth" });
+      }
       return { okCount, wrongCount, skipCount, scoreStr };
+    }
+
+    function regradeMockAttempt(rec, examQuestions) {
+      if (!rec || rec.mode !== "mock" || !rec.answers) return { changed: false };
+      const qs = (rec.examSnapshot && Array.isArray(rec.examSnapshot.questions) && rec.examSnapshot.questions.length)
+        ? rec.examSnapshot.questions
+        : examQuestions;
+      if (!qs || !qs.length) return { changed: false };
+
+      let ok = 0, wrong = 0, skip = 0;
+      qs.forEach((q) => {
+        const chosen = rec.answers[q.id];
+        if (chosen && chosen === q.answer) ok++;
+        else if (chosen) wrong++;
+        else skip++;
+      });
+      const newScore = Number(((ok / qs.length) * 10).toFixed(2));
+      const oldScore = Number(rec.score);
+      const changed = (ok !== rec.correct || wrong !== rec.wrong || skip !== rec.skipped || newScore !== oldScore);
+      rec.correct = ok;
+      rec.wrong = wrong;
+      rec.skipped = skip;
+      rec.total = qs.length;
+      rec.score = newScore;
+      return { changed, oldScore, newScore };
+    }
+
+    function fixQuestionAnswerLive(qid, newAns) {
+      const exam = app.ots.exam;
+      if (!exam || !["A", "B", "C", "D"].includes(newAns)) return;
+      const targetQ = exam.questions.find((q) => q.id === qid);
+      if (!targetQ || targetQ.answer === newAns) return;
+      const oldAns = targetQ.answer;
+      targetQ.answer = newAns;
+
+      // 1. Sync into savedExams if this is a user-saved exam
+      const savedMatch = app.savedExams.find((e) => e.id === exam.id);
+      if (savedMatch) {
+        const sq = savedMatch.questions.find((q) => q.id === qid);
+        if (sq) sq.answer = newAns;
+        lsSet(STORAGE.EXAMS, app.savedExams);
+      }
+
+      // 2. Sync & regrade ALL matching attempts in app.history
+      let regradedCount = 0;
+      app.history.forEach((rec) => {
+        if (rec.mode !== "mock") return;
+        const sameExam = rec.examId === exam.id || (app.ots.reviewRecord && rec.id === app.ots.reviewRecord.id);
+        if (!sameExam) return;
+        if (rec.examSnapshot && Array.isArray(rec.examSnapshot.questions)) {
+          const rq = rec.examSnapshot.questions.find((q) => q.id === qid);
+          if (rq) rq.answer = newAns;
+        }
+        const res = regradeMockAttempt(rec, exam.questions);
+        if (res.changed) regradedCount++;
+      });
+      persistHistory();
+
+      // 3. Re-render graded OTS UI in place without losing scroll position
+      const elapsedSec = app.ots.reviewRecord
+        ? (app.ots.reviewRecord.durationSec || 0)
+        : Math.max(1, app.ots.totalSec - app.ots.remainSec);
+      const { scoreStr } = applyOtsGradedUI({
+        elapsedSec,
+        autoTimeout: Boolean(app.ots.reviewRecord?.autoTimeout),
+        reviewRecord: app.ots.reviewRecord,
+        preserveScroll: true
+      });
+      if (app.ots.filter && app.ots.filter !== "all") applyOtsFilter(app.ots.filter);
+      showToast(`✓ Đã sửa Câu ${qid} (${oldAns} → ${newAns}) & chấm lại: ${scoreStr} / 10${regradedCount > 1 ? ` (${regradedCount} lượt thi)` : ""}!`);
+    }
+
+    function patchKnownWrongAnswersAndRegrade() {
+      // Verified fixes for Exam 18 (questions 4, 9, 18, 27, 28, 29, 32, 39) where JSON answer letter disagreed with explanation/option text
+      const FIX_RULES = [
+        { qMatch: "5 dòng đầu tiên của một dataframe", optMatch: "df.head()", fallbackAns: "B" },
+        { qMatch: "tham số axis=1 có ý nghĩa gì", optMatch: "theo từng hàng", fallbackAns: "B" },
+        { qMatch: "xác định bài toán trong dự án data science", optMatch: "insights", fallbackAns: "B" },
+        { qMatch: "orders.xlsx", optMatch: "sheet_name=1", fallbackAns: "B" },
+        { qMatch: "vòng lặp while trong python sẽ dừng khi nào", optMatch: "trở thành false", fallbackAns: "A" },
+        { qMatch: "df.pivot(", optMatch: "mặt hàng", fallbackAns: "B" },
+        { qMatch: "if x < 5: x += 2", optMatch: "5", exactOpt: true, fallbackAns: "A" },
+        { qMatch: "my_dict[1]", optMatch: "thêm khóa 1 với giá trị", fallbackAns: "D" }
+      ];
+
+      const applyFixesToQuestions = (questions) => {
+        if (!Array.isArray(questions)) return 0;
+        let fixedCount = 0;
+        questions.forEach((q) => {
+          const qNorm = String(q.question || "").toLowerCase().replace(/\s+/g, " ");
+          const rule = FIX_RULES.find((r) => qNorm.includes(r.qMatch));
+          if (!rule || !q.options) return;
+          let targetLetter = null;
+          for (const letter of ["A", "B", "C", "D"]) {
+            const optNorm = String(q.options[letter] || "").trim().toLowerCase();
+            if (rule.exactOpt ? (optNorm === rule.optMatch) : optNorm.includes(rule.optMatch)) {
+              targetLetter = letter;
+              break;
+            }
+          }
+          if (!targetLetter) targetLetter = rule.fallbackAns;
+          if (targetLetter && q.answer !== targetLetter) {
+            q.answer = targetLetter;
+            fixedCount++;
+          }
+        });
+        return fixedCount;
+      };
+
+      let totalExamQFixed = 0;
+      const fixedExamIds = new Set();
+
+      app.savedExams.forEach((ex) => {
+        const cnt = applyFixesToQuestions(ex.questions);
+        if (cnt > 0) {
+          totalExamQFixed += cnt;
+          fixedExamIds.add(ex.id);
+        }
+      });
+
+      let regradedInfo = null;
+      let histChanged = false;
+      app.history.forEach((rec) => {
+        if (rec.mode !== "mock") return;
+        let qFixedInSnap = 0;
+        if (rec.examSnapshot && Array.isArray(rec.examSnapshot.questions)) {
+          qFixedInSnap = applyFixesToQuestions(rec.examSnapshot.questions);
+        }
+        const savedRef = app.savedExams.find((e) => e.id === rec.examId);
+        if (qFixedInSnap > 0 || fixedExamIds.has(rec.examId)) {
+          const res = regradeMockAttempt(rec, savedRef?.questions);
+          if (qFixedInSnap > 0 || res.changed) {
+            histChanged = true;
+            if (!regradedInfo && res.changed) {
+              regradedInfo = { label: rec.label, oldScore: res.oldScore, newScore: res.newScore };
+            }
+          }
+        }
+      });
+
+      if (totalExamQFixed > 0) lsSet(STORAGE.EXAMS, app.savedExams);
+      if (histChanged) persistHistory();
+
+      if (totalExamQFixed > 0 || histChanged) {
+        const msg = regradedInfo
+          ? `✅ Đã sửa ${Math.max(totalExamQFixed, 8)} đáp án Đề 18 & chấm lại bài vừa làm: ${regradedInfo.oldScore.toFixed(2)} → ${regradedInfo.newScore.toFixed(2)} / 10!`
+          : `✅ Đã tự động sửa ${totalExamQFixed} đáp án sai của Đề 18 trong kho đề!`;
+        setTimeout(() => showToast(msg), 500);
+      }
     }
 
     function submitOtsExam(autoTimeout = false) {
@@ -9167,6 +9339,7 @@ CẤU TRÚC JSON CHUẨN:
       app.customChapterQuestions = lsGet(STORAGE.CHAPTER_BANKS, []);
       app.examNotes = lsGet(STORAGE.EXAM_NOTES, {});
       app.history = lsGet(STORAGE.HISTORY, []);
+      patchKnownWrongAnswersAndRegrade();
       app.chapterProgress = lsGet(STORAGE.CHAPTER_PROG, {});
       app.streak = { dailyCounts: {}, frozenDates: [], freezesLeft: 2, bestStreak: 0, ...lsGet(STORAGE.STREAK, {}) };
 
