@@ -3247,6 +3247,97 @@
       height: auto;
       display: block;
     }
+
+    /* Textbook Math Rendering (Curly-brace H0/H1 systems, stacked sub/sup, radicals, fractions) */
+    .math-sys {
+      display: inline-flex;
+      align-items: stretch;
+      vertical-align: middle;
+      gap: 4px;
+      margin: 2px 2px;
+      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+      font-size: 1.07em;
+      line-height: 1.42;
+      color: inherit;
+    }
+    .math-brace-svg {
+      width: 13px;
+      min-height: 2.5em;
+      flex-shrink: 0;
+      color: currentColor;
+    }
+    .math-sys-lines {
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      padding: 1px 0;
+    }
+    .math-sys-line {
+      display: block;
+      white-space: nowrap;
+      font-style: italic;
+    }
+    .math-expr {
+      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+      font-size: 1.04em;
+      display: inline-flex;
+      align-items: baseline;
+    }
+    .math-subsup {
+      display: inline-flex;
+      flex-direction: column;
+      line-height: 0.92;
+      font-size: 0.72em;
+      margin-left: 1px;
+      vertical-align: middle;
+      text-align: left;
+      transform: translateY(-0.18em);
+    }
+    .math-subsup sup, .math-subsup sub {
+      position: static;
+      font-size: 1em;
+      line-height: 1.05;
+    }
+    .math-sqrt {
+      display: inline-flex;
+      align-items: stretch;
+      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+      font-size: 1.04em;
+      vertical-align: middle;
+    }
+    .math-rad {
+      font-size: 1.24em;
+      line-height: 1;
+      padding-right: 1px;
+      transform: translateY(0.05em);
+    }
+    .math-rad-body {
+      border-top: 1.4px solid currentColor;
+      padding: 1px 4px 0 3px;
+      line-height: 1.35;
+    }
+    .math-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+      font-size: 0.94em;
+      margin: 0 2px;
+      line-height: 1.15;
+    }
+    .math-frac .mf-num {
+      border-bottom: 1.2px solid currentColor;
+      padding: 0 4px 1px;
+    }
+    .math-frac .mf-den {
+      padding: 1px 4px 0;
+    }
+    .option-row .option-text {
+      display: block;
+      line-height: 1.55;
+    }
   </style>
 </head>
 <body>
@@ -5985,13 +6076,13 @@
           question: "Xét mô hình hồi quy dưới đây. Cần kiểm định ý kiến cho rằng “Nếu X₂ và X₃ cùng tăng 1 đơn vị thì trung bình của Y sẽ giảm 2,5 đơn vị”. Cặp giả thuyết nào là phù hợp nhất cho kiểm định trên?",
           richHtml: `<div class="q-formula-box">Y = β₁ + β₂X₂ + β₃X₃ + u</div>`,
           options: {
-            A: "H₀: β₂ + β₃ = −2,5  ;  H₁: β₂ + β₃ ≠ −2,5",
-            B: "H₀: β₂ + β₃ ≤ −2,5  ;  H₁: β₂ + β₃ > −2,5",
-            C: "H₀: β₂ + β₃ ≥ 2,5   ;  H₁: β₂ + β₃ < 2,5",
-            D: "H₀: β₂ + β₃ ≤ 2,5   ;  H₁: β₂ + β₃ > 2,5"
+            A: "{{ H₀: β₂ + β₃ = −2,5 || H₁: β₂ + β₃ ≠ −2,5 }}",
+            B: "{{ H₀: β₂ + β₃ ≤ −2,5 || H₁: β₂ + β₃ > −2,5 }}",
+            C: "{{ H₀: β₂ + β₃ ≥ 2,5 || H₁: β₂ + β₃ < 2,5 }}",
+            D: "{{ H₀: β₂ + β₃ ≤ 2,5 || H₁: β₂ + β₃ > 2,5 }}"
           },
           answer: "A",
-          explanation: "Khi X₂ tăng 1 đơn vị (ΔX₂ = 1) và X₃ tăng 1 đơn vị (ΔX₃ = 1), thay đổi trung bình của Y là ΔE(Y) = β₂ + β₃. Ý kiến “giảm 2,5 đơn vị” tương ứng đẳng thức β₂ + β₃ = −2,5 → cặp giả thuyết kiểm định 2 phía: H₀: β₂ + β₃ = −2,5 và H₁: β₂ + β₃ ≠ −2,5."
+          explanation: "Khi X₂ tăng 1 đơn vị (ΔX₂ = 1) và X₃ tăng 1 đơn vị (ΔX₃ = 1), thay đổi trung bình của Y là ΔE(Y) = β₂ + β₃. Ý kiến “giảm 2,5 đơn vị” tương ứng đẳng thức β₂ + β₃ = −2,5 → cặp giả thuyết kiểm định 2 phía:\n{{ H₀: β₂ + β₃ = −2,5 || H₁: β₂ + β₃ ≠ −2,5 }}"
         },
         {
           id: 3,
@@ -6227,13 +6318,13 @@
           question: "Xét mô hình hồi quy, với Q_A là lượng bán hàng hóa thông thường A; P_A, P_B lần lượt là giá hàng hóa A, B (B là một hàng hóa bổ sung cho hàng hóa A). Cần kiểm định ý kiến cho rằng “Giá hàng hóa A tăng 1 đơn vị và giá hàng hóa B giảm 1,5 đơn vị thì lượng bán trung bình của hàng hóa A vẫn giảm xuống không ít hơn 2 đơn vị”, khi giữ nguyên các yếu tố khác. Cặp giả thuyết nào là phù hợp nhất cho kiểm định trên?",
           richHtml: `<div class="q-formula-box">Q_A = β₁ + β₂P_A + β₃P_B + u</div>`,
           options: {
-            A: "H₀: β₂ − 1,5β₃ ≤ −2  ;  H₁: β₂ − 1,5β₃ > −2",
-            B: "H₀: β₂ − 1,5β₃ ≤ 2   ;  H₁: β₂ − 1,5β₃ > 2",
-            C: "H₀: β₂ − 1,5β₃ ≥ −2  ;  H₁: β₂ − 1,5β₃ < −2",
-            D: "H₀: β₂ + 1,5β₃ ≤ 2   ;  H₁: β₂ + 1,5β₃ > 2"
+            A: "{{ H₀: β₂ − 1,5β₃ ≤ −2 || H₁: β₂ − 1,5β₃ > −2 }}",
+            B: "{{ H₀: β₂ − 1,5β₃ ≤ 2 || H₁: β₂ − 1,5β₃ > 2 }}",
+            C: "{{ H₀: β₂ − 1,5β₃ ≥ −2 || H₁: β₂ − 1,5β₃ < −2 }}",
+            D: "{{ H₀: β₂ + 1,5β₃ ≤ 2 || H₁: β₂ + 1,5β₃ > 2 }}"
           },
           answer: "A",
-          explanation: "Khi P_A tăng 1 (ΔP_A = +1) và P_B giảm 1,5 (ΔP_B = −1,5), thay đổi trung bình của Q_A là ΔE(Q_A) = β₂ − 1,5β₃. “Giảm xuống không ít hơn 2 đơn vị” tức giảm từ 2 đơn vị trở lên → ΔE(Q_A) ≤ −2 (mang dấu '=' nên đặt ở H₀). Vậy H₀: β₂ − 1,5β₃ ≤ −2 và H₁: β₂ − 1,5β₃ > −2."
+          explanation: "Khi P_A tăng 1 (ΔP_A = +1) và P_B giảm 1,5 (ΔP_B = −1,5), thay đổi trung bình của Q_A là ΔE(Q_A) = β₂ − 1,5β₃. “Giảm xuống không ít hơn 2 đơn vị” tức giảm từ 2 đơn vị trở lên → ΔE(Q_A) ≤ −2 (mang dấu '=' nên đặt ở H₀):\n{{ H₀: β₂ − 1,5β₃ ≤ −2 || H₁: β₂ − 1,5β₃ > −2 }}"
         },
         {
           id: 16,
@@ -6655,7 +6746,2044 @@
       ]
     };
 
-    const DEFAULT_EXAMS = [DEFAULT_EXAM, DEFAULT_EXAM_26, DEFAULT_EXAM_25, DEFAULT_EXAM_KTL_1];
+    const DEFAULT_EXAM_KTL_2 = {
+      "id": "default-ktl-02",
+      "isDefault": true,
+      "subjectId": "ktl",
+      "title": "ĐỀ CUỐI KÌ AEP K61 – ĐỀ SỐ 2",
+      "subject": "Kinh tế lượng",
+      "examCode": "02",
+      "durationMinutes": 60,
+      "note": "Không được sử dụng tài liệu",
+      "questions": [
+        {
+          "id": 1,
+          "chapter": 6,
+          "question": "Cho kết quả ước lượng các mô hình sau đây với cùng bộ số liệu (Prob. là P-value của kiểm định tương ứng). Với các kiểm định, lấy mức ý nghĩa 5%. Khi so sánh mô hình (1) và (2), kết luận nào trong số các câu sau là phù hợp nhất?",
+          "richHtml": "<div class=\"q-rich-dual\"><table class=\"q-rich-table\" style=\"min-width:250px;\"><thead><tr><th colspan=\"3\" style=\"text-align:center;\">(1) Dependent variable: Y</th></tr><tr><th>Variable</th><th>Coef.</th><th>Prob.</th></tr></thead><tbody><tr><td>C</td><td>2.17</td><td>0.002</td></tr><tr><td>X₂</td><td>1.12</td><td>0.003</td></tr><tr><td>X₃</td><td>−2.1</td><td>0.036</td></tr><tr class=\"sep-top\"><td>R-squared</td><td>0.65</td><td></td></tr><tr><td>Ramsey</td><td></td><td>0.003</td></tr><tr><td>White</td><td></td><td>0.342</td></tr><tr><td>BG</td><td></td><td>0.028</td></tr><tr><td>MAPE of Y</td><td>5.12</td><td></td></tr></tbody></table><table class=\"q-rich-table\" style=\"min-width:250px;\"><thead><tr><th colspan=\"3\" style=\"text-align:center;\">(2) Dependent variable: Y</th></tr><tr><th>Variable</th><th>Coef.</th><th>Prob.</th></tr></thead><tbody><tr><td>C</td><td>0.18</td><td>0.033</td></tr><tr><td>X₂</td><td>0.22</td><td>0.020</td></tr><tr><td>X₃</td><td>1.35</td><td>0.021</td></tr><tr><td>X₃²</td><td>−0.14</td><td>0.022</td></tr><tr class=\"sep-top\"><td>R-squared</td><td>0.82</td><td></td></tr><tr><td>Ramsey</td><td></td><td>0.162</td></tr><tr><td>White</td><td></td><td>0.038</td></tr><tr><td>BG</td><td></td><td>0.012</td></tr><tr><td>MAPE of Y</td><td>5.03</td><td></td></tr></tbody></table></div>",
+          "options": {
+            "A": "Khi X₃ tăng, Y tăng lên rồi sau đó giảm xuống",
+            "B": "Y giảm dần khi X₃ tăng lên",
+            "C": "Tác động của X₂ đến Y thay đổi theo giá trị của X₂",
+            "D": "Y phụ thuộc tuyến tính vào X₂ và X₃"
+          },
+          "answer": "A",
+          "explanation": "So sánh mô hình (1) và mô hình (2) ở mức ý nghĩa α = 5%: Mô hình (1) có Ramsey RESET p-value = 0,003 < 0,05 nên bị bác bỏ dạng hàm tuyến tính (sai dạng hàm / bỏ sót biến bậc hai X₃²), đồng thời R² = 0,65 thấp hơn và MAPE = 5,12 lớn hơn. Mô hình (2) thêm X₃² đã khắc phục sai dạng hàm (Ramsey p-value = 0,162 > 0,05), nâng R² lên 0,82 và giảm MAPE xuống 5,03; cả hệ số của X₃ (+1,35; p = 0,021) và X₃² (−0,14; p = 0,022) đều có ý nghĩa thống kê. Vì hàm hồi quy theo X₃ có dạng parabol bề lõm quay xuống (β̂₃ = 1,35 > 0, β̂₄ = −0,14 < 0, đỉnh tại X₃ = 1,35 / (2 × 0,14) ≈ 4,82), nên khi X₃ tăng, Y tăng lên rồi sau đó giảm xuống → chọn A. (Lưu ý: Phiếu đáp án SHub trong PDF đáp án ghi D, tuy nhiên về mặt kinh tế lượng dạng tuyến tính của mô hình (1) đã bị bác bỏ bởi kiểm định Ramsey RESET nên D sai và A mới là kết luận phù hợp nhất.)"
+        },
+        {
+          "id": 2,
+          "chapter": 6,
+          "question": "Sau khi ước lượng mô hình, thực hiện kiểm định hiện tượng phương sai sai số thay đổi, được kết quả sau. Với mức ý nghĩa 5%, kết luận nào phù hợp nhất về mô hình?",
+          "richHtml": "<table class=\"q-rich-table\" style=\"min-width:340px;\"><tbody><tr><td><strong>F-statistic</strong></td><td>1.2631</td><td><strong>Probability</strong></td><td>0.2930</td></tr></tbody></table>",
+          "options": {
+            "A": "Bác bỏ H₀, suy ra mô hình có phương sai sai số thay đổi",
+            "B": "Chưa bác bỏ H₀, suy ra mô hình có phương sai sai số thay đổi",
+            "C": "Chưa bác bỏ H₀, suy ra mô hình có phương sai sai số không đổi",
+            "D": "Bác bỏ H₀, suy ra mô hình có phương sai sai số không đổi"
+          },
+          "answer": "C",
+          "explanation": "Trong kiểm định phương sai sai số thay đổi, cặp giả thuyết là {{ H₀: Phương sai sai số không đổi (không có khuyết tật) || H₁: Phương sai sai số thay đổi }}. Vì p-value = 0,2930 > α = 0,05 nên chưa đủ cơ sở bác bỏ H₀. Kết luận: mô hình có phương sai sai số không đổi → chọn C."
+        },
+        {
+          "id": 3,
+          "chapter": 1,
+          "question": "Cho kết quả hồi quy mẫu dưới đây. Cho biết phương sai của ước lượng hệ số góc bằng bao nhiêu?",
+          "richHtml": "<div class=\"q-table-caption\">Dependent variable: Y</div><table class=\"q-rich-table\"><thead><tr><th>Variable</th><th>Coefficient</th><th>Std. Error</th><th>t-statistic</th><th>Prob.</th></tr></thead><tbody><tr><td>C</td><td>199.14</td><td>80.0</td><td>2.489</td><td>0.0000</td></tr><tr><td>X</td><td>3.26</td><td>0.54</td><td>6.040</td><td>0.0000</td></tr><tr class=\"sep-top\"><td>Sum squared resid</td><td colspan=\"2\" style=\"text-align:center;\">236120</td><td colspan=\"2\"></td></tr><tr><td>Mean dependent var</td><td colspan=\"2\" style=\"text-align:center;\">208.92</td><td colspan=\"2\"></td></tr></tbody></table>",
+          "options": {
+            "A": "0,54",
+            "B": "0,29",
+            "C": "6,04",
+            "D": "3,26"
+          },
+          "answer": "B",
+          "explanation": "Từ bảng kết quả hồi quy mẫu, hệ số góc ứng với biến X là β̂₂ = 3,26 và sai số chuẩn của ước lượng hệ số góc là Se(β̂₂) = 0,54. Phương sai của ước lượng hệ số góc bằng bình phương sai số chuẩn: Var(β̂₂) = [Se(β̂₂)]² = 0,54² = 0,2916 ≈ 0,29 → chọn B."
+        },
+        {
+          "id": 4,
+          "chapter": 6,
+          "question": "Để đánh giá về hiện tượng phương sai sai số thay đổi, kiểm định nào được sử dụng?",
+          "options": {
+            "A": "Kiểm định Durbin-Watson",
+            "B": "Kiểm định Ramsey RESET",
+            "C": "Kiểm định Breusch-Godfrey (BG) Serial Correlation",
+            "D": "Kiểm định White Heteroscedasticity"
+          },
+          "answer": "D",
+          "explanation": "Kiểm định White Heteroscedasticity dùng để phát hiện hiện tượng phương sai sai số thay đổi. Trong khi đó, Durbin-Watson và Breusch-Godfrey (BG) kiểm định tự tương quan, còn Ramsey RESET kiểm định sai dạng hàm / bỏ sót biến → chọn D."
+        },
+        {
+          "id": 5,
+          "chapter": 6,
+          "question": "Cho kết quả ước lượng các mô hình sau đây (Prob. là P-value của kiểm định tương ứng). Với mức ý nghĩa 5%, căn cứ vào các thông tin có trong bảng, ước lượng hệ số của mô hình nào có khả năng cao nhất là bị chệch?",
+          "richHtml": "<table class=\"q-rich-table\"><thead><tr><th style=\"text-align:left;\">n = 100</th><th colspan=\"2\" style=\"text-align:center;\">Mô hình (1)</th><th colspan=\"2\" style=\"text-align:center;\">Mô hình (2)</th><th colspan=\"2\" style=\"text-align:center;\">Mô hình (3)</th></tr><tr><th>Variable</th><th>Coef.</th><th>Prob.</th><th>Coef.</th><th>Prob.</th><th>Coef.</th><th>Prob.</th></tr></thead><tbody><tr><td>C</td><td>0.17</td><td>0.002</td><td>0.24</td><td>0.001</td><td>0.12</td><td>0.033</td></tr><tr><td>X₂</td><td>0.12</td><td>0.003</td><td>0.02</td><td>0.004</td><td>0.08</td><td>0.250</td></tr><tr><td>X₃</td><td></td><td></td><td>0.06</td><td>0.022</td><td>−0.02</td><td>0.061</td></tr><tr><td>X₄</td><td></td><td></td><td></td><td></td><td>0.64</td><td>0.092</td></tr><tr class=\"sep-top\"><td>R-squared</td><td>0.85</td><td></td><td>0.92</td><td></td><td>0.94</td><td></td></tr><tr><td>Ramsey</td><td></td><td>0.003</td><td></td><td>0.203</td><td></td><td>0.162</td></tr><tr><td>White</td><td></td><td>0.342</td><td></td><td>0.346</td><td></td><td>0.258</td></tr><tr><td>BG</td><td></td><td>0.058</td><td></td><td>0.328</td><td></td><td>0.012</td></tr><tr><td>Jacque</td><td></td><td>0.233</td><td></td><td>0.121</td><td></td><td>0.456</td></tr></tbody></table>",
+          "options": {
+            "A": "Mô hình (1)",
+            "B": "Mô hình (3)",
+            "C": "Cả ba mô hình",
+            "D": "Mô hình (2)"
+          },
+          "answer": "A",
+          "explanation": "Ở mức ý nghĩa α = 5%, chỉ có Mô hình (1) bị bác bỏ kiểm định Ramsey RESET (p-value = 0,003 < 0,05), chứng tỏ mô hình bị sai dạng hàm hoặc bỏ sót biến quan trọng (thực tế biến X₃ có ý nghĩa thống kê ở Mô hình (2) với p = 0,022). Sai dạng hàm/bỏ sót biến làm ước lượng OLS bị chệch. Mô hình (3) chỉ có tự tương quan (BG p-value = 0,012 < 0,05) và dấu hiệu đa cộng tuyến, nhưng các khuyết tật này không làm ước lượng OLS bị chệch. Do đó Mô hình (1) có khả năng cao nhất bị chệch → chọn A."
+        },
+        {
+          "id": 6,
+          "chapter": 6,
+          "question": "Với 40 quan sát về các biến Y, X, W, Z. Cho kết quả ước lượng mô hình và bảng giá trị tới hạn Durbin-Watson dưới đây. Với mức ý nghĩa 5%, kết luận nào về hiện tượng tự tương quan bậc 1 của mô hình là phù hợp nhất?",
+          "richHtml": "<div class=\"q-formula-box\" style=\"margin-bottom:10px;\">Ŷₜ = 0,27Xₜ + 1,27Wₜ + 2,17Zₜ ;   DW = 1,67</div><table class=\"q-rich-table\"><thead><tr><th colspan=\"4\" style=\"text-align:center;\">n = 39, mức ý nghĩa 5%</th><th colspan=\"4\" style=\"text-align:center;\">n = 40, mức ý nghĩa 5%</th></tr><tr><th colspan=\"2\" style=\"text-align:center;\">k′ = 2</th><th colspan=\"2\" style=\"text-align:center;\">k′ = 3</th><th colspan=\"2\" style=\"text-align:center;\">k′ = 2</th><th colspan=\"2\" style=\"text-align:center;\">k′ = 3</th></tr><tr><th style=\"text-align:center;\">d<sub>L</sub></th><th style=\"text-align:center;\">d<sub>U</sub></th><th style=\"text-align:center;\">d<sub>L</sub></th><th style=\"text-align:center;\">d<sub>U</sub></th><th style=\"text-align:center;\">d<sub>L</sub></th><th style=\"text-align:center;\">d<sub>U</sub></th><th style=\"text-align:center;\">d<sub>L</sub></th><th style=\"text-align:center;\">d<sub>U</sub></th></tr></thead><tbody><tr><td style=\"text-align:center;font-weight:400;\">1,382</td><td style=\"text-align:center;\">1,597</td><td style=\"text-align:center;\">1,328</td><td style=\"text-align:center;\">1,658</td><td style=\"text-align:center;\">1,391</td><td style=\"text-align:center;\">1,600</td><td style=\"text-align:center;\">1,338</td><td style=\"text-align:center;\">1,659</td></tr></tbody></table>",
+          "options": {
+            "A": "Mô hình có tự tương quan bậc 1 dương",
+            "B": "Mô hình không có tự tương quan bậc 1",
+            "C": "Mô hình có tự tương quan bậc 1 âm",
+            "D": "Không kết luận được về tự tương quan bậc 1"
+          },
+          "answer": "D",
+          "explanation": "Điều kiện áp dụng kiểm định Durbin-Watson (DW) chuẩn với bảng tra dL, dU là mô hình hồi quy phải có hệ số chặn (intercept), không có biến trễ của biến phụ thuộc ở vế phải và chuỗi thời gian không bị khuyết quan sát. Ở đây mô hình ước lượng Ŷₜ = 0,27Xₜ + 1,27Wₜ + 2,17Zₜ không có hệ số chặn nên không thể dùng kiểm định DW thông thường để kết luận → chọn D."
+        },
+        {
+          "id": 7,
+          "chapter": 6,
+          "question": "Với mức ý nghĩa 5%, cho biết kết luận nào phù hợp nhất về ước lượng OLS của các hệ số một mô hình hồi quy dựa trên các kết quả kiểm định như sau:",
+          "richHtml": "<table class=\"q-rich-table\" style=\"min-width:260px;\"><thead><tr><th>Test</th><th>Probability</th></tr></thead><tbody><tr><td>Ramsey RESET</td><td>0.043</td></tr><tr><td>White Test</td><td>0.025</td></tr><tr><td>BG Test</td><td>0.982</td></tr><tr><td>Jacque Bera Test</td><td>0.002</td></tr></tbody></table>",
+          "options": {
+            "A": "Không ước lượng được các hệ số",
+            "B": "Ước lượng không chệch, tốt nhất",
+            "C": "Ước lượng là chệch",
+            "D": "Ước lượng không chệch, không tốt nhất"
+          },
+          "answer": "C",
+          "explanation": "Ở mức ý nghĩa α = 5%: Kiểm định Ramsey RESET có p-value = 0,043 < 0,05 → bác bỏ H₀, mô hình bị sai dạng hàm hoặc bỏ sót biến giải thích quan trọng. Khi mô hình sai dạng hàm / thiếu biến, giả thiết E(u|X) = 0 bị vi phạm nên ước lượng OLS bị chệch (dù White Test = 0,025 < 0,05 chỉ làm mất tính hiệu quả, nhưng Ramsey RESET < 0,05 đã trực tiếp gây chệch). Do đó chọn C."
+        },
+        {
+          "id": 8,
+          "chapter": 6,
+          "question": "Với mức ý nghĩa 5%, cho biết kết luận nào phù hợp với kết quả ước lượng hồi quy phụ dưới đây (trong đó eₜ là phần dư thu được khi ước lượng mô hình gốc Yₜ = β₁ + β₂Xₜ + uₜ):",
+          "richHtml": "<div class=\"q-formula-box\">eₜ = 0,15 − 0,68eₜ₋₁ + vₜ\nSe     (0,01)   (0,13)\nProb.  [0,00]   [0,02]</div>",
+          "options": {
+            "A": "Mô hình gốc không có tự tương quan bậc 1",
+            "B": "Mô hình gốc có tự tương quan bậc 1",
+            "C": "Mô hình gốc có phương sai sai số không đổi",
+            "D": "Mô hình gốc có phương sai sai số thay đổi"
+          },
+          "answer": "B",
+          "explanation": "Hồi quy phần dư eₜ theo phần dư trễ bậc 1 (eₜ₋₁) là hồi quy phụ dùng để kiểm định hiện tượng tự tương quan bậc 1 với cặp giả thuyết {{ H₀: ρ = 0 (không có tự tương quan bậc 1) || H₁: ρ ≠ 0 (có tự tương quan bậc 1) }}. Vì hệ số của eₜ₋₁ có p-value = 0,02 < α = 0,05 nên bác bỏ H₀ → kết luận mô hình gốc có tự tương quan bậc 1 → chọn B."
+        },
+        {
+          "id": 9,
+          "chapter": 6,
+          "question": "Cho kết quả ước lượng dưới đây, với EX là giá trị xuất khẩu, t là biến xu thế thời gian nhận giá trị từ 1. Số liệu từ Quí 1 năm 2000 đến quí 4 năm 2019. Dự báo giá trị của xuất khẩu vào quí 1 năm 2020, giá trị nào phù hợp nhất?",
+          "richHtml": "<div class=\"q-formula-box\">ÊXₜ = 1,8 + 0,048t</div>",
+          "options": {
+            "A": "5,688",
+            "B": "5,640",
+            "C": "5,496",
+            "D": "2,808"
+          },
+          "answer": "A",
+          "explanation": "Từ Quí 1 năm 2000 (t = 1) đến Quí 4 năm 2019 gồm đúng 20 năm × 4 quí/năm = 80 quí (t = 80). Do đó Quí 1 năm 2020 tương ứng với t = 81. Thay t = 81 vào phương trình xu thế: ÊX₈₁ = 1,8 + 0,048 × 81 = 1,8 + 3,888 = 5,688 → chọn A. (Lưu ý: Đề gốc Câu 10 chỉ ghi đáp số tính toán 5,688, ba phương án nhiễu được bổ sung theo các lỗi nhầm t = 80, t = 77, t = 21 để luyện trắc nghiệm.)"
+        },
+        {
+          "id": 10,
+          "chapter": 3,
+          "question": "Cho kết quả ước lượng với 60 doanh nghiệp dưới đây. Với độ tin cậy 90%, khi P tăng 1% thì Q trung bình thay đổi trong khoảng nào? Cho: t^(≥30)_(0,01) = 2,326; t^(≥30)_(0,025) = 1,96; t^(≥30)_(0,05) = 1,645; t^(≥30)_(0,1) = 1,282.",
+          "richHtml": "<div class=\"q-formula-box\">ln Q̂ᵢ = −24,32 + 3,88 ln ADᵢ − 1,76 ln Pᵢ\nSe       (8,54)     (0,82)       (0,09)</div>",
+          "options": {
+            "A": "Q trung bình tăng trong khoảng (1,612 ; 1,908) %",
+            "B": "Q trung bình giảm trong khoảng (1,584 ; 1,936) %",
+            "C": "Q trung bình tăng trong khoảng (1,584 ; 1,936) %",
+            "D": "Q trung bình giảm trong khoảng (1,612 ; 1,908) %"
+          },
+          "answer": "D",
+          "explanation": "Mô hình có dạng Log-Log nên hệ số β₃ của ln Pᵢ là độ co giãn: khi P tăng 1% thì Q trung bình thay đổi β₃ %. Với n = 60, k = 3 ⇒ bậc tự do n − k = 57 ≥ 30. Độ tin cậy 1 − α = 90% ⇒ α = 0,10 ⇒ α/2 = 0,05 ⇒ t^(≥30)_(0,05) = 1,645. Khoảng tin cậy 90% hai phía cho β₃ là: β̂₃ ± t^(≥30)_(0,05) · Se(β̂₃) = −1,76 ± 1,645 × 0,09 = −1,76 ± 0,14805 = (−1,90805 ; −1,61195) ≈ (−1,908 ; −1,612). Vì cả hai cận đều âm nên khi P tăng 1%, Q trung bình giảm trong khoảng (1,612 ; 1,908) % → chọn D."
+        },
+        {
+          "id": 11,
+          "chapter": 1,
+          "question": "Hệ số xác định của hàm hồi quy mẫu thỏa mãn điều kiện nào sau đây, nếu biết ESS = 80, RSS = 20?",
+          "options": {
+            "A": "0 < R² < 0,7",
+            "B": "R² > 0,9",
+            "C": "0,7 < R² < 0,9",
+            "D": "R² < 0"
+          },
+          "answer": "C",
+          "explanation": "Ta có TSS = ESS + RSS = 80 + 20 = 100. Hệ số xác định R² = FRAC{ESS}{TSS} = FRAC{80}{100} = 0,8. Vì 0,7 < 0,8 < 0,9 nên chọn C."
+        },
+        {
+          "id": 12,
+          "chapter": 3,
+          "question": "Xét mô hình hồi qui dưới đây, với Wage là tiền lương của người lao động; Edu là số năm đi học, Exp là số năm kinh nghiệm làm việc của người lao động. Cần kiểm định ý kiến cho rằng “Nếu giảm bớt 1 năm đi học nhưng tăng thêm 1 năm kinh nghiệm làm việc thì tiền lương của người lao động giảm đi nhiều nhất là 0,5 đơn vị”, khi giữ nguyên các yếu tố khác. Cặp giả thuyết nào là phù hợp nhất cho kiểm định trên?",
+          "richHtml": "<div class=\"q-formula-box\">Wage = β₁ + β₂ Edu + β₃ Exp + u</div>",
+          "options": {
+            "A": "{{ H₀: β₂ + β₃ ≤ 0,5 || H₁: β₂ + β₃ > 0,5 }}",
+            "B": "{{ H₀: β₂ + β₃ ≥ 0,5 || H₁: β₂ + β₃ < 0,5 }}",
+            "C": "{{ H₀: β₂ − β₃ ≥ 0,5 || H₁: β₂ − β₃ < 0,5 }}",
+            "D": "{{ H₀: β₂ − β₃ ≤ 0,5 || H₁: β₂ − β₃ > 0,5 }}"
+          },
+          "answer": "D",
+          "explanation": "Khi giảm 1 năm đi học (ΔEdu = −1) và tăng thêm 1 năm kinh nghiệm (ΔExp = +1), giữ nguyên các yếu tố khác, lượng thay đổi trung bình của tiền lương là ΔWage = −β₂ + β₃. Ý kiến “tiền lương giảm đi nhiều nhất là 0,5 đơn vị” tương ứng với ΔWage ≥ −0,5 ⇔ −β₂ + β₃ ≥ −0,5 ⇔ β₂ − β₃ ≤ 0,5. Vì có chứa dấu bằng (≤) nên mệnh đề này đặt ở giả thuyết H₀, còn đối thuyết H₁ là β₂ − β₃ > 0,5: {{ H₀: β₂ − β₃ ≤ 0,5 || H₁: β₂ − β₃ > 0,5 }} → chọn D. (Lưu ý: Bản chụp đề gốc bị lỗi in dấu < thay vì > ở H₁ của đáp án D, đã được đính chính đúng theo ghi chú trong PDF đáp án.)"
+        },
+        {
+          "id": 13,
+          "chapter": 3,
+          "question": "Với mô hình hồi qui dưới đây, kiểm định giả thuyết nào sau đây không thể thực hiện với kiểm định T (Student)?",
+          "richHtml": "<div class=\"q-formula-box\">ln Y = β₁ + β₂ ln X + β₃ ln Z + u</div>",
+          "options": {
+            "A": "Tác động của X đến Y gấp đôi tác động của Z đến Y",
+            "B": "Tác động của X đến Y và của Z đến Y đều bằng 1",
+            "C": "Tác động của X đến Y bằng tác động của Z đến Y",
+            "D": "Tổng tác động của X đến Y và của Z đến Y bằng 1"
+          },
+          "answer": "B",
+          "explanation": "Kiểm định T (Student) chỉ kiểm định được 1 ràng buộc tuyến tính đơn lẻ đối với các hệ số hồi quy: A là β₂ − 2β₃ = 0 (1 ràng buộc), C là β₂ − β₃ = 0 (1 ràng buộc), D là β₂ + β₃ = 1 (1 ràng buộc) đều dùng kiểm định T được. Riêng B gồm 2 ràng buộc đồng thời (β₂ = 1 và β₃ = 1) nên không thể thực hiện bằng kiểm định T mà bắt buộc phải dùng kiểm định F → chọn B."
+        },
+        {
+          "id": 14,
+          "chapter": 3,
+          "question": "Khi kiểm định về m ràng buộc tuyến tính đối với các hệ số hồi quy của một mô hình hồi qui có k hệ số, tiêu chuẩn kiểm định F có bậc tự do là:",
+          "options": {
+            "A": "(m, k)",
+            "B": "(m, n − k)",
+            "C": "(m − 1, n − k)",
+            "D": "(k − 1, n − k)"
+          },
+          "answer": "B",
+          "explanation": "Trong kiểm định Wald / kiểm định F cho m ràng buộc tuyến tính đồng thời trên mô hình hồi quy không ràng buộc có k hệ số hồi quy (n quan sát), thống kê kiểm định F_qs = FRAC{(RSS(R) − RSS(UR)) / m}{RSS(UR) / (n − k)} tuân theo phân phối Fisher với bậc tự do (m, n − k) → chọn B."
+        },
+        {
+          "id": 15,
+          "chapter": 1,
+          "question": "Trong hồi quy tuyến tính với 50 quan sát, biết phương sai mẫu của biến phụ thuộc bằng 20 và Σᵢ₌₁ⁿ (Yᵢ − Ŷᵢ)² = 125. Khi đó R² nhận giá trị xấp xỉ là:",
+          "options": {
+            "A": "0,875",
+            "B": "0,872",
+            "C": "0,128",
+            "D": "0,750"
+          },
+          "answer": "B",
+          "explanation": "Phương sai mẫu của biến phụ thuộc là s²_Y = FRAC{TSS}{n − 1} = 20. Với n = 50, suy ra TSS = 20 × (50 − 1) = 20 × 49 = 980. Tổng bình phương phần dư là RSS = Σᵢ₌₁ⁿ (Yᵢ − Ŷᵢ)² = 125. Do đó R² = 1 − FRAC{RSS}{TSS} = 1 − FRAC{125}{980} ≈ 0,8724 ≈ 0,872 → chọn B. (Lưu ý: Đề gốc Câu 22 chỉ ghi đáp số tính toán 0,872, ba phương án nhiễu được bổ sung theo các lỗi thường gặp như chia cho n thay vì n − 1 để luyện trắc nghiệm.)"
+        },
+        {
+          "id": 16,
+          "chapter": 4,
+          "question": "Cho kết quả ước lượng sau đây với LN: tỷ suất lợi nhuận doanh nghiệp hàng năm (%), HV: trình độ học vấn của giám đốc doanh nghiệp (năm học), LHSH: loại hình sở hữu, nhận giá trị 1 nếu doanh nghiệp thuộc sở hữu nhà nước, 0 nếu doanh nghiệp không thuộc sở hữu nhà nước (n = 200). Với mức ý nghĩa 5%, bằng các kiểm định T, kết luận nào dưới đây phù hợp nhất?",
+          "richHtml": "<div class=\"q-table-caption\">Dependent variable: LN (n = 200)</div><table class=\"q-rich-table\"><thead><tr><th>Variable</th><th>Coefficient</th><th>Std. Error</th><th>Prob.</th></tr></thead><tbody><tr><td>C</td><td>2.1371</td><td></td><td>0.0000</td></tr><tr><td>HV</td><td>7.4119</td><td></td><td>0.0000</td></tr><tr><td>HV*LHSH</td><td>−1.6030</td><td></td><td>0.0003</td></tr></tbody></table>",
+          "options": {
+            "A": "Không có sự khác nhau giữa tác động của học vấn lên tỷ suất lợi nhuận của doanh nghiệp thuộc sở hữu nhà nước và tác động của học vấn lên tỷ suất lợi nhuận của doanh nghiệp không thuộc sở hữu nhà nước",
+            "B": "Không có sự khác nhau giữa tỷ suất lợi nhuận của doanh nghiệp thuộc sở hữu nhà nước và tỷ suất lợi nhuận của doanh nghiệp không thuộc sở hữu nhà nước",
+            "C": "Có sự khác nhau giữa tác động của học vấn lên tỷ suất lợi nhuận của doanh nghiệp thuộc sở hữu nhà nước và tác động của học vấn lên tỷ suất lợi nhuận của doanh nghiệp không thuộc sở hữu nhà nước",
+            "D": "Có sự khác nhau giữa tỷ suất lợi nhuận của doanh nghiệp thuộc sở hữu nhà nước và tỷ suất lợi nhuận của doanh nghiệp không thuộc sở hữu nhà nước"
+          },
+          "answer": "C",
+          "explanation": "Biến tương tác HV*LHSH phản ánh sự chênh lệch về hệ số góc (tức tác động của học vấn HV lên tỷ suất lợi nhuận LN) giữa doanh nghiệp sở hữu nhà nước (LHSH = 1) và doanh nghiệp không thuộc sở hữu nhà nước (LHSH = 0). Kiểm định {{ H₀: β₃ = 0 || H₁: β₃ ≠ 0 }} cho p-value = 0,0003 < α = 0,05 nên bác bỏ H₀. Kết luận: có sự khác nhau có ý nghĩa thống kê giữa tác động của học vấn lên tỷ suất lợi nhuận ở hai loại hình doanh nghiệp (lưu ý phương án D chỉ đúng khi kiểm định biến giả cộng LHSH đứng độc lập) → chọn C."
+        },
+        {
+          "id": 17,
+          "chapter": 4,
+          "question": "Cho mô hình kinh tế lượng dưới đây. Nhận định nào sau đây là thích hợp nhất về trung bình của Y khi X₂ giảm 1% (các yếu tố khác không đổi)?",
+          "richHtml": "<div class=\"q-formula-box\">ln Y = β₁ + β₂ ln X₂ + β₃ ln X₃ + u   (với β₂ < 0, β₃ > 0)</div>",
+          "options": {
+            "A": "Giảm |β₂| đơn vị",
+            "B": "Tăng |β₂| %",
+            "C": "Giảm |β₂| %",
+            "D": "Tăng |β₂| đơn vị"
+          },
+          "answer": "B",
+          "explanation": "Đây là mô hình Log-Log nên β₂ là hệ số co giãn của Y theo X₂: khi X₂ tăng 1% thì Y trung bình thay đổi β₂ %. Khi X₂ giảm 1% (các yếu tố khác không đổi), Y trung bình thay đổi (−β₂) %. Vì β₂ < 0 nên −β₂ = |β₂| > 0, nghĩa là Y trung bình tăng |β₂| % → chọn B."
+        },
+        {
+          "id": 18,
+          "chapter": 3,
+          "question": "Kiểm định về ý nghĩa thống kê của hệ số hồi quy bằng kiểm định T, khi nào thì giả thuyết H₀ bị bác bỏ?",
+          "options": {
+            "A": "T_qs > t^(n−1)_(α)",
+            "B": "T_qs > t^(n−k)_(α)",
+            "C": "|T_qs| > t^(n−k)_(α)",
+            "D": "|T_qs| > t^(n−k)_(α/2)"
+          },
+          "answer": "D",
+          "explanation": "Kiểm định ý nghĩa thống kê của một hệ số hồi quy βⱼ là kiểm định hai phía với cặp giả thuyết {{ H₀: βⱼ = 0 || H₁: βⱼ ≠ 0 }}. Thống kê kiểm định T_qs = β̂ⱼ / Se(β̂ⱼ) tuân theo phân phối Student bậc tự do (n − k), do đó bác bỏ H₀ khi |T_qs| > t^(n−k)_(α/2) → chọn D."
+        },
+        {
+          "id": 19,
+          "chapter": 4,
+          "question": "Cho mô hình có biến giả dưới đây, trong đó ROE là tỷ suất lợi nhuận trên Vốn chủ sở hữu của doanh nghiệp; QM = 1 với các doanh nghiệp có Vốn chủ sở hữu lớn hơn 100 tỷ VNĐ và QM = 0 với các doanh nghiệp còn lại; B là nợ vay của doanh nghiệp. Muốn phân tích ý kiến “Có sự khác biệt về ROE giữa các doanh nghiệp có quy mô vốn chủ sở hữu lớn với các doanh nghiệp còn lại” thì cần kiểm định về hệ số nào?",
+          "richHtml": "<div class=\"q-formula-box\">ROE = β₁ + β₂B + β₃QM + u</div>",
+          "options": {
+            "A": "Hệ số β₂",
+            "B": "Hệ số β₁",
+            "C": "So sánh hệ số β₂ và β₃",
+            "D": "Hệ số β₃"
+          },
+          "answer": "D",
+          "explanation": "Với cùng mức nợ vay B: nhóm doanh nghiệp vốn chủ sở hữu lớn (QM = 1) có E(ROE | QM = 1, B) = (β₁ + β₃) + β₂B; nhóm còn lại (QM = 0) có E(ROE | QM = 0, B) = β₁ + β₂B. Chênh lệch ROE trung bình giữa hai nhóm chính là β₃, nên cần kiểm định {{ H₀: β₃ = 0 || H₁: β₃ ≠ 0 }} đối với hệ số β₃ → chọn D."
+        },
+        {
+          "id": 20,
+          "chapter": 3,
+          "question": "Ước lượng mô hình với số liệu gồm 60 quan sát dưới đây. Để nhận xét ý kiến “Biến X tăng 1 đơn vị, yếu tố khác không đổi, thì Y trung bình tăng ít hơn 0,8 đơn vị”, thực hiện kiểm định tính được T_qs = −1,5. Với mức ý nghĩa 10%, kết luận nào phù hợp nhất? Cho: t_(0,01) = 2,326; t_(0,025) = 1,96; t_(0,05) = 1,645; t_(0,1) = 1,282.",
+          "richHtml": "<div class=\"q-formula-box\">Y = β₁ + β₂X + β₃Z + u</div>",
+          "options": {
+            "A": "Chưa bác bỏ H₀, kết luận ý kiến đúng",
+            "B": "Bác bỏ H₀, kết luận ý kiến sai",
+            "C": "Bác bỏ H₀, kết luận ý kiến đúng",
+            "D": "Chưa bác bỏ H₀, kết luận ý kiến sai"
+          },
+          "answer": "C",
+          "explanation": "Ý kiến “Y trung bình tăng ít hơn 0,8 đơn vị” tương ứng β₂ < 0,8 (không có dấu bằng nên nằm ở H₁). Cặp giả thuyết kiểm định một phía bên trái là {{ H₀: β₂ ≥ 0,8 || H₁: β₂ < 0,8 }}. Với n − k = 60 − 3 = 57 ≥ 30 và mức ý nghĩa α = 10% = 0,1, giá trị tới hạn là t^(57)_(0,1) ≈ 1,282 và miền bác bỏ là T_qs < −1,282. Vì T_qs = −1,5 < −1,282 nên bác bỏ H₀, chấp nhận H₁, kết luận ý kiến đúng → chọn C."
+        },
+        {
+          "id": 21,
+          "chapter": 1,
+          "question": "Khảo sát các sinh viên tốt nghiệp ra trường năm 2019 có việc làm ngay trong năm hay không, biến thu được thuộc loại gì?",
+          "options": {
+            "A": "Số liệu chuỗi thời gian, biến định lượng",
+            "B": "Số liệu chéo, biến định tính",
+            "C": "Số liệu chuỗi thời gian, biến định tính",
+            "D": "Số liệu chéo, biến định lượng"
+          },
+          "answer": "B",
+          "explanation": "Khảo sát nhiều đối tượng khác nhau (các sinh viên tốt nghiệp) tại cùng một thời kỳ (năm 2019) tạo thành số liệu chéo (cross-sectional data). Thuộc tính “có việc làm hay không” chỉ mang tính phân loại (Có/Không), không đo bằng đại lượng số liên tục, nên là biến định tính (biến giả) → chọn B."
+        },
+        {
+          "id": 22,
+          "chapter": 6,
+          "question": "Nhận định nào phù hợp nhất cho chuỗi Chi cho giáo dục toàn quốc của Việt Nam trong 30 năm qua, số liệu theo năm?",
+          "options": {
+            "A": "Có yếu tố thời vụ",
+            "B": "Có xu thế giảm",
+            "C": "Có xu thế tăng",
+            "D": "Dao động không có qui luật"
+          },
+          "answer": "C",
+          "explanation": "Số liệu theo năm không thể hiện yếu tố thời vụ (thời vụ chỉ xuất hiện ở tần suất dưới năm như quý, tháng, tuần). Trong 30 năm qua cùng với tăng trưởng kinh tế và mở rộng quy mô giáo dục, tổng chi cho giáo dục toàn quốc của Việt Nam có xu thế tăng rõ rệt theo thời gian (chuỗi không dừng) → chọn C."
+        },
+        {
+          "id": 23,
+          "chapter": 1,
+          "question": "Trình tự nào sau đây là sai với phương pháp luận của kinh tế lượng?",
+          "options": {
+            "A": "Thu thập số liệu - Ra quyết định",
+            "B": "Phân tích kết quả - Ước lượng tham số",
+            "C": "Thiết lập mô hình - Thu thập số liệu",
+            "D": "Nêu các giả thuyết về mối quan hệ - Thiết lập mô hình"
+          },
+          "answer": "B",
+          "explanation": "Trình tự chuẩn của phương pháp luận kinh tế lượng gồm: (1) Nêu giả thuyết về mối quan hệ → (2) Thiết lập mô hình → (3) Thu thập số liệu → (4) Ước lượng tham số → (5) Kiểm định và phân tích kết quả → (6) Dự báo → (7) Ra quyết định. Vì vậy “Phân tích kết quả - Ước lượng tham số” bị đảo ngược trình tự → chọn B."
+        }
+      ]
+    };
+
+    const DEFAULT_EXAM_KTL_3 = {
+      "id": "default-ktl-03",
+      "isDefault": true,
+      "subjectId": "ktl",
+      "title": "ĐỀ CUỐI KÌ AEP K60 – ĐỀ SỐ 3",
+      "subject": "Kinh tế lượng",
+      "examCode": "03",
+      "durationMinutes": 60,
+      "note": "Không được sử dụng tài liệu",
+      "questions": [
+        {
+          "id": 1,
+          "chapter": 3,
+          "question": "Gán kí hiệu *, **, *** là hệ số có ý nghĩa thống kê ở mức 10%, 5%, 1%. Với mức ý nghĩa 5%, bằng các kiểm định T, có mấy biến độc lập thực sự tác động tới biến phụ thuộc theo kết quả ước lượng dưới đây:",
+          "richHtml": "<div class=\"q-table-caption\">Dependent variable: lnQ</div><table class=\"q-rich-table\"><thead><tr><th>Variable</th><th>Coefficient</th><th>Mức ý nghĩa</th></tr></thead><tbody><tr><td><i>C</i></td><td>10,14</td><td>(**)</td></tr><tr><td><i>lnK</i></td><td>30,26</td><td>(***)</td></tr><tr><td><i>lnL</i></td><td>20,6</td><td>(**)</td></tr><tr><td>(<i>lnK</i>)*(<i>lnL</i>)</td><td>10,54</td><td>(*)</td></tr></tbody></table>",
+          "options": {
+            "A": "Một biến",
+            "B": "Hai biến",
+            "C": "Ba biến",
+            "D": "Bốn biến"
+          },
+          "answer": "B",
+          "explanation": "Ở mức ý nghĩa α = 5%, chỉ những hệ số có kí hiệu (**) (ý nghĩa ở 5%) hoặc (***) (ý nghĩa ở 1%) mới có ý nghĩa thống kê. Lưu ý C là hệ số chặn, không phải biến độc lập. Trong 3 biến độc lập thì lnK (***) và lnL (**) có ý nghĩa ở mức 5%, còn (lnK)·(lnL) chỉ có (*) ở mức 10% (không có ý nghĩa ở 5%). Vậy có 2 biến độc lập thực sự tác động tới biến phụ thuộc → Chọn B."
+        },
+        {
+          "id": 2,
+          "chapter": 3,
+          "question": "Ước lượng mô hình sau với Q là lượng bán sản phẩm, AD là chi phí quảng cáo, P là giá bán sản phẩm. Thực hiện kiểm định có ràng buộc được kết quả như bảng dưới. Với mức ý nghĩa 10%, theo kiểm định này, kết luận nào phù hợp nhất?",
+          "richHtml": "<div class=\"q-formula-box\">ln<i>Q</i> = β<sub>1</sub> + β<sub>2</sub>ln<i>AD</i> + β<sub>3</sub>ln<i>P</i> + <i>u</i></div><div class=\"q-table-caption\">Null hypothesis: c(2) + c(3) = 0</div><table class=\"q-rich-table\"><thead><tr><th>F-statistic</th><th>Probability</th></tr></thead><tbody><tr><td>—</td><td>0,0837</td></tr></tbody></table>",
+          "options": {
+            "A": "Khi AD, P cùng giảm 1 đơn vị thì Q có thay đổi",
+            "B": "Hai hệ số góc cùng dấu nhau",
+            "C": "Hai hệ số góc có giá trị như nhau",
+            "D": "Khi AD, P cùng tăng 1% thì Q thay đổi"
+          },
+          "answer": "D",
+          "explanation": "Cặp giả thuyết kiểm định ràng buộc là {{ H₀: β₂ + β₃ = 0 || H₁: β₂ + β₃ ≠ 0 }}. Với mức ý nghĩa α = 10% = 0,10, ta có p-value = 0,0837 < 0,10 nên bác bỏ H₀, chấp nhận H₁: β₂ + β₃ ≠ 0. Do mô hình có dạng log–log nên khi AD và P cùng tăng 1%, lượng bán Q thay đổi trung bình (β₂ + β₃)% ≠ 0, tức là Q có thay đổi → Chọn D."
+        },
+        {
+          "id": 3,
+          "chapter": 3,
+          "question": "Cho mô hình kinh tế lượng sau. Nhận định nào sau đây là thích hợp nhất về trung bình của Y khi Z giảm 1 đơn vị (các yếu tố khác không đổi)?",
+          "richHtml": "<div class=\"q-formula-box\"><i>Y</i> = β<sub>1</sub> + β<sub>2</sub><i>X</i> + β<sub>3</sub><i>Z</i> + <i>u</i> &nbsp;(với β<sub>2</sub> &gt; 0, β<sub>3</sub> &lt; 0)</div>",
+          "options": {
+            "A": "Thay đổi β₃ đơn vị",
+            "B": "Tăng |β₃| đơn vị",
+            "C": "Giảm β₃ đơn vị",
+            "D": "Giảm |β₃| đơn vị"
+          },
+          "answer": "B",
+          "explanation": "Khi các yếu tố khác không đổi và Z giảm 1 đơn vị (ΔZ = −1), giá trị trung bình của Y thay đổi một lượng: ΔE(Y) = β₃ · (−1) = −β₃. Vì β₃ < 0 nên −β₃ = |β₃| > 0, suy ra trung bình của Y tăng |β₃| đơn vị → Chọn B."
+        },
+        {
+          "id": 4,
+          "chapter": 6,
+          "question": "Ước lượng giá trị trung bình của Y (đơn vị: tỉ đồng) vào năm 2022 là bao nhiêu theo kết quả sau, biết số liệu từ năm 2010 với t là biến xu thế thời gian bắt đầu từ 1:",
+          "richHtml": "<div class=\"q-formula-box\">ln<i>Y</i><sub><i>t</i></sub> = 1,25 + 0,01<i>t</i> + <i>e</i><sub><i>t</i></sub></div>",
+          "options": {
+            "A": "3,935 tỉ đồng",
+            "B": "3,975 tỉ đồng",
+            "C": "4,015 tỉ đồng",
+            "D": "Kết quả khác"
+          },
+          "answer": "B",
+          "explanation": "Năm 2010 ứng với t = 1, do đó năm 2022 ứng với t = 2022 − 2010 + 1 = 13. Thay t = 13 vào phương trình hồi quy mẫu: lnŶ₁₃ = 1,25 + 0,01 × 13 = 1,38. Suy ra giá trị ước lượng của Y vào năm 2022 là Ŷ₁₃ = e^(1,38) ≈ 3,975 tỉ đồng → Chọn B."
+        },
+        {
+          "id": 5,
+          "chapter": 4,
+          "question": "Cho kết quả ước lượng mô hình để dự báo lượng khách đến khu du lịch, số liệu theo quý như sau, trong đó Q4 = 1 nếu vào quý 4, Q4 = 0 vào quý khác, t là biến xu thế thời gian. Kết luận nào là phù hợp nhất về lượng khách của các quý trong cùng năm?",
+          "richHtml": "<div class=\"q-formula-box\"><i>Y</i><sub><i>t</i></sub> = 2,2 + 0,5<i>t</i> + 1,5<i>Q</i>4<sub><i>t</i></sub> + <i>e</i><sub><i>t</i></sub></div>",
+          "options": {
+            "A": "Quý 4 nhiều hơn quý 3 là 4,2 đơn vị",
+            "B": "Quý 4 nhiều hơn quý 3 là 2 đơn vị",
+            "C": "Quý 4 nhiều hơn quý 3 là 1,5 đơn vị",
+            "D": "Quý 4 nhiều hơn quý 3 là 0,5 đơn vị"
+          },
+          "answer": "B",
+          "explanation": "Trong cùng một năm, đi từ quý 3 (thời điểm t, Q4 = 0) sang quý 4 (thời điểm t + 1, Q4 = 1), biến xu thế t tăng thêm 1 đơn vị (làm Y tăng 0,5) và biến giả Q4 chuyển từ 0 sang 1 (làm Y tăng 1,5). Chênh lệch tổng cộng: Ŷ(Q4) − Ŷ(Q3) = 0,5 + 1,5 = 2 đơn vị → Chọn B."
+        },
+        {
+          "id": 6,
+          "chapter": 1,
+          "question": "Trình tự nào sau đây là đúng với phương pháp luận của kinh tế lượng?",
+          "options": {
+            "A": "Ước lượng tham số – Phân tích kết quả",
+            "B": "Dự báo – Thiết lập mô hình",
+            "C": "Thiết lập mô hình – Nêu các giả thiết về mối quan hệ",
+            "D": "Thu thập số liệu – Thiết lập mô hình"
+          },
+          "answer": "A",
+          "explanation": "Trình tự chuẩn của phương pháp luận kinh tế lượng gồm: (1) Nêu giả thuyết về mối quan hệ → (2) Thiết lập mô hình → (3) Thu thập số liệu → (4) Ước lượng tham số → (5) Kiểm định và phân tích kết quả → (6) Dự báo và ứng dụng. Chỉ phương án A đúng trình tự (Ước lượng tham số → Phân tích kết quả) → Chọn A."
+        },
+        {
+          "id": 7,
+          "chapter": 5,
+          "question": "Sau khi ước lượng mô hình, thực hiện kiểm định hiện tượng phương sai sai số thay đổi, thu được kết quả sau. Với mức ý nghĩa 5%, kết luận nào phù hợp nhất về mô hình?",
+          "richHtml": "<table class=\"q-rich-table\"><thead><tr><th>F-statistic</th><th>Probability</th></tr></thead><tbody><tr><td>—</td><td>0,0020</td></tr></tbody></table>",
+          "options": {
+            "A": "Chưa bác bỏ H₀, suy ra mô hình có phương sai sai số thay đổi",
+            "B": "Bác bỏ H₀, suy ra mô hình có phương sai sai số thay đổi",
+            "C": "Chưa bác bỏ H₀, suy ra mô hình không có phương sai sai số thay đổi",
+            "D": "Bác bỏ H₀, suy ra mô hình không có phương sai sai số thay đổi"
+          },
+          "answer": "B",
+          "explanation": "Trong kiểm định phương sai sai số thay đổi (như kiểm định White), cặp giả thuyết là {{ H₀: Phương sai sai số không đổi || H₁: Có phương sai sai số thay đổi }}. Vì p-value = 0,0020 < α = 0,05 nên bác bỏ H₀, kết luận mô hình có hiện tượng phương sai sai số thay đổi → Chọn B."
+        },
+        {
+          "id": 8,
+          "chapter": 3,
+          "question": "Cho kết quả ước lượng với 60 doanh nghiệp, với LN là lợi nhuận, Q là số sản phẩm bán ra, PC là giá nguyên liệu đầu vào. Kiểm định ý kiến cho rằng “Khi Q tăng 1 đơn vị thì LN tăng 2,5 đơn vị”, giá trị thống kê kiểm định là:",
+          "richHtml": "<div class=\"q-formula-box\"><div><i>LN</i><sub><i>i</i></sub> = −8,29 + 2,37<i>Q</i><sub><i>i</i></sub> − 1,33<i>PC</i><sub><i>i</i></sub> + <i>e</i><sub><i>i</i></sub></div><div style=\"font-size:0.92em;margin-top:4px;\"><i>se</i> &nbsp;&nbsp;(2,66) &nbsp;&nbsp;&nbsp;&nbsp;(0,59) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(0,51)</div></div>",
+          "options": {
+            "A": "−0,339",
+            "B": "0,259",
+            "C": "−0,220",
+            "D": "4,016"
+          },
+          "answer": "C",
+          "explanation": "Cặp giả thuyết cần kiểm định là {{ H₀: β₂ = 2,5 || H₁: β₂ ≠ 2,5 }}. Giá trị thống kê kiểm định T được tính bằng: T_qs = (β̂₂ − 2,5) / Se(β̂₂) = (2,37 − 2,5) / 0,59 = −0,13 / 0,59 ≈ −0,220 → Chọn C."
+        },
+        {
+          "id": 9,
+          "chapter": 6,
+          "question": "Đâu là tiêu chí đúng để đánh giá sai số dự báo của mô hình là nhỏ nhất?",
+          "options": {
+            "A": "Mô hình có TSS nhỏ nhất",
+            "B": "Mô hình có MAPE nhỏ nhất",
+            "C": "Mô hình có R² nhỏ nhất",
+            "D": "Mô hình có R̄² nhỏ nhất"
+          },
+          "answer": "B",
+          "explanation": "MAPE (Mean Absolute Percentage Error — Sai số phần trăm tuyệt đối trung bình), cùng với RMSE và MAE, là các tiêu chí dùng để đánh giá độ chính xác của dự báo; mô hình có MAPE càng nhỏ thì sai số dự báo càng nhỏ → Chọn B."
+        },
+        {
+          "id": 10,
+          "chapter": 4,
+          "question": "Cho mô hình sau với CGD là chi tiêu giáo dục hộ gia đình, GT là giới tính chủ hộ (biến giả), TN là thu nhập của chủ hộ, SN là số người đi học. Nhóm được chọn làm phạm trù cơ sở là:",
+          "richHtml": "<div class=\"q-formula-box\"><i>CGD</i> = β<sub>1</sub> + β<sub>2</sub><i>GT</i> + β<sub>3</sub><i>TN</i> + β<sub>4</sub><i>SN</i> + <i>u</i></div>",
+          "options": {
+            "A": "Chủ hộ là nam",
+            "B": "Chưa xác định được",
+            "C": "Chủ hộ là nữ",
+            "D": "Hộ có chi tiêu giáo dục"
+          },
+          "answer": "B",
+          "explanation": "Phạm trù cơ sở là nhóm nhận giá trị biến giả GT = 0. Do đề bài không quy định rõ GT = 1 ứng với chủ hộ là nam hay nữ nên chưa thể xác định được nhóm nào là phạm trù cơ sở → Chọn B."
+        },
+        {
+          "id": 11,
+          "chapter": 2,
+          "question": "Sai số chuẩn của ước lượng hệ số trong mô hình hồi quy hai biến sẽ phụ thuộc vào những yếu tố nào?",
+          "options": {
+            "A": "Độ phân tán của biến phụ thuộc và giá trị ước lượng hệ số góc",
+            "B": "Độ phân tán của sai số ngẫu nhiên và độ phân tán của biến độc lập",
+            "C": "Độ phân tán của biến độc lập và giá trị ước lượng hệ số góc",
+            "D": "Độ phân tán của sai số ngẫu nhiên và độ phân tán của biến phụ thuộc"
+          },
+          "answer": "B",
+          "explanation": "Trong mô hình hồi quy hai biến, sai số chuẩn của ước lượng hệ số góc là Se(β̂₂) = √[ σ̂² / ∑(Xᵢ − X̄)² ], phụ thuộc vào phương sai (độ phân tán) của sai số ngẫu nhiên σ̂² và độ phân tán của biến độc lập ∑(Xᵢ − X̄)² → Chọn B."
+        },
+        {
+          "id": 12,
+          "chapter": 3,
+          "question": "Khi kiểm định về m ràng buộc tuyến tính đối với các hệ số hồi quy của một mô hình hồi quy có k hệ số, với n quan sát; giả thuyết H₀ sẽ bị bác bỏ nếu như:",
+          "options": {
+            "A": "F_qs < f^(m, n−k)_(α)",
+            "B": "F_qs > f^(m, n−k)_(α)",
+            "C": "F_qs > f^(k, n−k)_(α)",
+            "D": "F_qs < f^(k−1, n−k)_(α)"
+          },
+          "answer": "B",
+          "explanation": "Kiểm định F cho m ràng buộc tuyến tính trên mô hình có k hệ số và n quan sát có bậc tự do (m, n − k). Miền bác bỏ H₀ nằm ở đuôi phải: bác bỏ H₀ khi F_qs > f^(m, n−k)_(α) → Chọn B."
+        },
+        {
+          "id": 13,
+          "chapter": 4,
+          "question": "Cho kết quả ước lượng sau, trong đó D = 1 với các quan sát ở thị trường A và D = 0 với các quan sát ở thị trường khác; Q là lượng bán một loại hàng hóa và P là giá. Với P không đổi, giá trị −0,042 cho biết điều gì?",
+          "richHtml": "<div class=\"q-formula-box\">ln<i>Q</i><sub><i>i</i></sub> = 1,25 − 0,037<i>P</i><sub><i>i</i></sub> − 0,042<i>D</i><sub><i>i</i></sub><i>P</i><sub><i>i</i></sub></div>",
+          "options": {
+            "A": "Ở thị trường A, tác động của giá lên lượng bán nhiều hơn các thị trường khác khoảng 4,2 đơn vị",
+            "B": "Ở thị trường A, tác động của giá lên lượng bán ít hơn các thị trường khác khoảng 4,2%",
+            "C": "Ở thị trường A, tác động của giá lên lượng bán nhiều hơn các thị trường khác khoảng 4,2%",
+            "D": "Ở thị trường A, tác động của giá lên lượng bán ít hơn các thị trường khác khoảng 4,2 đơn vị"
+          },
+          "answer": "C",
+          "explanation": "Mô hình có dạng log–lin: ở các thị trường khác (D = 0), khi P tăng 1 đơn vị thì lượng bán Q giảm 3,7%; còn ở thị trường A (D = 1), hệ số góc của P là −0,037 − 0,042 = −0,079, tức khi P tăng 1 đơn vị thì Q giảm (3,7 + 4,2)% = 7,9%. Như vậy, về độ lớn, tác động của giá lên lượng bán ở thị trường A nhiều hơn các thị trường khác khoảng 4,2% → Chọn C."
+        },
+        {
+          "id": 14,
+          "chapter": 1,
+          "question": "Khi phân tích về sản lượng lắp ráp ô tô trong nước theo năm, yếu tố nào sau đây KHÔNG phù hợp nhất để giải thích cho sản lượng ô tô?",
+          "options": {
+            "A": "Tổng độ dài đường bộ Việt Nam theo năm",
+            "B": "Tổng số lao động của các doanh nghiệp lắp ráp",
+            "C": "Tổng diện tích nhà xưởng của các doanh nghiệp lắp ráp",
+            "D": "Lượng ô tô nhập khẩu"
+          },
+          "answer": "A",
+          "explanation": "Tổng số lao động (yếu tố L), tổng diện tích nhà xưởng (yếu tố vốn/quy mô K) và lượng ô tô nhập khẩu (hàng hóa thay thế/cạnh tranh trực tiếp) đều giải thích trực tiếp cho sản lượng lắp ráp ô tô trong nước. Tổng độ dài đường bộ Việt Nam theo năm không phù hợp nhất để giải thích trực tiếp sản lượng lắp ráp ô tô → Chọn A."
+        },
+        {
+          "id": 15,
+          "chapter": 4,
+          "question": "Với Q là sản lượng, K là vốn, L là lao động. Xét mô hình sản xuất dạng Cobb–Douglas. Có ý kiến cho rằng hệ số co giãn của sản lượng theo lao động của doanh nghiệp có vốn đầu tư nước ngoài là lớn hơn so với doanh nghiệp loại khác. Đặt D = 1 với doanh nghiệp có vốn đầu tư nước ngoài, D = 0 nếu ngược lại. Để phân tích ý kiến trên, cần kiểm định giả thuyết nào sau đây?",
+          "options": {
+            "A": "Hệ số biến ln(D·L) lớn hơn 0",
+            "B": "Hệ số của biến D lớn hơn 0",
+            "C": "Hệ số của biến D·L lớn hơn 0",
+            "D": "Hệ số của biến D·lnL lớn hơn 0"
+          },
+          "answer": "D",
+          "explanation": "Mô hình sản xuất Cobb–Douglas dạng log–log có biến giả tương tác hệ số góc theo lao động: lnQ = β₁ + β₂lnK + β₃lnL + β₄D + β₅(D·lnL) + u. Khi D = 0, hệ số co giãn của Q theo L là β₃; khi D = 1, hệ số co giãn là β₃ + β₅. Do đó để kiểm định hệ số co giãn của doanh nghiệp FDI lớn hơn nhóm khác, cần kiểm định hệ số của biến tương tác D·lnL lớn hơn 0 (β₅ > 0). Lưu ý ln(D·L) không xác định khi D = 0 → Chọn D."
+        },
+        {
+          "id": 16,
+          "chapter": 3,
+          "question": "Mô hình và điều kiện nào sau đây thể hiện hàm sản xuất có hiệu quả tăng theo quy mô? (với Q là sản lượng, K là số vốn, L là số lao động)",
+          "options": {
+            "A": "Q = β₁ + β₂K + β₃L + u; với β₂ + β₃ > 1",
+            "B": "lnQ = β₁ + β₂lnK + β₃lnL + u; với β₂ + β₃ > 1",
+            "C": "Q = β₁ + β₂lnK + β₃lnL + u; với β₂ + β₃ > 1",
+            "D": "lnQ = β₁ + β₂K + β₃L + u; với β₂ + β₃ > 1"
+          },
+          "answer": "B",
+          "explanation": "Hàm sản xuất Cobb–Douglas có dạng tuyến tính hóa log–log: lnQ = β₁ + β₂lnK + β₃lnL + u, trong đó β₂ và β₃ là các hệ số co giãn của sản lượng theo vốn và lao động. Khi tổng hệ số co giãn β₂ + β₃ > 1 thì hàm sản xuất có hiệu quả tăng theo quy mô (khi K và L cùng tăng 1%, Q tăng hơn 1%). (Lưu ý: Bản in đề PDF gốc có lỗi đánh máy ghi β₁ + β₂ > 1 ở cả 4 phương án, đáp án chuẩn ghi đúng là β₂ + β₃ > 1.) → Chọn B."
+        },
+        {
+          "id": 17,
+          "chapter": 3,
+          "question": "Cho phương trình hồi quy sau. Có thể so sánh tác động của X đến Y và của M đến Y qua các cặp hệ số nào?",
+          "richHtml": "<div class=\"q-formula-box\">ln<i>Y</i> = β<sub>1</sub> + β<sub>2</sub>ln<i>X</i> + β<sub>3</sub>ln<i>Z</i> + β<sub>4</sub>ln<i>M</i> + <i>u</i></div>",
+          "options": {
+            "A": "Hệ số β₂ và β₃",
+            "B": "Hệ số β₁ và β₃",
+            "C": "Hệ số β₂ và β₄",
+            "D": "Hệ số β₁ và β₂"
+          },
+          "answer": "C",
+          "explanation": "Trong mô hình log–log, β₂ là hệ số co giãn của Y theo X và β₄ là hệ số co giãn của Y theo M (đều không phụ thuộc đơn vị đo, biểu thị % thay đổi của Y khi biến độc lập tương ứng tăng 1%). Vì vậy có thể so sánh trực tiếp tác động của X và M lên Y qua cặp hệ số β₂ và β₄ → Chọn C."
+        },
+        {
+          "id": 18,
+          "chapter": 3,
+          "question": "Cho kết quả ước lượng với 60 doanh nghiệp, trong đó Q là sản lượng, K là vốn, L là lao động. Biết hiệp phương sai các hệ số góc ước lượng xấp xỉ bằng 0. Với mức ý nghĩa 10%, kiểm định giả thuyết vốn tăng 1% và lao động giảm 2% thì sản lượng không thay đổi, kết luận nào là đúng? Cho: t^(n≥30)_(0,1) = 1,282; t^(n≥30)_(0,05) = 1,645; t^(n≥30)_(0,025) = 1,96.",
+          "richHtml": "<div class=\"q-formula-box\"><div>ln<i>Q</i><sub><i>i</i></sub> = −0,82 + 0,82ln<i>K</i><sub><i>i</i></sub> + 0,56ln<i>L</i><sub><i>i</i></sub></div><div style=\"font-size:0.92em;margin-top:4px;\"><i>se</i> &nbsp;&nbsp;(0,54) &nbsp;&nbsp;&nbsp;&nbsp;(0,28) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(0,11)</div></div>",
+          "options": {
+            "A": "Chưa có cơ sở bác bỏ H₀; sản lượng không thay đổi",
+            "B": "Bác bỏ H₀; sản lượng không thay đổi",
+            "C": "Chưa có cơ sở bác bỏ H₀; sản lượng thay đổi",
+            "D": "Bác bỏ H₀; sản lượng thay đổi"
+          },
+          "answer": "A",
+          "explanation": "Khi K tăng 1% và L giảm 2%, sản lượng Q thay đổi (β₂ − 2β₃)%. Cặp giả thuyết kiểm định hai phía: {{ H₀: β₂ − 2β₃ = 0 || H₁: β₂ − 2β₃ ≠ 0 }}. Ta có β̂₂ − 2β̂₃ = 0,82 − 2 × 0,56 = −0,30. Vì Cov(β̂₂; β̂₃) ≈ 0 nên Se(β̂₂ − 2β̂₃) = √[ (Se(β̂₂))² + 4·(Se(β̂₃))² ] = √[ 0,28² + 4 × 0,11² ] = √[ 0,1268 ] ≈ 0,3561. Suy ra T_qs = −0,30 / 0,3561 ≈ −0,842. Với α = 10% (α/2 = 0,05), df = 60 − 3 = 57 ≥ 30, giá trị tới hạn là t^(57)_(0,05) = 1,645. Vì |T_qs| = 0,842 < 1,645 nên chưa có cơ sở bác bỏ H₀; kết luận sản lượng không thay đổi → Chọn A."
+        },
+        {
+          "id": 19,
+          "chapter": 3,
+          "question": "Ước lượng mô hình với số liệu gồm 60 quan sát. Để nhận xét ý kiến “Biến X₂ tăng 1 đơn vị, yếu tố khác không đổi, thì Y trung bình tăng ít hơn 1,2 đơn vị”, thực hiện kiểm định tính được T_qs = −1,41. Với mức ý nghĩa 1%, kết luận nào phù hợp? Cho: t^(n≥30)_(0,01) = 2,326; t^(n≥30)_(0,05) = 1,645; t^(n≥30)_(0,025) = 1,96.",
+          "richHtml": "<div class=\"q-formula-box\"><i>Y</i> = β<sub>1</sub> + β<sub>2</sub><i>X</i><sub>2</sub> + β<sub>3</sub><i>X</i><sub>3</sub> + <i>u</i></div>",
+          "options": {
+            "A": "Bác bỏ H₀, kết luận ý kiến đúng",
+            "B": "Chưa bác bỏ H₀, kết luận ý kiến đúng",
+            "C": "Chưa bác bỏ H₀, kết luận ý kiến sai",
+            "D": "Bác bỏ H₀, kết luận ý kiến sai"
+          },
+          "answer": "C",
+          "explanation": "Ý kiến “Y trung bình tăng ít hơn 1,2 đơn vị” tương ứng với β₂ < 1,2 (đưa vào H₁). Cặp giả thuyết kiểm định đuôi trái là {{ H₀: β₂ ≥ 1,2 || H₁: β₂ < 1,2 }}. Với mức ý nghĩa α = 1% = 0,01 và n − k = 57 ≥ 30, điều kiện bác bỏ H₀ là T_qs < −t^(57)_(0,01) = −2,326. Vì T_qs = −1,41 > −2,326 nên chưa bác bỏ H₀, suy ra kết luận ý kiến sai → Chọn C."
+        },
+        {
+          "id": 20,
+          "chapter": 5,
+          "question": "Hiện tượng đa cộng tuyến hoàn hảo với mô hình hồi quy sau có ý nghĩa như thế nào?",
+          "richHtml": "<div class=\"q-formula-box\"><i>Y</i> = β<sub>1</sub> + β<sub>2</sub><i>X</i> + β<sub>3</sub><i>Z</i> + <i>u</i></div>",
+          "options": {
+            "A": "Z và u có quan hệ cộng tuyến hoàn hảo",
+            "B": "u có quan hệ cộng tuyến hoàn hảo với X và Z",
+            "C": "X và u có quan hệ cộng tuyến hoàn hảo",
+            "D": "X và Z có quan hệ cộng tuyến hoàn hảo"
+          },
+          "answer": "D",
+          "explanation": "Hiện tượng đa cộng tuyến hoàn hảo xảy ra khi tồn tại một mối quan hệ tuyến tính chính xác giữa các biến độc lập trong mô hình, tức là giữa X và Z có quan hệ cộng tuyến hoàn hảo → Chọn D."
+        },
+        {
+          "id": 21,
+          "chapter": 5,
+          "question": "Sau khi ước lượng mô hình, thực hiện kiểm định về dạng hàm, được kết quả sau. Với mức ý nghĩa 5%, kết luận nào phù hợp nhất về mô hình?",
+          "richHtml": "<table class=\"q-rich-table\"><thead><tr><th>F-statistic</th><th>Probability</th></tr></thead><tbody><tr><td>3,733</td><td>0,0582</td></tr></tbody></table>",
+          "options": {
+            "A": "Chưa bác bỏ H₀, suy ra mô hình có dạng hàm sai, thiếu biến",
+            "B": "Bác bỏ H₀, suy ra mô hình có dạng hàm đúng, không thiếu biến",
+            "C": "Chưa bác bỏ H₀, suy ra mô hình có dạng hàm đúng, không thiếu biến",
+            "D": "Bác bỏ H₀, suy ra mô hình có dạng hàm sai, thiếu biến"
+          },
+          "answer": "C",
+          "explanation": "Trong kiểm định Ramsey RESET về dạng hàm, cặp giả thuyết là {{ H₀: Mô hình có dạng hàm đúng, không thiếu biến || H₁: Mô hình có dạng hàm sai hoặc thiếu biến }}. Do p-value = 0,0582 > α = 0,05 nên chưa có cơ sở bác bỏ H₀, suy ra mô hình có dạng hàm đúng, không thiếu biến → Chọn C."
+        },
+        {
+          "id": 22,
+          "chapter": 4,
+          "question": "Trong các biến kinh tế sau đây, biến nào được thể hiện bởi biến giả?",
+          "options": {
+            "A": "Thu nhập bình quân là trên 20 triệu/tháng hoặc ngược lại",
+            "B": "Giá bán của hàng hóa",
+            "C": "Giá của hàng hóa thay thế",
+            "D": "Lượng cầu về hàng hóa A"
+          },
+          "answer": "A",
+          "explanation": "Biến giả (dummy variable) dùng để biểu diễn thuộc tính định tính / nhị phân (nhận 2 giá trị 0 hoặc 1). “Thu nhập bình quân trên 20 triệu/tháng hoặc ngược lại” là biến nhị phân nên được thể hiện bởi biến giả, còn các phương án B, C, D đều là biến định lượng liên tục → Chọn A."
+        },
+        {
+          "id": 23,
+          "chapter": 5,
+          "question": "Sau khi ước lượng hai mô hình (1) và (2), thực hiện các kiểm định và thu được kết quả dưới đây. Với mức ý nghĩa 5%, với thông tin từ các kiểm định, kết luận nào về hai mô hình là phù hợp nhất? (giả sử các giả thiết khác được thỏa mãn)",
+          "richHtml": "<table class=\"q-rich-table\"><thead><tr><th>Mô hình</th><th>(1) Dạng tuyến tính</th><th>(2) Dạng bậc hai</th></tr></thead><tbody><tr><td>Ramsey RESET</td><td>Probability &nbsp;0,351</td><td>Probability &nbsp;0,224</td></tr><tr><td>BG Test</td><td>Probability &nbsp;0,002</td><td>Probability &nbsp;0,006</td></tr></tbody></table>",
+          "options": {
+            "A": "Ước lượng từ hai mô hình đều không chệch",
+            "B": "Ước lượng từ hai mô hình đều không chệch, tốt nhất",
+            "C": "Ước lượng từ hai mô hình đều chệch",
+            "D": "Ước lượng từ hai mô hình đều đáng tin cậy"
+          },
+          "answer": "A",
+          "explanation": "Ở mức ý nghĩa α = 5%: cả hai mô hình đều có p-value của Ramsey RESET > 0,05 (0,351 và 0,224) nên không bị sai dạng hàm/thiếu biến; tuy nhiên cả hai đều có p-value của BG Test < 0,05 (0,002 và 0,006) nên đều mắc tự tương quan. Khi mô hình chỉ có tự tương quan (và thỏa mãn các giả thiết còn lại), ước lượng OLS vẫn không chệch nhưng không tốt nhất (không BLUE) và các kiểm định không còn đáng tin cậy → Chọn A."
+        },
+        {
+          "id": 24,
+          "chapter": 2,
+          "question": "Phần dư trong mô hình hồi quy mẫu được xác định bằng công thức nào?",
+          "options": {
+            "A": "eᵢ = Yᵢ − E(Y|X)",
+            "B": "eᵢ = Yᵢ − Ŷᵢ",
+            "C": "eᵢ = Ŷᵢ − Yᵢ",
+            "D": "eᵢ = Ŷᵢ − E(Y|X)"
+          },
+          "answer": "B",
+          "explanation": "Phần dư trong hàm hồi quy mẫu (SRF) là chênh lệch giữa giá trị thực tế quan sát được Yᵢ và giá trị ước lượng từ mô hình mẫu Ŷᵢ: eᵢ = Yᵢ − Ŷᵢ (còn Yᵢ − E(Y|X) = uᵢ là sai số ngẫu nhiên của tổng thể) → Chọn B."
+        },
+        {
+          "id": 25,
+          "chapter": 5,
+          "question": "Với mức ý nghĩa 5%, cho biết kết luận nào phù hợp nhất về ước lượng OLS của một mô hình hồi quy dựa trên các kết quả kiểm định như sau:",
+          "richHtml": "<table class=\"q-rich-table\"><thead><tr><th>Test</th><th>Probability</th></tr></thead><tbody><tr><td>Ramsey RESET</td><td>0,403</td></tr><tr><td>White Test</td><td>0,700</td></tr><tr><td>BG Test</td><td>0,001</td></tr><tr><td>Jarque-Bera</td><td>0,302</td></tr></tbody></table>",
+          "options": {
+            "A": "Ước lượng là chệch",
+            "B": "Ước lượng không chệch, tốt nhất",
+            "C": "Ước lượng không chệch, không tốt nhất",
+            "D": "Không ước lượng được các hệ số"
+          },
+          "answer": "C",
+          "explanation": "Với mức ý nghĩa α = 5%: Ramsey RESET (0,403 > 0,05 → dạng hàm đúng), White Test (0,700 > 0,05 → phương sai sai số không đổi), Jarque–Bera (0,302 > 0,05 → sai số phân phối chuẩn), nhưng BG Test có p-value = 0,001 < 0,05 → mô hình mắc hiện tượng tự tương quan. Do đó ước lượng OLS vẫn không chệch nhưng không phải ước lượng tốt nhất (không có phương sai nhỏ nhất, không BLUE) → Chọn C."
+        },
+        {
+          "id": 26,
+          "chapter": 6,
+          "question": "Nhận xét nào là phù hợp nhất về chuỗi số liệu theo quý, có đồ thị như sau:",
+          "richHtml": "<div class=\"q-chart-box\"><svg viewBox=\"0 0 540 230\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"540\" height=\"230\" rx=\"8\" fill=\"#ffffff\"/><g stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-dasharray=\"3,3\"><line x1=\"46\" y1=\"16\" x2=\"524\" y2=\"16\"/><line x1=\"46\" y1=\"38.5\" x2=\"524\" y2=\"38.5\"/><line x1=\"46\" y1=\"61\" x2=\"524\" y2=\"61\"/><line x1=\"46\" y1=\"83.5\" x2=\"524\" y2=\"83.5\"/><line x1=\"46\" y1=\"106\" x2=\"524\" y2=\"106\"/><line x1=\"46\" y1=\"128.5\" x2=\"524\" y2=\"128.5\"/><line x1=\"46\" y1=\"151\" x2=\"524\" y2=\"151\"/><line x1=\"46\" y1=\"173.5\" x2=\"524\" y2=\"173.5\"/></g><line x1=\"46\" y1=\"12\" x2=\"46\" y2=\"196\" stroke=\"#334155\" stroke-width=\"1.2\"/><line x1=\"46\" y1=\"196\" x2=\"524\" y2=\"196\" stroke=\"#334155\" stroke-width=\"1.2\"/><g font-family=\"sans-serif\" font-size=\"10.5\" fill=\"#334155\" text-anchor=\"end\"><text x=\"40\" y=\"19.5\">40</text><text x=\"40\" y=\"42\">35</text><text x=\"40\" y=\"64.5\">30</text><text x=\"40\" y=\"87\">25</text><text x=\"40\" y=\"109.5\">20</text><text x=\"40\" y=\"132\">15</text><text x=\"40\" y=\"154.5\">10</text><text x=\"40\" y=\"177\">5</text><text x=\"40\" y=\"199.5\">0</text></g><g font-family=\"sans-serif\" font-size=\"9.5\" fill=\"#334155\" text-anchor=\"middle\"><text x=\"64\" y=\"212\">Q1</text><text x=\"87.5\" y=\"212\">Q2</text><text x=\"111\" y=\"212\">Q3</text><text x=\"134.5\" y=\"212\">Q4</text><text x=\"158\" y=\"212\">Q1</text><text x=\"181.5\" y=\"212\">Q2</text><text x=\"205\" y=\"212\">Q3</text><text x=\"228.5\" y=\"212\">Q4</text><text x=\"252\" y=\"212\">Q1</text><text x=\"275.5\" y=\"212\">Q2</text><text x=\"299\" y=\"212\">Q3</text><text x=\"322.5\" y=\"212\">Q4</text><text x=\"346\" y=\"212\">Q1</text><text x=\"369.5\" y=\"212\">Q2</text><text x=\"393\" y=\"212\">Q3</text><text x=\"416.5\" y=\"212\">Q4</text><text x=\"440\" y=\"212\">Q1</text><text x=\"463.5\" y=\"212\">Q2</text><text x=\"487\" y=\"212\">Q3</text><text x=\"510.5\" y=\"212\">Q4</text></g><polyline fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.8\" points=\"64,79 87.5,83.5 111,34 134.5,70 158,25 181.5,101.5 205,56.5 228.5,101.5 252,38.5 275.5,124 299,79 322.5,128.5 346,56.5 369.5,151 393,101.5 416.5,160 440,92.5 463.5,178 487,119.5 510.5,169\"/><g fill=\"#0f172a\"><circle cx=\"64\" cy=\"79\" r=\"2.6\"/><circle cx=\"87.5\" cy=\"83.5\" r=\"2.6\"/><circle cx=\"111\" cy=\"34\" r=\"2.6\"/><circle cx=\"134.5\" cy=\"70\" r=\"2.6\"/><circle cx=\"158\" cy=\"25\" r=\"2.6\"/><circle cx=\"181.5\" cy=\"101.5\" r=\"2.6\"/><circle cx=\"205\" cy=\"56.5\" r=\"2.6\"/><circle cx=\"228.5\" cy=\"101.5\" r=\"2.6\"/><circle cx=\"252\" cy=\"38.5\" r=\"2.6\"/><circle cx=\"275.5\" cy=\"124\" r=\"2.6\"/><circle cx=\"299\" cy=\"79\" r=\"2.6\"/><circle cx=\"322.5\" cy=\"128.5\" r=\"2.6\"/><circle cx=\"346\" cy=\"56.5\" r=\"2.6\"/><circle cx=\"369.5\" cy=\"151\" r=\"2.6\"/><circle cx=\"393\" cy=\"101.5\" r=\"2.6\"/><circle cx=\"416.5\" cy=\"160\" r=\"2.6\"/><circle cx=\"440\" cy=\"92.5\" r=\"2.6\"/><circle cx=\"463.5\" cy=\"178\" r=\"2.6\"/><circle cx=\"487\" cy=\"119.5\" r=\"2.6\"/><circle cx=\"510.5\" cy=\"169\" r=\"2.6\"/></g></svg></div>",
+          "options": {
+            "A": "Chuỗi có xu thế, có yếu tố mùa vụ",
+            "B": "Chuỗi có xu thế, không có yếu tố mùa vụ",
+            "C": "Chuỗi có yếu tố mùa vụ, không có xu thế",
+            "D": "Chuỗi không có xu thế, không có mùa vụ"
+          },
+          "answer": "A",
+          "explanation": "Quan sát đồ thị thấy giá trị của chuỗi có xu hướng giảm dần theo thời gian (có xu thế giảm), đồng thời liên tục tạo đỉnh lặp lại ở Q1, Q3 và tạo đáy ở Q2, Q4 hàng năm (có yếu tố mùa vụ) → Chọn A."
+        },
+        {
+          "id": 27,
+          "chapter": 2,
+          "question": "Cho ESS = 35, TSS = 50. Nhận định nào sau đây là đúng?",
+          "options": {
+            "A": "Các biến phụ thuộc giải thích được 70% sự thay đổi của biến độc lập",
+            "B": "Các biến độc lập giải thích được 70% sự thay đổi của biến phụ thuộc",
+            "C": "Các yếu tố bên ngoài mô hình giải thích được 70% sự thay đổi của biến phụ thuộc",
+            "D": "Các yếu tố bên ngoài mô hình giải thích được 70% sự thay đổi của biến độc lập"
+          },
+          "answer": "B",
+          "explanation": "Hệ số xác định R² = ESS / TSS = 35 / 50 = 0,70 = 70%. Điều này có nghĩa các biến độc lập trong mô hình giải thích được 70% sự biến động (thay đổi) của biến phụ thuộc → Chọn B."
+        },
+        {
+          "id": 28,
+          "chapter": 5,
+          "question": "Khi gặp hiện tượng nào thì ước lượng hệ số của mô hình hồi quy tuyến tính bằng phương pháp OLS là ước lượng không chệch nhưng không tốt nhất? (Giả sử các hiện tượng khác không xảy ra)",
+          "options": {
+            "A": "Mô hình có Tự tương quan",
+            "B": "Mô hình có Đa cộng tuyến hoàn hảo",
+            "C": "Mô hình có Dạng hàm sai",
+            "D": "Mô hình có Sai số không phân phối Chuẩn"
+          },
+          "answer": "A",
+          "explanation": "Khi mô hình có tự tương quan (hoặc phương sai sai số thay đổi), ước lượng OLS vẫn tuyến tính và không chệch nhưng không còn có phương sai nhỏ nhất (không tốt nhất / không BLUE). Đa cộng tuyến hoàn hảo không ước lượng được hệ số; dạng hàm sai làm ước lượng bị chệch; sai số không phân phối chuẩn vẫn giữ tính chất BLUE → Chọn A."
+        },
+        {
+          "id": 29,
+          "chapter": 3,
+          "question": "Biến Y thay đổi như thế nào khi X tăng 1%, với kết quả hồi quy mẫu sau:",
+          "richHtml": "<div class=\"q-formula-box\"><i>Y</i><sub><i>i</i></sub> = 152,1 + 30ln<i>X</i><sub><i>i</i></sub> + <i>e</i><sub><i>i</i></sub></div>",
+          "options": {
+            "A": "Trung bình Y tăng khoảng 0,003%",
+            "B": "Trung bình Y tăng khoảng 0,3 đơn vị",
+            "C": "Trung bình Y tăng khoảng 0,3%",
+            "D": "Trung bình Y tăng khoảng 0,003 đơn vị"
+          },
+          "answer": "B",
+          "explanation": "Đây là mô hình dạng lin–log (level–log): khi X tăng 1%, giá trị trung bình của Y thay đổi khoảng 0,01 × β̂₂ = 0,01 × 30 = 0,3 đơn vị → Chọn B."
+        },
+        {
+          "id": 30,
+          "chapter": 5,
+          "question": "Để đánh giá về hiện tượng Đa cộng tuyến cao trong mô hình hồi quy bội, cách đánh giá nào được sử dụng?",
+          "options": {
+            "A": "Kiểm định Ramsey RESET test",
+            "B": "Kiểm định White Heteroscedasticity",
+            "C": "Xét hệ số tương quan của các biến độc lập",
+            "D": "Kiểm định Jarque-Bera"
+          },
+          "answer": "C",
+          "explanation": "Để phát hiện/đánh giá đa cộng tuyến cao, ta xét ma trận hệ số tương quan cặp giữa các biến độc lập (ví dụ |r| > 0,8) hoặc hệ số phóng đại phương sai VIF. Các kiểm định còn lại dùng cho dạng hàm sai (Ramsey RESET), phương sai sai số thay đổi (White) và phân phối chuẩn (Jarque–Bera) → Chọn C."
+        },
+        {
+          "id": 31,
+          "chapter": 1,
+          "question": "Khảo sát các sinh viên tốt nghiệp ra trường năm 2019 có cắm sừng người yêu hay không, biến thu được thuộc loại gì?",
+          "options": {
+            "A": "Số liệu chéo, biến định tính",
+            "B": "Số liệu chuỗi thời gian, biến định tính",
+            "C": "Số liệu chéo, biến định tính",
+            "D": "Số liệu chuỗi thời gian, biến định lượng"
+          },
+          "answer": "A",
+          "explanation": "Khảo sát nhiều đối tượng (sinh viên) tại cùng một thời điểm (năm 2019) cho ra số liệu chéo (cross-sectional data); câu trả lời “có” hoặc “không” là biến định tính (nhị phân). (Lưu ý: Đề gốc in trùng phương án C giống hệt phương án A; đáp án chuẩn theo bảng đáp án là A.) → Chọn A."
+        },
+        {
+          "id": 32,
+          "chapter": 3,
+          "question": "Khi kiểm định về độ phù hợp của một mô hình hồi quy có k hệ số, cần sử dụng giá trị tới hạn nào trong miền bác bỏ?",
+          "options": {
+            "A": "f^(k−1, n−k)_(α)",
+            "B": "f^(m, n−k)_(α)",
+            "C": "f^(m, n−k)_(α/2)",
+            "D": "f^(m−1, n−k)_(α)"
+          },
+          "answer": "A",
+          "explanation": "Kiểm định sự phù hợp của mô hình hồi quy có hệ số chặn với k tham số và n quan sát ({{ H₀: R² = 0 || H₁: R² > 0 }}) sử dụng kiểm định F với bậc tự do tử số là k − 1 và bậc tự do mẫu số là n − k, nên giá trị tới hạn là f^(k−1, n−k)_(α). (Lưu ý: Bản đánh máy PDF đề 3 bị in nhầm phương án A thành f^(n−k, n−k)_(α); ảnh đề gốc và đáp án chuẩn là f^(k−1, n−k)_(α).) → Chọn A."
+        },
+        {
+          "id": 33,
+          "chapter": 5,
+          "question": "Kết quả ước lượng mô hình với 40 quan sát như sau. Với mức ý nghĩa 5%, kết luận nào về hiện tượng tự tương quan bậc 1 của mô hình là phù hợp nhất?",
+          "richHtml": "<div class=\"q-formula-box\"><i>Y</i><sub><i>t</i></sub> = 0,15 + 1,27<i>X</i><sub><i>t</i></sub> + 2,17<i>Z</i><sub><i>t</i></sub> + 1,2<i>W</i><sub><i>t</i></sub> + <i>e</i><sub><i>t</i></sub>; &nbsp; <i>DW</i> = 1,38</div><div class=\"q-table-caption\">n = 40, mức ý nghĩa 5%</div><table class=\"q-rich-table\"><thead><tr><th colspan=\"2\"><i>k'</i> = 2</th><th colspan=\"2\"><i>k'</i> = 3</th></tr><tr><th><i>d</i><sub><i>L</i></sub></th><th><i>d</i><sub><i>U</i></sub></th><th><i>d</i><sub><i>L</i></sub></th><th><i>d</i><sub><i>U</i></sub></th></tr></thead><tbody><tr><td>1,391</td><td>1,600</td><td>1,338</td><td>1,659</td></tr></tbody></table>",
+          "options": {
+            "A": "Mô hình có tự tương quan bậc 1 âm",
+            "B": "Không kết luận được",
+            "C": "Mô hình không có tự tương quan bậc 1",
+            "D": "Mô hình có tự tương quan bậc 1 dương"
+          },
+          "answer": "B",
+          "explanation": "Mô hình có hệ số chặn và 3 biến độc lập (Xₜ, Zₜ, Wₜ), nên k' = k − 1 = 3. Tra bảng Durbin–Watson với n = 40, k' = 3, α = 5% được d_L = 1,338 và d_U = 1,659. Vì d_L = 1,338 < DW = 1,38 < d_U = 1,659 nên giá trị DW rơi vào vùng không kết luận được → Chọn B."
+        },
+        {
+          "id": 34,
+          "chapter": 6,
+          "question": "Tim thường đập chậm hơn vào buổi đêm so với ban ngày. Chuỗi nhịp tim (tính theo phút) của một người thường là:",
+          "options": {
+            "A": "Chuỗi ngẫu nhiên không có quy luật",
+            "B": "Chuỗi có giá trị hoàn toàn xác định",
+            "C": "Chuỗi không dừng",
+            "D": "Chuỗi dừng"
+          },
+          "answer": "C",
+          "explanation": "Một chuỗi thời gian dừng phải có kỳ vọng E(Yₜ) không đổi theo thời gian. Do nhịp tim trung bình thay đổi có quy luật theo chu kỳ ngày/đêm (chậm hơn vào ban đêm so với ban ngày), chuỗi nhịp tim có kỳ vọng thay đổi theo thời gian nên là chuỗi không dừng → Chọn C."
+        },
+        {
+          "id": 35,
+          "chapter": 2,
+          "question": "Cho kết quả hồi quy mẫu. Tại quan sát thứ 10, giá trị của X = 5, Y = 240. Phần dư tại quan sát này sẽ bằng:",
+          "richHtml": "<div class=\"q-table-caption\">Dependent variable: Y &nbsp;&nbsp;|&nbsp;&nbsp; n = 100</div><table class=\"q-rich-table\"><thead><tr><th>Variable</th><th>Coefficient</th><th>Std. Error</th><th>t-statistic</th><th>Prob.</th></tr></thead><tbody><tr><td><i>C</i></td><td>169,96</td><td>69,6</td><td>2,442</td><td>0,0000</td></tr><tr><td><i>X</i></td><td>9,69</td><td>0,69</td><td>14,04</td><td>0,0000</td></tr><tr><td>Mean dependent var</td><td colspan=\"2\">208,92</td><td colspan=\"2\"></td></tr></tbody></table>",
+          "options": {
+            "A": "12,08",
+            "B": "30,26",
+            "C": "10,54",
+            "D": "21,59"
+          },
+          "answer": "D",
+          "explanation": "Hàm hồi quy mẫu là Ŷᵢ = 169,96 + 9,69Xᵢ. Tại quan sát thứ 10 với X = 5, ta có giá trị ước lượng: Ŷ₁₀ = 169,96 + 9,69 × 5 = 218,41. Phần dư tại quan sát này là: e₁₀ = Y₁₀ − Ŷ₁₀ = 240 − 218,41 = 21,59 → Chọn D."
+        },
+        {
+          "id": 36,
+          "chapter": 3,
+          "question": "Xét mô hình hồi quy dưới đây. Cần kiểm định ý kiến cho rằng “nếu X₂ và X₃ cùng tăng 1% thì trung bình của Y sẽ tăng”. Cặp giả thuyết nào là phù hợp nhất cho kiểm định trên?",
+          "richHtml": "<div class=\"q-formula-box\">ln<i>Y</i> = β<sub>1</sub> + β<sub>2</sub>ln<i>X</i><sub>2</sub> + β<sub>3</sub>ln<i>X</i><sub>3</sub> + <i>u</i></div>",
+          "options": {
+            "A": "{{ H₀: β₂ + β₃ ≤ 0 || H₁: β₂ + β₃ > 0 }}",
+            "B": "{{ H₀: β₂ − β₃ ≤ 0 || H₁: β₂ − β₃ > 0 }}",
+            "C": "{{ H₀: β₂ + β₃ = 0 || H₁: β₂ + β₃ ≠ 0 }}",
+            "D": "{{ H₀: β₂ + β₃ = 0 || H₁: β₂ + β₃ ≠ 0 }}"
+          },
+          "answer": "A",
+          "explanation": "Trong mô hình log–log, khi X₂ và X₃ cùng tăng 1% thì Y trung bình thay đổi (β₂ + β₃)%. Ý kiến “trung bình của Y sẽ tăng” tương ứng với β₂ + β₃ > 0 (đặt ở H₁). Do đó cặp giả thuyết kiểm định phù hợp nhất là {{ H₀: β₂ + β₃ ≤ 0 || H₁: β₂ + β₃ > 0 }} → Chọn A."
+        },
+        {
+          "id": 37,
+          "chapter": 3,
+          "question": "Cho kết quả ước lượng với 60 quan sát. Ước lượng thay đổi của Y trung bình khi X₂ tăng 1 đơn vị bằng khoảng tin cậy đối xứng với độ tin cậy 90%, thì kết quả là: (Cho t^(n≥30)_(0,1) = 1,282; t^(n≥30)_(0,05) = 1,645; t^(n≥30)_(0,025) = 1,96)",
+          "richHtml": "<div class=\"q-formula-box\"><div><i>Ŷ</i><sub><i>i</i></sub> = 32,94 − 2,31<i>X</i><sub>2<i>i</i></sub> − 1,56<i>X</i><sub>3<i>i</i></sub></div><div style=\"font-size:0.92em;margin-top:4px;\"><i>se</i> &nbsp;&nbsp;(12,6) &nbsp;&nbsp;&nbsp;&nbsp;(0,42) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(0,23)</div></div>",
+          "options": {
+            "A": "(3,001; 1,619)",
+            "B": "(3,133; 1,487)",
+            "C": "(−3,001; −1,619)",
+            "D": "(−3,133; −1,487)"
+          },
+          "answer": "C",
+          "explanation": "Độ tin cậy 1 − α = 90% ⇒ α = 0,10 ⇒ α/2 = 0,05. Với n − k = 60 − 3 = 57 ≥ 30, ta có t^(57)_(0,05) = 1,645. Khoảng tin cậy đối xứng 90% cho β₂ là: β̂₂ ± t^(57)_(0,05) · Se(β̂₂) = −2,31 ± 1,645 × 0,42 = −2,31 ± 0,6909 = (−3,0009; −1,6191) ≈ (−3,001; −1,619) → Chọn C."
+        },
+        {
+          "id": 38,
+          "chapter": 3,
+          "question": "Khi ước lượng mô hình hồi quy với 60 quan sát, 3 biến độc lập, có hệ số chặn, thực hiện kiểm định sự phù hợp của hàm hồi quy có kết quả: F_qs = 2,55. Cho f_(0,05)(3, ≥20) = 3,1; f_(0,05)(2, ≥20) = 3,49; f_(0,01)(3, ≥20) = 4,94; f_(0,01)(2, ≥20) = 5,85; f_(0,1)(3, ≥20) = 2,38; f_(0,1)(2, ≥20) = 2,59. Với mức ý nghĩa 10%, kết luận nào là đúng?",
+          "options": {
+            "A": "Chưa bác bỏ H₀, suy ra hàm hồi quy phù hợp",
+            "B": "Bác bỏ H₀, suy ra hàm hồi quy không phù hợp",
+            "C": "Bác bỏ H₀, suy ra hàm hồi quy phù hợp",
+            "D": "Chưa bác bỏ H₀, suy ra hàm hồi quy không phù hợp"
+          },
+          "answer": "C",
+          "explanation": "Mô hình có n = 60, 3 biến độc lập và 1 hệ số chặn ⇒ k = 4, bậc tự do (k − 1, n − k) = (3, 56). Cặp giả thuyết kiểm định sự phù hợp của hàm hồi quy là {{ H₀: R² = 0 (Hàm hồi quy không phù hợp) || H₁: R² > 0 (Hàm hồi quy phù hợp) }}. Ở mức ý nghĩa α = 10% = 0,1, giá trị tới hạn là f_(0,1)(3, 56) = 2,38. Vì F_qs = 2,55 > 2,38 nên bác bỏ H₀, suy ra hàm hồi quy phù hợp → Chọn C."
+        },
+        {
+          "id": 39,
+          "chapter": 1,
+          "question": "Xét ba biến tại các cửa hàng kinh doanh nước giải khát: Giá 1 thùng bia Saigon; Giá 1 thùng bia Hanoi; Lượng bán bia Saigon. Nếu xây dựng mô hình kinh tế lượng một biến phụ thuộc vào các biến còn lại thì biến nào là biến phụ thuộc thích hợp nhất?",
+          "options": {
+            "A": "Doanh thu của cửa hàng",
+            "B": "Giá 1 thùng bia Saigon",
+            "C": "Cả 3 biến thích hợp như nhau",
+            "D": "Giá 1 thùng bia Hanoi"
+          },
+          "answer": "A",
+          "explanation": "Theo lý thuyết kinh tế (hàm cầu), lượng bán hoặc doanh thu của cửa hàng phụ thuộc vào giá bán của sản phẩm và giá của sản phẩm thay thế (bia Hanoi), chứ không chọn giá bán làm biến phụ thuộc theo chiều ngược lại. Trong 4 phương án đề đưa ra (đối chiếu đáp án SHub), phương án phù hợp nhất là A (Doanh thu của cửa hàng). (Lưu ý: Xét đúng 3 biến nêu ở phần dẫn thì biến phụ thuộc tự nhiên là Lượng bán bia Saigon; đề gốc có khả năng ghi nhầm phương án A thành Doanh thu của cửa hàng.) → Chọn A."
+        },
+        {
+          "id": 40,
+          "chapter": 3,
+          "question": "Cho kết quả ước lượng sau đây với Q là lượng bán, P là giá bán, AD là chi phí quảng cáo. Với mức ý nghĩa 10%, bằng các kiểm định T, kết luận nào về các biến độc lập dưới đây là phù hợp nhất?",
+          "richHtml": "<div class=\"q-table-caption\">Dependent variable: Q</div><table class=\"q-rich-table\"><thead><tr><th>Variable</th><th>Coefficient</th><th>Std. Error</th><th>t-statistic</th><th>Prob.</th></tr></thead><tbody><tr><td><i>C</i></td><td>180,14</td><td>1,00</td><td>180,142</td><td>0,0000</td></tr><tr><td><i>AD</i></td><td>2,36</td><td>1,92</td><td>1,23</td><td>0,1045</td></tr><tr><td><i>P</i></td><td>−2,60</td><td>1,92</td><td>−1,354</td><td>0,0812</td></tr></tbody></table>",
+          "options": {
+            "A": "Giá và chi phí quảng cáo đều có tác động đến lượng bán",
+            "B": "Cả giá và chi phí quảng cáo đều không tác động đến lượng bán",
+            "C": "Giá không tác động, chi phí quảng cáo có tác động đến lượng bán",
+            "D": "Giá có tác động, chi phí quảng cáo không tác động đến lượng bán"
+          },
+          "answer": "D",
+          "explanation": "Kiểm định T cho từng biến độc lập với cặp giả thuyết {{ H₀: βⱼ = 0 || H₁: βⱼ ≠ 0 }} ở mức ý nghĩa α = 10% = 0,10: biến P có p-value = 0,0812 < 0,10 nên bác bỏ H₀ (giá có tác động đến lượng bán); biến AD có p-value = 0,1045 > 0,10 nên chưa bác bỏ H₀ (chi phí quảng cáo không có tác động đến lượng bán) → Chọn D."
+        }
+      ]
+    };
+
+    const DEFAULT_EXAM_KTL_4 = {
+      "id": "default-ktl-04",
+      "isDefault": true,
+      "subjectId": "ktl",
+      "title": "ĐỀ CHÍNH QUY K63 – ĐỀ SỐ 4 (02.12.2022)",
+      "subject": "Kinh tế lượng",
+      "examCode": "04",
+      "durationMinutes": 60,
+      "note": "Không được sử dụng tài liệu",
+      "questions": [
+        {
+          "id": 1,
+          "chapter": 6,
+          "question": "Cho kết quả ước lượng các mô hình sau đây (Prob. là P-value của kiểm định tương ứng, n = 100). Với mức ý nghĩa 5%, kết luận nào phù hợp nhất khi so sánh các mô hình?",
+          "richHtml": "<table class=\"q-rich-table\"><thead><tr><th rowspan=\"2\">Variable</th><th colspan=\"2\" style=\"text-align:center;\">MH(1)</th><th colspan=\"2\" style=\"text-align:center;\">MH(2)</th><th colspan=\"2\" style=\"text-align:center;\">MH(3)</th></tr><tr><th>Coef.</th><th>Prob.</th><th>Coef.</th><th>Prob.</th><th>Coef.</th><th>Prob.</th></tr></thead><tbody><tr><td>C</td><td>0.17</td><td>0.002</td><td>0.24</td><td>0.001</td><td>0.12</td><td>0.033</td></tr><tr><td>X₂</td><td>0.12</td><td>0.003</td><td>0.02</td><td>0.004</td><td>0.08</td><td>0.250</td></tr><tr><td>X₃</td><td>—</td><td>—</td><td>0.06</td><td>0.022</td><td>−0.02</td><td>0.061</td></tr><tr><td>X₄</td><td>—</td><td>—</td><td>—</td><td>—</td><td>0.64</td><td>0.092</td></tr><tr class=\"sep-top\"><td>R-squared</td><td colspan=\"2\" style=\"text-align:center;\">0.85</td><td colspan=\"2\" style=\"text-align:center;\">0.92</td><td colspan=\"2\" style=\"text-align:center;\">0.94</td></tr><tr><td>Ramsey</td><td colspan=\"2\" style=\"text-align:center;\">0.003</td><td colspan=\"2\" style=\"text-align:center;\">0.203</td><td colspan=\"2\" style=\"text-align:center;\">0.162</td></tr><tr><td>White</td><td colspan=\"2\" style=\"text-align:center;\">0.342</td><td colspan=\"2\" style=\"text-align:center;\">0.346</td><td colspan=\"2\" style=\"text-align:center;\">0.258</td></tr><tr><td>BG</td><td colspan=\"2\" style=\"text-align:center;\">0.058</td><td colspan=\"2\" style=\"text-align:center;\">0.328</td><td colspan=\"2\" style=\"text-align:center;\">0.012</td></tr><tr><td>Jarque-Bera</td><td colspan=\"2\" style=\"text-align:center;\">0.233</td><td colspan=\"2\" style=\"text-align:center;\">0.121</td><td colspan=\"2\" style=\"text-align:center;\">0.456</td></tr></tbody></table>",
+          "options": {
+            "A": "Biến X₃ không giải thích cho biến phụ thuộc",
+            "B": "Biến X₂ không giải thích cho biến phụ thuộc",
+            "C": "Thêm biến X₃ vào mô hình (1) là không cần thiết",
+            "D": "Thêm biến X₄ vào mô hình (2) là không cần thiết"
+          },
+          "answer": "D",
+          "explanation": "Ở mức ý nghĩa α = 5% = 0,05:\n• MH(1) bị sai dạng hàm/thiếu biến (Ramsey Prob = 0,003 < 0,05). Khi thêm X₃ vào MH(1) để được MH(2), kiểm định Ramsey đạt (0,203 > 0,05), tất cả các kiểm định White (0,346), BG (0,328), Jarque-Bera (0,121) đều > 0,05 và cả X₂ (0,004), X₃ (0,022) đều có ý nghĩa thống kê ⇒ loại A, B, C.\n• Khi thêm X₄ vào MH(2) để được MH(3), biến X₄ có Prob = 0,092 > 0,05 (không có ý nghĩa thống kê), đồng thời MH(3) xuất hiện tự tương quan (BG = 0,012 < 0,05). Vì vậy, thêm biến X₄ vào mô hình (2) là không cần thiết."
+        },
+        {
+          "id": 2,
+          "chapter": 6,
+          "question": "Với mức ý nghĩa 5%, cho biết kết luận nào phù hợp với kết quả ước lượng hồi quy phụ dưới đây. Trong đó Ŷₜ là ước lượng của trung bình biến phụ thuộc thu được khi ước lượng mô hình gốc: Y = β₁ + β₂X + u.",
+          "richHtml": "<div class=\"q-formula-box\">Yₜ = 2,45 + 4,89Xₜ + 0,48Ŷₜ² + vₜ\nProb.  [0,01]   [0,00]    [0,03]</div>",
+          "options": {
+            "A": "Mô hình gốc có phương sai sai số không đổi",
+            "B": "Mô hình gốc có dạng hàm đúng",
+            "C": "Mô hình gốc có phương sai sai số thay đổi",
+            "D": "Mô hình gốc có dạng hàm sai"
+          },
+          "answer": "D",
+          "explanation": "Hồi quy phụ đưa thêm biến Ŷₜ² vào mô hình gốc là kiểm định Ramsey RESET nhằm phát hiện sai dạng hàm (hoặc bỏ sót biến) với cặp giả thuyết:\n{{ H₀: Mô hình gốc có dạng hàm đúng (hệ số của Ŷₜ² bằng 0) || H₁: Mô hình gốc có dạng hàm sai (hệ số của Ŷₜ² khác 0) }}\nDo Prob của Ŷₜ² bằng 0,03 < α = 0,05 nên bác bỏ H₀, kết luận mô hình gốc có dạng hàm sai."
+        },
+        {
+          "id": 3,
+          "chapter": 4,
+          "question": "Cho kết quả ước lượng sau với thời gian từ năm 1990 đến 2019, trong đó LN là lợi nhuận thu được từ nông nghiệp (100 tỷ đồng), KN là tiền chi cho khuyến nông (100 tỷ đồng), KN(−1) là tiền chi cho khuyến nông năm trước (100 tỷ đồng), WTO là biến giả nhận giá trị 1 với các năm từ khi Việt Nam gia nhập WTO và bằng 0 với các năm trước đó. Với mức ý nghĩa 10%, bằng các kiểm định T, kết luận nào dưới đây phù hợp nhất?",
+          "richHtml": "<div class=\"q-table-caption\">Dependent variable: LN (1990 – 2019)</div><table class=\"q-rich-table\"><thead><tr><th>Variable</th><th>Coefficient</th><th>Prob.</th></tr></thead><tbody><tr><td>C</td><td>60.35066</td><td>0.0000</td></tr><tr><td>KN(−1)</td><td>5.838361</td><td>0.0345</td></tr><tr><td>WTO·KN</td><td>1.920433</td><td>0.1126</td></tr></tbody></table>",
+          "options": {
+            "A": "Yếu tố khác không đổi thì từ khi gia nhập WTO tác động của chi cho khuyến nông năm trước lên lợi nhuận nông nghiệp có sự thay đổi so với trước khi gia nhập WTO",
+            "B": "Yếu tố khác không đổi thì từ khi gia nhập WTO tác động của chi cho khuyến nông năm trước lên lợi nhuận nông nghiệp không thay đổi so với trước khi gia nhập WTO",
+            "C": "Yếu tố khác không đổi thì từ khi gia nhập WTO tác động của chi cho khuyến nông năm nay lên lợi nhuận nông nghiệp có sự thay đổi so với trước khi gia nhập WTO",
+            "D": "Yếu tố khác không đổi thì từ khi gia nhập WTO tác động của chi cho khuyến nông năm nay lên lợi nhuận nông nghiệp không thay đổi so với trước khi gia nhập WTO"
+          },
+          "answer": "D",
+          "explanation": "Biến tương tác WTO·KN đo lường sự thay đổi trong tác động của chi cho khuyến nông năm nay (KN) lên lợi nhuận nông nghiệp (LN) từ khi gia nhập WTO so với trước đó. Xét kiểm định T:\n{{ H₀: β_(WTO·KN) = 0 (không thay đổi) || H₁: β_(WTO·KN) ≠ 0 (có thay đổi) }}\nVới α = 10% = 0,10, ta có Prob(WTO·KN) = 0,1126 > 0,10 ⇒ chưa bác bỏ H₀. Do đó, khi các yếu tố khác không đổi, tác động của chi cho khuyến nông năm nay lên lợi nhuận nông nghiệp không thay đổi so với trước khi gia nhập WTO."
+        },
+        {
+          "id": 4,
+          "chapter": 4,
+          "question": "Cho mô hình có biến giả sau, với Q là sản lượng, L là lao động của các doanh nghiệp; G = 1 với các doanh nghiệp có rủi ro cao, G = 0 với các doanh nghiệp còn lại. Nếu hệ số của biến G có ý nghĩa thống kê thì kết luận nào sau đây là phù hợp?",
+          "richHtml": "<div class=\"q-formula-box\">Q = β₁ + β₂L + β₃G + u</div>",
+          "options": {
+            "A": "Với cùng mức L thì Q trung bình của doanh nghiệp rủi ro cao là khác biệt với các doanh nghiệp còn lại",
+            "B": "Chưa có bằng chứng cho thấy tác động của L đến Q là khác nhau giữa doanh nghiệp rủi ro cao và doanh nghiệp còn lại",
+            "C": "Sản lượng của doanh nghiệp có rủi ro cao và doanh nghiệp còn lại không khác nhau nếu L bằng nhau",
+            "D": "Hệ số chặn của hàm hồi quy theo L của hai loại doanh nghiệp là như nhau"
+          },
+          "answer": "A",
+          "explanation": "Biến giả G đóng vai trò thay đổi hệ số chặn:\n• Doanh nghiệp rủi ro cao (G = 1): E(Q | L, G = 1) = (β₁ + β₃) + β₂L.\n• Doanh nghiệp còn lại (G = 0): E(Q | L, G = 0) = β₁ + β₂L.\nKhi hệ số β₃ có ý nghĩa thống kê (β₃ ≠ 0), tại cùng một mức lao động L, sản lượng trung bình Q của hai nhóm doanh nghiệp chênh lệch nhau một lượng β₃ ≠ 0 (khác biệt có ý nghĩa thống kê)."
+        },
+        {
+          "id": 5,
+          "chapter": 2,
+          "question": "Đâu là tiêu chí đúng để đánh giá sai số dự báo của mô hình là nhỏ nhất?",
+          "options": {
+            "A": "Mô hình có ESS nhỏ nhất",
+            "B": "Mô hình có MAPE nhỏ nhất",
+            "C": "Mô hình có RMSE lớn nhất",
+            "D": "Mô hình có SE of Regression lớn nhất"
+          },
+          "answer": "B",
+          "explanation": "MAPE (Mean Absolute Percentage Error — sai số phần trăm tuyệt đối trung bình) là thước đo sai số dự báo của mô hình: MAPE càng nhỏ thì mô hình dự báo càng chính xác. Các chỉ tiêu RMSE và SE of Regression cũng phải càng nhỏ càng tốt (không phải lớn nhất), còn ESS là tổng bình phương được giải thích (càng lớn càng phù hợp)."
+        },
+        {
+          "id": 6,
+          "chapter": 3,
+          "question": "Khi kiểm định về m ràng buộc tuyến tính đối với các hệ số hồi quy riêng của một mô hình, nếu biến phụ thuộc của mô hình không ràng buộc và có ràng buộc là như nhau thì công thức của tiêu chuẩn kiểm định là:",
+          "options": {
+            "A": "F = [(R²_U − R²_R) / m] / [(1 − R²_U) / (n − k_U)]",
+            "B": "F = [(R²_U − R²_R) / m] / [(1 − R²_R) / (n − k_U)]",
+            "C": "F = [(R²_R − R²_U) / m] / [(1 − R²_U) / (n − k_R)]",
+            "D": "F = [(R²_U − R²_R) / (n − k_U)] / [(1 − R²_U) / m]"
+          },
+          "answer": "A",
+          "explanation": "Khi hai mô hình không ràng buộc (U) và có ràng buộc (R) có cùng biến phụ thuộc (cùng TSS), tiêu chuẩn kiểm định F cho m ràng buộc tuyến tính là:\nF = [(RSS_R − RSS_U) / m] / [RSS_U / (n − k_U)] = [(R²_U − R²_R) / m] / [(1 − R²_U) / (n − k_U)] ~ F(m, n − k_U).\n(Lưu ý: Bản đề PDF gốc chỉ chép lại phương án đúng A; các phương án nhiễu B, C, D được bổ sung theo dạng chuẩn để đủ 4 lựa chọn luyện tập.)"
+        },
+        {
+          "id": 7,
+          "chapter": 4,
+          "question": "Cận biên của X tác động đến Y không thay đổi khi X thay đổi là mô hình nào?",
+          "options": {
+            "A": "lin-log",
+            "B": "log-lin",
+            "C": "log-log",
+            "D": "lin-lin"
+          },
+          "answer": "D",
+          "explanation": "Xét tác động cận biên ∂E(Y|X)/∂X của từng dạng mô hình:\n• lin-lin (Y = β₁ + β₂X + u): dY/dX = β₂ (hằng số, không đổi khi X thay đổi).\n• lin-log (Y = β₁ + β₂lnX + u): dY/dX = β₂/X (thay đổi theo X).\n• log-lin (lnY = β₁ + β₂X + u): dY/dX = β₂Y (thay đổi theo Y).\n• log-log (lnY = β₁ + β₂lnX + u): dY/dX = β₂(Y/X) (thay đổi theo Y/X).\nVậy mô hình có tác động cận biên không đổi là lin-lin."
+        },
+        {
+          "id": 8,
+          "chapter": 1,
+          "question": "Biến độc lập nào không phù hợp nhất để giải thích cho giá vàng trong nước?",
+          "options": {
+            "A": "Chỉ số giá bất động sản trong nước",
+            "B": "Chỉ số giá nhôm ở thị trường quốc tế",
+            "C": "Chỉ số giá chứng khoán trong nước",
+            "D": "Giá vàng ở thị trường quốc tế"
+          },
+          "answer": "B",
+          "explanation": "Giá vàng trong nước chịu ảnh hưởng trực tiếp từ giá vàng quốc tế và các kênh đầu tư thay thế trong nước như bất động sản, chứng khoán. Chỉ số giá nhôm trên thị trường quốc tế ít có mối liên hệ kinh tế trực tiếp nhất tới giá vàng trong nước."
+        },
+        {
+          "id": 9,
+          "chapter": 1,
+          "question": "Nếu thay đổi đơn vị của biến X từ triệu đô thành tỷ đô thì đại lượng nào sau đây sẽ thay đổi?",
+          "options": {
+            "A": "β̂₁",
+            "B": "β̂₂",
+            "C": "β₁",
+            "D": "β₂"
+          },
+          "answer": "B",
+          "explanation": "Khi đổi đơn vị biến độc lập X từ triệu đô sang tỷ đô (X* = X / 1000), hàm hồi quy mẫu trở thành: Ŷ = β̂₁ + (1000·β̂₂)·X*. Khi đó hệ số góc ước lượng β̂₂ (và sai số chuẩn Se(β̂₂) của nó) sẽ thay đổi theo tỷ lệ nghịch với hệ số đổi đơn vị, còn hệ số chặn ước lượng β̂₁, R² và thống kê t không thay đổi. (Theo đáp án đề gốc, đáp án khoanh là B: β̂₂)."
+        },
+        {
+          "id": 10,
+          "chapter": 6,
+          "question": "Sau khi ước lượng hai mô hình (1) và (2), thực hiện các kiểm định và được kết quả dưới đây. Với mức ý nghĩa 5%, với thông tin từ các kiểm định, kết luận nào về hai mô hình là phù hợp nhất? (giả sử các giả thiết khác được thỏa mãn)",
+          "richHtml": "<table class=\"q-rich-table\"><thead><tr><th>Mô hình</th><th>(1) Dạng tuyến tính</th><th>(2) Dạng bậc hai</th></tr></thead><tbody><tr><td>Ramsey RESET</td><td>Probability 0.001</td><td>Probability 0.224</td></tr><tr><td>BG Test</td><td>Probability 0.002</td><td>Probability 0.006</td></tr></tbody></table>",
+          "options": {
+            "A": "Ước lượng từ hai mô hình đều đáng tin cậy",
+            "B": "Ước lượng từ hai mô hình đều không phải không chệch tốt nhất",
+            "C": "Ước lượng từ mô hình (1) là chệch; từ mô hình (2) là không chệch, tốt nhất",
+            "D": "Ước lượng từ mô hình (1) là không chệch, tốt nhất; từ mô hình (2) là chệch"
+          },
+          "answer": "B",
+          "explanation": "Với mức ý nghĩa α = 5% = 0,05:\n• Mô hình (1): Ramsey RESET Prob = 0,001 < 0,05 (mắc sai dạng hàm ⇒ ước lượng bị chệch) và BG Test Prob = 0,002 < 0,05 (có tự tương quan ⇒ không tốt nhất).\n• Mô hình (2): Ramsey RESET Prob = 0,224 > 0,05 (đúng dạng hàm ⇒ không chệch), nhưng BG Test Prob = 0,006 < 0,05 (vẫn mắc tự tương quan ⇒ không còn phương sai nhỏ nhất / không tốt nhất).\nVậy ước lượng từ cả hai mô hình đều không phải ước lượng không chệch tốt nhất (không đạt BLUE)."
+        },
+        {
+          "id": 11,
+          "chapter": 1,
+          "question": "Cho kết quả ước lượng dưới đây, với EX là giá trị xuất khẩu, t là biến xu thế thời gian nhận giá trị từ 1. Số liệu từ Quý 1 năm 2000 đến Quý 4 năm 2019. Dự báo giá trị của xuất khẩu vào Quý 1 năm 2020, giá trị nào phù hợp nhất?",
+          "richHtml": "<div class=\"q-formula-box\">ÊXₜ = 2,5 + 0,050t</div>",
+          "options": {
+            "A": "3,5",
+            "B": "3,45",
+            "C": "6,35",
+            "D": "6,55"
+          },
+          "answer": "D",
+          "explanation": "Từ năm 2000 đến hết năm 2019 có 2019 − 2000 + 1 = 20 năm, tương ứng 20 × 4 = 80 quý (Quý 1/2000 ứng với t = 1; Quý 4/2019 ứng với t = 80).\nDo đó, Quý 1 năm 2020 ứng với t = 81.\nGiá trị xuất khẩu dự báo là: ÊX₈₁ = 2,5 + 0,050 × 81 = 2,5 + 4,05 = 6,55."
+        },
+        {
+          "id": 12,
+          "chapter": 4,
+          "question": "Với mô hình nào thì tác động của X đến Y là thuận chiều khi hệ số góc âm?",
+          "options": {
+            "A": "Y = β₁ + β₂X + u",
+            "B": "Y = β₁ + β₂(1/X) + u",
+            "C": "lnY = β₁ + β₂lnX + u",
+            "D": "lnY = β₁ + β₂X + u"
+          },
+          "answer": "B",
+          "explanation": "Xét đạo hàm dE(Y|X)/dX khi β₂ < 0 (với X, Y > 0):\n• A: dY/dX = β₂ < 0 (ngược chiều).\n• B (mô hình nghịch đảo): dY/dX = −β₂ / X². Vì X² > 0 và β₂ < 0 nên −β₂ / X² > 0 (tác động thuận chiều!).\n• C: dY/dX = β₂(Y/X) < 0 (ngược chiều).\n• D: dY/dX = β₂Y < 0 (ngược chiều)."
+        },
+        {
+          "id": 13,
+          "chapter": 3,
+          "question": "Cho Q là sản lượng bán, K là vốn, L là lao động. Sau khi ước lượng mô hình (với ln là logarit tự nhiên của các biến tương ứng) và thực hiện kiểm định có ràng buộc được kết quả dưới đây. Với mức ý nghĩa 1%, theo kiểm định này, kết luận nào phù hợp?",
+          "richHtml": "<div class=\"q-formula-box\">lnQ = β₁ + β₂lnK + β₃lnL + u\nNull hypothesis: c(2) + c(3) = 1   |   Probability = 0.5321</div>",
+          "options": {
+            "A": "Khi K và L cùng tăng 1% thì Q không thay đổi",
+            "B": "Quá trình sản xuất có hiệu quả thay đổi theo quy mô",
+            "C": "Quá trình sản xuất có hiệu quả không đổi theo quy mô",
+            "D": "Khi K và L cùng tăng 1% thì Q không tăng 1%"
+          },
+          "answer": "C",
+          "explanation": "Cặp giả thuyết kiểm định hiệu quả theo quy mô của hàm sản xuất Cobb-Douglas:\n{{ H₀: β₂ + β₃ = 1 (hiệu quả không đổi theo quy mô) || H₁: β₂ + β₃ ≠ 1 (hiệu quả thay đổi theo quy mô) }}\nVới mức ý nghĩa α = 1% = 0,01, ta có Probability = 0,5321 > 0,01 ⇒ chưa có cơ sở bác bỏ H₀. Do đó kết luận quá trình sản xuất có hiệu quả không đổi theo quy mô."
+        },
+        {
+          "id": 14,
+          "chapter": 3,
+          "question": "Trong các công thức sau, đâu là công thức đúng cho khoảng tin cậy tối đa của một hệ số hồi quy trong mô hình hồi quy tuyến tính?",
+          "options": {
+            "A": "βⱼ < β̂ⱼ + Se(β̂ⱼ)·t^(n−1)_(α)",
+            "B": "βⱼ < β̂ⱼ − Se(β̂ⱼ)·t^(n−k)_(α)",
+            "C": "βⱼ < β̂ⱼ + Se(β̂ⱼ)·t^(n−k)_(α)",
+            "D": "βⱼ < β̂ⱼ + Se(β̂ⱼ)·t^(n−k)_(α/2)"
+          },
+          "answer": "C",
+          "explanation": "Khoảng tin cậy tối đa (khoảng tin cậy một phía bên phải) với độ tin cậy (1 − α) cho hệ số hồi quy βⱼ sử dụng giá trị tới hạn một phía t^(n−k)_(α) với bậc tự do (n − k):\nβⱼ < β̂ⱼ + Se(β̂ⱼ)·t^(n−k)_(α)."
+        },
+        {
+          "id": 15,
+          "chapter": 1,
+          "question": "Khi phân tích về lượng bán xe đạp điện trong nước theo quý, yếu tố nào trong số sau không phù hợp nhất để giải thích cho lượng bán?",
+          "options": {
+            "A": "Giá bán xe đạp điện",
+            "B": "Thu nhập bình quân của người dân",
+            "C": "Giá xăng dầu trong nước",
+            "D": "Giá vé máy bay"
+          },
+          "answer": "D",
+          "explanation": "Lượng bán xe đạp điện trong nước chịu tác động trực tiếp bởi giá bán xe đạp điện, thu nhập người tiêu dùng và giá nhiên liệu thay thế (giá xăng dầu). Giá vé máy bay không có mối liên hệ trực tiếp với nhu cầu mua xe đạp điện trong nước.\n(Lưu ý: Bản đề PDF gốc chỉ giữ lại phương án đúng D là “Giá vé máy bay” và ghi “...” ở các phương án còn lại; các phương án A, B, C được bổ sung theo ngữ cảnh kinh tế phù hợp để đủ 4 lựa chọn.)"
+        },
+        {
+          "id": 16,
+          "chapter": 1,
+          "question": "Khảo sát một doanh nghiệp từ năm 2000 đến năm 2019 có hợp đồng xuất khẩu hay không, biến thu được thuộc loại gì?",
+          "options": {
+            "A": "Số liệu chéo, biến định tính",
+            "B": "Số liệu chuỗi thời gian, biến định lượng",
+            "C": "Số liệu chuỗi thời gian, biến định tính",
+            "D": "Số liệu chéo, biến định lượng"
+          },
+          "answer": "C",
+          "explanation": "• Quan sát một đối tượng duy nhất (1 doanh nghiệp) qua nhiều thời kỳ liên tiếp (từ năm 2000 đến 2019) là số liệu chuỗi thời gian.\n• Thông tin “có hợp đồng xuất khẩu hay không” chỉ có hai trạng thái phân loại (Có / Không) nên là biến định tính (biến giả)."
+        },
+        {
+          "id": 17,
+          "chapter": 4,
+          "question": "Mô hình nào sau đây là mô hình có biến trễ bậc nhất?",
+          "richHtml": "<div class=\"q-formula-box\">(1)  Yₜ = β₁ + β₂Xₜ + β₃Xₜ₋₁ + uₜ\n(2)  Yₜ = α₁ + α₂Xₜ + α₃Yₜ₋₁ + uₜ</div>",
+          "options": {
+            "A": "Chỉ mô hình (1)",
+            "B": "Không mô hình nào",
+            "C": "Cả hai mô hình (1) và (2)",
+            "D": "Chỉ mô hình (2)"
+          },
+          "answer": "A",
+          "explanation": "Theo phân loại trong giáo trình Kinh tế lượng:\n• Mô hình (1) chứa biến trễ bậc 1 của biến độc lập (Xₜ₋₁) nên là mô hình có biến trễ (mô hình phân phối trễ bậc nhất).\n• Mô hình (2) chứa biến trễ của chính biến phụ thuộc (Yₜ₋₁) nên được gọi là mô hình tự hồi quy (AR — Autoregressive model).\nDo đó chọn A (Chỉ mô hình (1))."
+        },
+        {
+          "id": 18,
+          "chapter": 4,
+          "question": "Có ý kiến cho rằng quá trình sản xuất có sản lượng (Y) phụ thuộc vào vốn (K) và lao động (L) dưới dạng hàm Cobb-Douglas, và quá trình sản xuất của doanh nghiệp nhà nước và doanh nghiệp loại khác là khác nhau. Đặt biến D = 1 với doanh nghiệp nhà nước, D = 0 với doanh nghiệp khác. Mô hình nào là phù hợp nhất với ý kiến trên?",
+          "options": {
+            "A": "Y = β₁ + β₂lnK + β₃lnL + β₄ln(D·K) + β₅ln(D·L) + u",
+            "B": "lnY = β₁ + β₂lnK + β₃lnL + β₄ln(D·K) + β₅ln(D·L) + u",
+            "C": "lnY = β₁ + β₂lnK + β₃lnL + β₄(D·lnK) + β₅(D·lnL) + u",
+            "D": "Y = β₁ + β₂K + β₃L + β₄(D·K) + β₅(D·L) + u"
+          },
+          "answer": "C",
+          "explanation": "Hàm sản xuất Cobb-Douglas khi tuyến tính hóa có dạng log-log: lnY = β₁ + β₂lnK + β₃lnL + u (loại A và D).\nĐể phản ánh sự khác biệt về hệ số co giãn giữa hai loại doanh nghiệp, biến giả D phải nhân ở ngoài hàm logarit: D·lnK và D·lnL. Không thể đặt D vào trong ln(D·K) như ở phương án B vì khi D = 0 thì ln(0) không xác định."
+        },
+        {
+          "id": 19,
+          "chapter": 2,
+          "question": "Hệ số xác định của hàm hồi quy mẫu sẽ như thế nào khi bỏ bớt biến độc lập ra khỏi mô hình (mẫu không đổi)?",
+          "options": {
+            "A": "Không thay đổi",
+            "B": "Giảm đi",
+            "C": "Tăng lên",
+            "D": "Bằng 1"
+          },
+          "answer": "B",
+          "explanation": "Với cùng mẫu số liệu (TSS không đổi), khi bỏ bớt biến độc lập ra khỏi mô hình, phần tổng bình phương phần dư RSS sẽ tăng lên (hoặc không giảm), làm cho R² = 1 − RSS/TSS giảm đi (không bao giờ tăng)."
+        },
+        {
+          "id": 20,
+          "chapter": 2,
+          "question": "Đâu là tiêu chí đúng để đánh giá sai số dự báo của mô hình là nhỏ nhất?",
+          "options": {
+            "A": "Mô hình có sai số chuẩn ước lượng hệ số góc nhỏ nhất",
+            "B": "Mô hình có R² nhỏ nhất",
+            "C": "Mô hình có sai số chuẩn ước lượng hệ số chặn nhỏ nhất",
+            "D": "Mô hình có MAE nhỏ nhất"
+          },
+          "answer": "D",
+          "explanation": "MAE (Mean Absolute Error — sai số tuyệt đối trung bình) là một trong các tiêu chí chuẩn (cùng với RMSE, MAPE) để đánh giá chất lượng dự báo: mô hình có MAE càng nhỏ thì sai số dự báo càng nhỏ."
+        },
+        {
+          "id": 21,
+          "chapter": 3,
+          "question": "Xét mô hình hồi quy dưới đây, với Q_A là lượng bán hàng hóa A; P_A, P_B lần lượt là giá hàng hóa A và B. Cần kiểm định ý kiến cho rằng “Giá hàng hóa A và B cùng tăng 1 đơn vị thì lượng bán trung bình của hàng hóa A tăng 1,5 đơn vị”. Cặp giả thuyết nào là phù hợp?",
+          "richHtml": "<div class=\"q-formula-box\">Q_A = β₁ + β₂P_A + β₃P_B + u</div>",
+          "options": {
+            "A": "{{ H₀: β₂ + β₃ ≤ 1,5 || H₁: β₂ + β₃ > 1,5 }}",
+            "B": "{{ H₀: β₂ + β₃ = 1,5 || H₁: β₂ + β₃ ≠ 1,5 }}",
+            "C": "{{ H₀: β₂ − β₃ ≤ 1,5 || H₁: β₂ − β₃ > 1,5 }}",
+            "D": "{{ H₀: β₂ − β₃ = 1,5 || H₁: β₂ − β₃ ≠ 1,5 }}"
+          },
+          "answer": "B",
+          "explanation": "Khi P_A tăng 1 đơn vị (ΔP_A = +1) và P_B tăng 1 đơn vị (ΔP_B = +1), lượng bán trung bình Q_A thay đổi một lượng: ΔE(Q_A) = β₂·(+1) + β₃·(+1) = β₂ + β₃.\nÝ kiến khẳng định “tăng 1,5 đơn vị” là kiểm định đẳng thức hai phía:\n{{ H₀: β₂ + β₃ = 1,5 || H₁: β₂ + β₃ ≠ 1,5 }}"
+        },
+        {
+          "id": 22,
+          "chapter": 6,
+          "question": "Khi gặp hiện tượng nào thì ước lượng hệ số của mô hình hồi quy tuyến tính bằng phương pháp OLS là ước lượng không chệch nhưng không tốt nhất? (Giả sử các hiện tượng khác không xảy ra)",
+          "options": {
+            "A": "Mô hình có sai số ngẫu nhiên không phân phối Chuẩn",
+            "B": "Mô hình có tự tương quan",
+            "C": "Mô hình có sai số ngẫu nhiên phân phối Chuẩn",
+            "D": "Mô hình có phương sai sai số đồng đều"
+          },
+          "answer": "B",
+          "explanation": "Khi mô hình có tự tương quan (hoặc phương sai sai số thay đổi) mà vẫn đúng dạng hàm, ước lượng OLS vẫn tuyến tính và không chệch, nhưng không còn đạt phương sai nhỏ nhất (không còn là BLUE — không tốt nhất).\nLưu ý: Sai số không phân phối chuẩn (phương án A) không ảnh hưởng đến tính chất BLUE theo định lý Gauss-Markov."
+        },
+        {
+          "id": 23,
+          "chapter": 4,
+          "question": "Nhận xét nào về Doanh thu (Y) là thích hợp nhất theo kết quả ước lượng với số liệu quý dưới đây? Trong đó Q1, Q2, Q3 là các biến giả mùa vụ, bằng 1 với quan sát ở quý tương ứng và bằng 0 với trường hợp ngược lại.",
+          "richHtml": "<div class=\"q-formula-box\">Yₜ = 0,5 − 0,2Q1ₜ − 0,5Q2ₜ + 0,1Q3ₜ + eₜ</div>",
+          "options": {
+            "A": "Quý 1 có doanh thu thấp nhất",
+            "B": "Quý 4 có doanh thu thấp nhất",
+            "C": "Quý 2 có doanh thu cao nhất",
+            "D": "Quý 3 có doanh thu cao nhất"
+          },
+          "answer": "D",
+          "explanation": "Tính doanh thu trung bình ước lượng Ŷ của từng quý (Quý 4 là quý cơ sở với Q1 = Q2 = Q3 = 0):\n• Quý 1 (Q1 = 1): Ŷ = 0,5 − 0,2 = 0,3\n• Quý 2 (Q2 = 1): Ŷ = 0,5 − 0,5 = 0,0 (thấp nhất)\n• Quý 3 (Q3 = 1): Ŷ = 0,5 + 0,1 = 0,6 (cao nhất)\n• Quý 4 (cơ sở): Ŷ = 0,5\nNhư vậy, Quý 3 có doanh thu trung bình cao nhất (0,6) và Quý 2 có doanh thu thấp nhất (0,0). Chọn D."
+        },
+        {
+          "id": 24,
+          "chapter": 4,
+          "question": "Trong các biến kinh tế sau đây, biến nào được thể hiện bởi biến giả?",
+          "options": {
+            "A": "Thời gian làm việc trong lĩnh vực được đào tạo",
+            "B": "Loại chứng chỉ nghề nghiệp",
+            "C": "Thời gian làm việc ở các lĩnh vực liên quan đến lĩnh vực được đào tạo",
+            "D": "Chi phí cho việc đào tạo chứng chỉ nghề nghiệp của cá nhân"
+          },
+          "answer": "B",
+          "explanation": "Biến giả (dummy variable) dùng để lượng hóa biến định tính/phân loại. Trong 4 phương án, “Loại chứng chỉ nghề nghiệp” là biến định tính (phân loại theo từng loại chứng chỉ), còn thời gian làm việc (A, C) và chi phí đào tạo (D) đều là các biến định lượng."
+        },
+        {
+          "id": 25,
+          "chapter": 6,
+          "question": "Cho kết quả ước lượng các mô hình sau đây với cùng bộ số liệu (Prob. là P-value của kiểm định tương ứng). Với các kiểm định lấy mức ý nghĩa 5%, khi so sánh mô hình (1) và (2), kết luận nào trong số các câu sau là phù hợp nhất?",
+          "richHtml": "<div class=\"q-rich-dual\"><div><div class=\"q-table-caption\">(1) Dependent variable: Y</div><table class=\"q-rich-table\" style=\"min-width:240px;\"><thead><tr><th>Variable</th><th>Coef.</th><th>Prob.</th></tr></thead><tbody><tr><td>C</td><td>2.17</td><td>0.002</td></tr><tr><td>X₂</td><td>1.12</td><td>0.003</td></tr><tr><td>X₃</td><td>−2.10</td><td>0.036</td></tr><tr class=\"sep-top\"><td>R-squared</td><td>0.85</td><td></td></tr><tr><td>Ramsey</td><td></td><td>0.003</td></tr><tr><td>White</td><td></td><td>0.342</td></tr><tr><td>BG</td><td></td><td>0.028</td></tr><tr class=\"sep-top\"><td>MAPE of Y</td><td>5.12</td><td></td></tr></tbody></table></div><div><div class=\"q-table-caption\">(2) Dependent variable: log(Y)</div><table class=\"q-rich-table\" style=\"min-width:240px;\"><thead><tr><th>Variable</th><th>Coef.</th><th>Prob.</th></tr></thead><tbody><tr><td>C</td><td>0.18</td><td>0.033</td></tr><tr><td>log(X₂)</td><td>0.22</td><td>0.020</td></tr><tr><td>log(X₃)</td><td>−0.35</td><td>0.061</td></tr><tr class=\"sep-top\"><td>R-squared</td><td>0.92</td><td></td></tr><tr><td>Ramsey</td><td></td><td>0.162</td></tr><tr><td>White</td><td></td><td>0.258</td></tr><tr><td>BG</td><td></td><td>0.012</td></tr><tr class=\"sep-top\"><td>MAPE of log(Y)</td><td>4.38</td><td></td></tr><tr><td>MAPE of Y</td><td>7.12</td><td></td></tr></tbody></table></div></div>",
+          "options": {
+            "A": "Mô hình log-log giải thích được cho biến Y nhiều hơn so với mô hình tuyến tính",
+            "B": "Mối quan hệ giữa Y với X₂ và X₃ là phi tuyến thì đúng hơn so với tuyến tính",
+            "C": "Mô hình tuyến tính có sai số phân phối chuẩn",
+            "D": "Khi dự báo cho biến Y thì mô hình log-log tốt hơn mô hình tuyến tính"
+          },
+          "answer": "B",
+          "explanation": "Phân tích từng phương án ở mức ý nghĩa α = 5% = 0,05:\n• A sai: Không thể so sánh trực tiếp R² giữa hai mô hình có biến phụ thuộc khác nhau (Y so với log(Y)).\n• B đúng: Kiểm định Ramsey RESET ở MH(1) dạng tuyến tính có Prob = 0,003 < 0,05 (bác bỏ dạng hàm tuyến tính), trong khi ở MH(2) dạng log-log (phi tuyến theo biến gốc) có Prob = 0,162 > 0,05 (chưa bác bỏ dạng hàm) ⇒ mối quan hệ phi tuyến giữa Y với X₂, X₃ phù hợp hơn tuyến tính.\n• C sai: Bảng không cung cấp kết quả kiểm định phân phối chuẩn (Jarque-Bera).\n• D sai: Để so sánh khả năng dự báo cho biến Y phải so sánh cùng chỉ tiêu MAPE of Y. Ở MH(1) MAPE of Y = 5,12 < 7,12 của MH(2), nên khi dự báo cho Y thì mô hình tuyến tính tốt hơn (không so sánh MAPE of log(Y) = 4,38 với MAPE of Y = 5,12).\n(Lưu ý đối chiếu: Bản Đáp án PDF khoanh nhầm D dù phần giải thích trong file đáp án cũng lập luận “Do MH(1) mắc Ramsey, MH(2) không mắc” — lập luận đó thực chất chứng minh phương án B đúng.)"
+        },
+        {
+          "id": 26,
+          "chapter": 6,
+          "question": "Với mức ý nghĩa 5%, cho biết kết luận nào phù hợp nhất về ước lượng OLS của một mô hình hồi quy dựa trên các kết quả kiểm định như sau:",
+          "richHtml": "<table class=\"q-rich-table\"><thead><tr><th>Test</th><th>Probability</th></tr></thead><tbody><tr><td>Ramsey RESET</td><td>0.203</td></tr><tr><td>White Test</td><td>0.425</td></tr><tr><td>BG Test</td><td>0.982</td></tr><tr><td>Jarque-Bera Test</td><td>0.002</td></tr></tbody></table>",
+          "options": {
+            "A": "Ước lượng là tốt nhất nhưng khoảng tin cậy và kiểm định T từ các hệ số không đáng tin cậy",
+            "B": "Không ước lượng được các hệ số",
+            "C": "Ước lượng là chệch",
+            "D": "Ước lượng không chệch, không tốt nhất"
+          },
+          "answer": "A",
+          "explanation": "Với mức ý nghĩa α = 5% = 0,05:\n• Ramsey RESET (0,203 > 0,05), White Test (0,425 > 0,05) và BG Test (0,982 > 0,05) đều đạt ⇒ mô hình đúng dạng hàm, phương sai sai số đồng đều và không có tự tương quan ⇒ theo định lý Gauss-Markov, ước lượng OLS vẫn là ước lượng tuyến tính, không chệch và tốt nhất (BLUE).\n• Tuy nhiên, Jarque-Bera Test có Prob = 0,002 < 0,05 ⇒ sai số không phân phối chuẩn ⇒ các suy diễn thống kê (khoảng tin cậy và kiểm định T, F) trong mẫu nhỏ không đáng tin cậy."
+        },
+        {
+          "id": 27,
+          "chapter": 1,
+          "question": "Trong hồi quy tuyến tính với 50 quan sát, biết phương sai mẫu của biến phụ thuộc bằng 10 và ∑(Ŷᵢ − Ȳ)² = 350. Khi đó R² nhận giá trị là:",
+          "options": {
+            "A": "0,300",
+            "B": "0,700",
+            "C": "0,286",
+            "D": "0,714"
+          },
+          "answer": "D",
+          "explanation": "Ta có:\n• ESS = ∑(Ŷᵢ − Ȳ)² = 350.\n• Phương sai mẫu của biến phụ thuộc: s²_Y = TSS / (n − 1) = 10 ⇒ TSS = 10 × (50 − 1) = 490.\n• Hệ số xác định: R² = ESS / TSS = 350 / 490 = 5 / 7 ≈ 0,714."
+        },
+        {
+          "id": 28,
+          "chapter": 3,
+          "question": "Cho kết quả ước lượng với 60 doanh nghiệp dưới đây, trong đó Q là sản lượng, K là vốn, L là lao động. Biết hiệp phương sai các hệ số góc ước lượng xấp xỉ bằng 0. Với mức ý nghĩa 5%, kiểm định giả thuyết tác động của vốn và lao động đến sản lượng là như nhau, kết luận nào là đúng? Cho t^(≥30)_(0,1) = 1,282; t^(≥30)_(0,05) = 1,645; t^(≥30)_(0,025) = 1,96.",
+          "richHtml": "<div class=\"q-formula-box\">lnQᵢ = −0,32 + 0,82lnKᵢ + 0,56lnLᵢ\nSe     (0,54)    (0,28)     (0,11)</div>",
+          "options": {
+            "A": "|T_qs| < t_(α/2): Tác động là không như nhau",
+            "B": "|T_qs| < t_(α/2): Tác động là như nhau",
+            "C": "|T_qs| > t_(α/2): Tác động là như nhau",
+            "D": "|T_qs| > t_(α/2): Tác động là không như nhau"
+          },
+          "answer": "B",
+          "explanation": "Cặp giả thuyết kiểm định tác động của vốn (β₂) và lao động (β₃) là như nhau:\n{{ H₀: β₂ − β₃ = 0 || H₁: β₂ − β₃ ≠ 0 }}\nTính sai số chuẩn của hiệu hai hệ số ước lượng (với Cov(β̂₂; β̂₃) ≈ 0):\nSe(β̂₂ − β̂₃) = √[ (Se(β̂₂))² + (Se(β̂₃))² − 2·Cov(β̂₂; β̂₃) ] = √[ 0,28² + 0,11² ] = √[ 0,0905 ] ≈ 0,3008.\nThống kê kiểm định: T_qs = (0,82 − 0,56) / 0,3008 ≈ 0,864.\nVới α = 5% ⇒ α/2 = 0,025 và bậc tự do n − k = 57 ≥ 30, giá trị tới hạn t^(≥30)_(0,025) = 1,96.\nDo |T_qs| = 0,864 < t_(α/2) = 1,96 nên chưa bác bỏ H₀ ⇒ kết luận tác động của vốn và lao động là như nhau."
+        },
+        {
+          "id": 29,
+          "chapter": 6,
+          "question": "Sau khi ước lượng mô hình, thực hiện kiểm định hiện tượng tự tương quan bậc 1 được kết quả sau: F-statistic = 4.0244, Probability = 0.0117. Với mức ý nghĩa 5%, kết luận nào phù hợp nhất về mô hình?",
+          "options": {
+            "A": "Chưa bác bỏ H₀, suy ra mô hình có tự tương quan bậc 1",
+            "B": "Chưa bác bỏ H₀, suy ra mô hình không có tự tương quan bậc 1",
+            "C": "Bác bỏ H₀, suy ra mô hình có tự tương quan bậc 1",
+            "D": "Bác bỏ H₀, suy ra mô hình không có tự tương quan bậc 1"
+          },
+          "answer": "C",
+          "explanation": "Kiểm định tự tương quan bậc 1 có cặp giả thuyết:\n{{ H₀: Mô hình không có tự tương quan bậc 1 || H₁: Mô hình có tự tương quan bậc 1 }}\nVì P-value = 0,0117 < α = 0,05 nên bác bỏ H₀, kết luận mô hình có tự tương quan bậc 1."
+        },
+        {
+          "id": 30,
+          "chapter": 4,
+          "question": "Cho mô hình có biến giả sau, với CPI là chỉ số giá tiêu dùng, R là lãi suất cơ bản, D = 1 nếu quan sát từ khi công bố chính sách mới trở về sau, D = 0 nếu ngược lại. Nếu hệ số của biến D có ý nghĩa thống kê thì kết luận nào sau đây là KHÔNG phù hợp?",
+          "richHtml": "<div class=\"q-formula-box\">CPI = β₁ + β₂R + β₃D + u</div>",
+          "options": {
+            "A": "Hệ số chặn của hàm hồi quy của CPI theo R thời kỳ trước khi thực hiện chính sách mới khác biệt với thời kỳ còn lại",
+            "B": "CPI không khác biệt trước và sau chính sách mới, nếu R là không thay đổi",
+            "C": "Với cùng mức lãi suất cơ bản thì CPI trung bình của thời kỳ từ khi có chính sách mới khác biệt với thời kỳ trước đó",
+            "D": "Chưa có bằng chứng cho thấy tác động của lãi suất R đến CPI là khác nhau giữa thời kỳ từ khi có chính sách mới và thời kỳ trước đó"
+          },
+          "answer": "B",
+          "explanation": "Khi hệ số β₃ của biến giả D có ý nghĩa thống kê (β₃ ≠ 0):\n• Hệ số chặn trước chính sách là β₁, sau chính sách là β₁ + β₃ ⇒ khác biệt nhau (A đúng).\n• Tại cùng mức lãi suất R không đổi, CPI trung bình trước và sau chính sách mới chênh lệch nhau một lượng β₃ ≠ 0 ⇒ C đúng và B sai (không phù hợp).\n• Do mô hình không có biến tương tác D·R nên tác động biên của R lên CPI đều là β₂ ở cả hai thời kỳ (D đúng)."
+        },
+        {
+          "id": 31,
+          "chapter": 1,
+          "question": "Cho kết quả hồi quy mẫu dưới đây. Tại quan sát thứ 10, giá trị của X = 5, Y = 220. Phần dư tại quan sát này sẽ bằng:",
+          "richHtml": "<div class=\"q-table-caption\">Dependent variable: Y (n = 100)</div><table class=\"q-rich-table\"><thead><tr><th>Variable</th><th>Coefficient</th><th>Std. Error</th><th>t-Statistic</th><th>Prob.</th></tr></thead><tbody><tr><td>C</td><td>199.14</td><td>80.0</td><td>2.489</td><td>0.0000</td></tr><tr><td>X</td><td>3.26</td><td>0.54</td><td>6.040</td><td>0.0000</td></tr><tr class=\"sep-top\"><td>Mean dependent var</td><td colspan=\"4\" style=\"text-align:right;\">208.92</td></tr></tbody></table>",
+          "options": {
+            "A": "4,56",
+            "B": "−6,52",
+            "C": "6,52",
+            "D": "−4,56"
+          },
+          "answer": "A",
+          "explanation": "Hàm hồi quy mẫu: Ŷ = 199,14 + 3,26X.\nTại quan sát thứ 10 (X₁₀ = 5, Y₁₀ = 220):\n• Giá trị ước lượng: Ŷ₁₀ = 199,14 + 3,26 × 5 = 199,14 + 16,30 = 215,44.\n• Phần dư: e₁₀ = Y₁₀ − Ŷ₁₀ = 220 − 215,44 = 4,56."
+        },
+        {
+          "id": 32,
+          "chapter": 4,
+          "question": "Mô hình nào sau đây có thể dùng để đánh giá được tác động dài hạn của vốn (K) đến sản lượng (Q)?",
+          "options": {
+            "A": "lnQₜ = β₁ + β₂Kₜ + β₃Kₜ² + uₜ",
+            "B": "lnQₜ = β₁ + β₂Kₜ + β₃(1/Kₜ) + uₜ",
+            "C": "lnQₜ = β₁ + β₂lnKₜ + β₃lnKₜ₋₁ + β₄lnKₜ₋₂ + uₜ",
+            "D": "lnQₜ = β₁ + β₂lnKₜ + β₃t + uₜ"
+          },
+          "answer": "C",
+          "explanation": "Để đánh giá tác động dài hạn (tác động tích lũy qua nhiều kỳ) của biến vốn K lên sản lượng Q, ta sử dụng mô hình phân phối trễ chứa các giá trị trễ của biến độc lập: lnQₜ = β₁ + β₂lnKₜ + β₃lnKₜ₋₁ + β₄lnKₜ₋₂ + uₜ (khi đó hệ số co giãn dài hạn là β₂ + β₃ + β₄)."
+        },
+        {
+          "id": 33,
+          "chapter": 6,
+          "question": "Nhận xét nào là phù hợp nhất về chuỗi số liệu theo quý, có đồ thị như sau:",
+          "richHtml": "<div class=\"q-chart-box\"><svg viewBox=\"0 0 540 230\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Đồ thị chuỗi số liệu theo quý\"><g stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-dasharray=\"2,3\"><line x1=\"42\" y1=\"26\" x2=\"522\" y2=\"26\"/><line x1=\"42\" y1=\"55\" x2=\"522\" y2=\"55\"/><line x1=\"42\" y1=\"84\" x2=\"522\" y2=\"84\"/><line x1=\"42\" y1=\"113\" x2=\"522\" y2=\"113\"/><line x1=\"42\" y1=\"142\" x2=\"522\" y2=\"142\"/><line x1=\"42\" y1=\"171\" x2=\"522\" y2=\"171\"/></g><line x1=\"42\" y1=\"200\" x2=\"522\" y2=\"200\" stroke=\"#475569\" stroke-width=\"1.3\"/><line x1=\"42\" y1=\"20\" x2=\"42\" y2=\"200\" stroke=\"#475569\" stroke-width=\"1.3\"/><g font-size=\"10.5\" fill=\"#334155\" text-anchor=\"end\"><text x=\"35\" y=\"30\">12</text><text x=\"35\" y=\"59\">10</text><text x=\"35\" y=\"88\">8</text><text x=\"35\" y=\"117\">6</text><text x=\"35\" y=\"146\">4</text><text x=\"35\" y=\"175\">2</text><text x=\"35\" y=\"204\">0</text></g><polyline fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.9\" points=\"56,80 80,171 104,81 128,83 152,90 176,59 200,145 224,110 248,136 272,55 296,168 320,180 344,117 368,97 392,130 416,78 440,107 464,64 488,35 512,35\"/><g fill=\"#0f172a\"><circle cx=\"56\" cy=\"80\" r=\"2.7\"/><circle cx=\"80\" cy=\"171\" r=\"2.7\"/><circle cx=\"104\" cy=\"81\" r=\"2.7\"/><circle cx=\"128\" cy=\"83\" r=\"2.7\"/><circle cx=\"152\" cy=\"90\" r=\"2.7\"/><circle cx=\"176\" cy=\"59\" r=\"2.7\"/><circle cx=\"200\" cy=\"145\" r=\"2.7\"/><circle cx=\"224\" cy=\"110\" r=\"2.7\"/><circle cx=\"248\" cy=\"136\" r=\"2.7\"/><circle cx=\"272\" cy=\"55\" r=\"2.7\"/><circle cx=\"296\" cy=\"168\" r=\"2.7\"/><circle cx=\"320\" cy=\"180\" r=\"2.7\"/><circle cx=\"344\" cy=\"117\" r=\"2.7\"/><circle cx=\"368\" cy=\"97\" r=\"2.7\"/><circle cx=\"392\" cy=\"130\" r=\"2.7\"/><circle cx=\"416\" cy=\"78\" r=\"2.7\"/><circle cx=\"440\" cy=\"107\" r=\"2.7\"/><circle cx=\"464\" cy=\"64\" r=\"2.7\"/><circle cx=\"488\" cy=\"35\" r=\"2.7\"/><circle cx=\"512\" cy=\"35\" r=\"2.7\"/></g><g font-size=\"9.5\" fill=\"#334155\" text-anchor=\"middle\"><text x=\"56\" y=\"216\">Q1</text><text x=\"80\" y=\"216\">Q2</text><text x=\"104\" y=\"216\">Q3</text><text x=\"128\" y=\"216\">Q4</text><text x=\"152\" y=\"216\">Q1</text><text x=\"176\" y=\"216\">Q2</text><text x=\"200\" y=\"216\">Q3</text><text x=\"224\" y=\"216\">Q4</text><text x=\"248\" y=\"216\">Q1</text><text x=\"272\" y=\"216\">Q2</text><text x=\"296\" y=\"216\">Q3</text><text x=\"320\" y=\"216\">Q4</text><text x=\"344\" y=\"216\">Q1</text><text x=\"368\" y=\"216\">Q2</text><text x=\"392\" y=\"216\">Q3</text><text x=\"416\" y=\"216\">Q4</text><text x=\"440\" y=\"216\">Q1</text><text x=\"464\" y=\"216\">Q2</text><text x=\"488\" y=\"216\">Q3</text><text x=\"512\" y=\"216\">Q4</text></g></svg></div>",
+          "options": {
+            "A": "Chuỗi không có xu thế, không có yếu tố mùa vụ",
+            "B": "Chuỗi có xu thế, không có yếu tố mùa vụ",
+            "C": "Chuỗi có xu thế, có yếu tố mùa vụ",
+            "D": "Chuỗi có yếu tố mùa vụ, không có xu thế"
+          },
+          "answer": "A",
+          "explanation": "Quan sát đồ thị 20 quý (5 năm): chuỗi số liệu dao động thất thường lên xuống mà không đi theo một chiều tăng hoặc giảm rõ rệt xuyên suốt giai đoạn (không có xu thế), đồng thời các đỉnh/đáy tại các quý Q1, Q2, Q3, Q4 không lặp lại theo một chu kỳ mùa vụ cố định (ví dụ Q2 năm 1 là đáy thấp nhất ~2, nhưng Q2 năm 2 và năm 3 lại là đỉnh cao ~10). Do đó, chuỗi không có xu thế và không có yếu tố mùa vụ."
+        },
+        {
+          "id": 34,
+          "chapter": 6,
+          "question": "Để đánh giá về hiện tượng tự tương quan bậc 1 trong mô hình hồi quy, kiểm định nào được sử dụng?",
+          "options": {
+            "A": "Kiểm định Jarque-Bera",
+            "B": "Kiểm định White Heteroscedasticity",
+            "C": "Kiểm định Durbin-Watson",
+            "D": "Kiểm định Ramsey RESET"
+          },
+          "answer": "C",
+          "explanation": "• Kiểm định Durbin-Watson (DW): kiểm định tự tương quan bậc 1.\n• Kiểm định Jarque-Bera: kiểm định phân phối chuẩn của sai số.\n• Kiểm định White: kiểm định phương sai sai số thay đổi.\n• Kiểm định Ramsey RESET: kiểm định dạng hàm / bỏ sót biến."
+        },
+        {
+          "id": 35,
+          "chapter": 3,
+          "question": "Cho kết quả ước lượng với 60 hộ gia đình dưới đây. Bằng khoảng tin cậy đối xứng 95%, khi TN giảm 1% thì CT trung bình thay đổi như thế nào? Cho t^(≥30)_(0,01) = 2,326; t^(≥30)_(0,025) = 1,96; t^(≥30)_(0,05) = 1,645; t^(≥30)_(0,1) = 1,282.",
+          "richHtml": "<div class=\"q-formula-box\">lnCTᵢ = 2,39 + 5,21lnTNᵢ + 7,99lnGDᵢ\nSe     (0,85)   (2,46)    (2,66)</div>",
+          "options": {
+            "A": "CT trung bình giảm trong khoảng (0,388 ; 10,032) %",
+            "B": "CT trung bình tăng trong khoảng (0,388 ; 10,032) đơn vị",
+            "C": "CT trung bình giảm trong khoảng (0,388 ; 10,032) đơn vị",
+            "D": "CT trung bình tăng trong khoảng (0,388 ; 10,032) %"
+          },
+          "answer": "A",
+          "explanation": "Đây là mô hình Log-Log nên hệ số β₂ của lnTN là hệ số co giãn (% thay đổi của CT khi TN thay đổi 1%).\nKhoảng tin cậy đối xứng 95% (α = 5% ⇒ α/2 = 0,025; n − k = 57 ≥ 30 ⇒ t^(≥30)_(0,025) = 1,96) cho β₂:\n• Cận dưới: 5,21 − 1,96 × 2,46 = 5,21 − 4,8216 = 0,3884 ≈ 0,388\n• Cận trên: 5,21 + 1,96 × 2,46 = 5,21 + 4,8216 = 10,0316 ≈ 10,032\nVì β₂ > 0 (quan hệ thuận chiều), khi TN giảm 1% thì CT trung bình giảm trong khoảng (0,388 ; 10,032) %."
+        },
+        {
+          "id": 36,
+          "chapter": 4,
+          "question": "Cho mô hình kinh tế lượng dưới đây. Nhận định nào sau đây là thích hợp nhất về trung bình của Y khi X₃ tăng 1% (các yếu tố khác không đổi)?",
+          "richHtml": "<div class=\"q-formula-box\">lnY = β₁ + β₂lnX₂ + β₃lnX₃ + u   (với βⱼ > 0, j = 1, 2, 3)</div>",
+          "options": {
+            "A": "Giảm |β₃| %",
+            "B": "Tăng β₃ %",
+            "C": "Giảm |β₃| đơn vị",
+            "D": "Tăng β₃ đơn vị"
+          },
+          "answer": "B",
+          "explanation": "Trong mô hình Log-Log, hệ số β₃ là hệ số co giãn riêng của Y theo X₃. Do β₃ > 0 nên khi X₃ tăng 1% (các yếu tố khác không đổi), giá trị trung bình của Y tăng β₃ %."
+        },
+        {
+          "id": 37,
+          "chapter": 1,
+          "question": "Trình tự nào sau đây là đúng với phương pháp luận của kinh tế lượng?",
+          "options": {
+            "A": "Thiết lập mô hình – Nêu các giả thuyết về mối quan hệ",
+            "B": "Ước lượng tham số – Thu thập số liệu",
+            "C": "Thu thập số liệu – Thiết lập mô hình",
+            "D": "Thiết lập mô hình – Thu thập số liệu"
+          },
+          "answer": "D",
+          "explanation": "Trình tự chuẩn của phương pháp luận kinh tế lượng gồm: (1) Nêu lý thuyết/giả thuyết về mối quan hệ kinh tế → (2) Thiết lập mô hình toán học và mô hình kinh tế lượng → (3) Thu thập số liệu → (4) Ước lượng tham số mô hình → (5) Kiểm định giả thuyết → (6) Dự báo và phân tích chính sách. Vì vậy “Thiết lập mô hình – Thu thập số liệu” là trình tự đúng."
+        },
+        {
+          "id": 38,
+          "chapter": 4,
+          "question": "Cho mô hình sau, với CPPH là chi phí phát hành cổ phiếu doanh nghiệp, SPH là số cổ phiếu sẽ phát hành của doanh nghiệp; DIV = 1 nếu doanh nghiệp thực hiện chính sách cổ tức tiền mặt và DIV = 0 nếu ngược lại. Hệ số của biến DIV·SPH được kiểm định là có ý nghĩa thống kê. Điều đó cho biết thông tin nào sau đây đã được kiểm chứng là hợp lý nhất?",
+          "richHtml": "<div class=\"q-formula-box\">CPPH = β₁ + β₂SPH + β₃DIV·SPH + u</div>",
+          "options": {
+            "A": "Có sự khác biệt về chi phí phát hành cổ phiếu của doanh nghiệp thực hiện chính sách cổ tức tiền mặt với các doanh nghiệp còn lại",
+            "B": "Việc doanh nghiệp chi trả cổ tức tiền mặt đã làm thay đổi chi phí phát hành cổ phiếu của doanh nghiệp",
+            "C": "Doanh nghiệp chi trả cổ tức tiền mặt có sự khác biệt với các doanh nghiệp còn lại về ảnh hưởng của Số cổ phiếu phát hành đến Chi phí phát hành cổ phiếu",
+            "D": "Số cổ phiếu phát hành ảnh hưởng đến chi phí phát hành cổ phiếu của doanh nghiệp"
+          },
+          "answer": "C",
+          "explanation": "DIV·SPH là biến giả tương tác làm thay đổi hệ số góc của biến SPH:\n• Với doanh nghiệp không chi trả cổ tức tiền mặt (DIV = 0): tác động của SPH đến CPPH là β₂.\n• Với doanh nghiệp chi trả cổ tức tiền mặt (DIV = 1): tác động của SPH đến CPPH là β₂ + β₃.\nKhi β₃ có ý nghĩa thống kê (β₃ ≠ 0), điều đó chứng tỏ có sự khác biệt giữa hai nhóm doanh nghiệp về ảnh hưởng của Số cổ phiếu phát hành (SPH) lên Chi phí phát hành cổ phiếu (CPPH)."
+        },
+        {
+          "id": 39,
+          "chapter": 6,
+          "question": "Kết quả ước lượng mô hình với 40 quan sát như dưới đây. Với mức ý nghĩa 5%, kết luận nào về hiện tượng tự tương quan bậc 1 của mô hình là phù hợp nhất? (Biết n = 40, k' = 2: d_L = 1,391, d_U = 1,600; k' = 3: d_L = 1,338, d_U = 1,659).",
+          "richHtml": "<div class=\"q-formula-box\">Yₜ = 0,15 + 1,27Xₜ + 2,17Zₜ + 1,2Wₜ + eₜ   (n = 40; DW = 3,6)</div>",
+          "options": {
+            "A": "Không kết luận được về tự tương quan bậc 1",
+            "B": "Mô hình có tự tương quan bậc 1 âm",
+            "C": "Mô hình không có tự tương quan bậc 1",
+            "D": "Mô hình có tự tương quan bậc 1 dương"
+          },
+          "answer": "B",
+          "explanation": "Mô hình có k = 4 tham số ⇒ số biến giải thích k' = k − 1 = 3 (gồm X, Z, W). Tra bảng với n = 40, k' = 3 ta có d_L = 1,338 và d_U = 1,659.\nTính các mốc miền kiểm định Durbin-Watson:\n• 4 − d_U = 4 − 1,659 = 2,341\n• 4 − d_L = 4 − 1,338 = 2,662\nDo 4 − d_L = 2,662 < DW = 3,6 ≤ 4 nên DW rơi vào vùng có tự tương quan bậc 1 âm.\n(Lưu ý: Bản đề PDF gốc bị thiếu phương án D; phương án D “Mô hình có tự tương quan bậc 1 dương” được bổ sung cho đầy đủ 4 lựa chọn chuẩn của kiểm định DW.)"
+        },
+        {
+          "id": 40,
+          "chapter": 3,
+          "question": "Công thức phương sai của tổng hai hệ số ước lượng Var(β̂₂ + β̂₃) bằng:",
+          "options": {
+            "A": "Var(β̂₂) + Var(β̂₃) + 2·Cov(β̂₂, β̂₃)",
+            "B": "Var(β̂₂) + Var(β̂₃) − 2·Cov(β̂₂, β̂₃)",
+            "C": "Var(β̂₂) + Var(β̂₃)",
+            "D": "Var(β̂₂) + Var(β̂₃) + Cov(β̂₂, β̂₃)"
+          },
+          "answer": "A",
+          "explanation": "Theo tính chất phương sai của tổng hai biến ngẫu nhiên:\nVar(β̂₂ + β̂₃) = Var(β̂₂) + Var(β̂₃) + 2·Cov(β̂₂, β̂₃) = [Se(β̂₂)]² + [Se(β̂₃)]² + 2·Cov(β̂₂, β̂₃).\n(Lưu ý: Bản đề PDF gốc bị lỗi đánh máy dư dấu bình phương trên Var thành var(b2^)^2; đã được chuẩn hóa lại đúng công thức toán học theo ghi chú “Var chính là Se²” trong đáp án.)"
+        },
+        {
+          "id": 41,
+          "chapter": 4,
+          "question": "Quy luật cận biên giảm dần có dạng:",
+          "options": {
+            "A": "Y = β₁ + β₂X + β₃X² với β₂ > 0, β₃ < 0",
+            "B": "Y = β₁ + β₂X + β₃X² với β₂ < 0, β₃ > 0",
+            "C": "Y = β₁ + β₂X + β₃X² với β₂ > 0, β₃ > 0",
+            "D": "Y = β₁ + β₂X + β₃X² với β₂ < 0, β₃ < 0"
+          },
+          "answer": "A",
+          "explanation": "Xét hàm bậc hai Y = β₁ + β₂X + β₃X²:\n• Tác động cận biên: dY/dX = β₂ + 2β₃X.\n• Tốc độ thay đổi của cận biên: d²Y/dX² = 2β₃.\nĐể quy luật cận biên dương ban đầu và giảm dần khi X tăng (parabol úp xuống), cần β₂ > 0 và β₃ < 0."
+        },
+        {
+          "id": 42,
+          "chapter": 3,
+          "question": "Khi nào không dùng kiểm định T?",
+          "options": {
+            "A": "Kiểm định β₂ + β₃ = 0",
+            "B": "Kiểm định β₂ − β₃ = 0",
+            "C": "Kiểm định β₂ = β₃ = 0",
+            "D": "Kiểm định β₂ + β₃ = 1"
+          },
+          "answer": "C",
+          "explanation": "Kiểm định T chỉ áp dụng cho 1 ràng buộc tuyến tính đơn (1 dấu =, > hoặc < như A, B, D). Giả thuyết β₂ = β₃ = 0 gồm đồng thời 2 ràng buộc (β₂ = 0 và β₃ = 0) nên không thể dùng kiểm định T mà bắt buộc phải dùng kiểm định F."
+        },
+        {
+          "id": 43,
+          "chapter": 3,
+          "question": "Khi nào không dùng kiểm định F?",
+          "options": {
+            "A": "Kiểm định β₂ + β₃ = 0",
+            "B": "Kiểm định β₂ − β₃ = 0",
+            "C": "Kiểm định β₂ = β₃ = 0",
+            "D": "Kiểm định β₂ + β₃ > 0"
+          },
+          "answer": "D",
+          "explanation": "Kiểm định F chỉ kiểm định các giả thuyết dạng đẳng thức (= so với ≠), không thể kiểm định giả thuyết bất đẳng thức một phía (> hoặc <). Để kiểm định β₂ + β₃ > 0 phải dùng kiểm định T một phía."
+        },
+        {
+          "id": 44,
+          "chapter": 4,
+          "question": "Độ co giãn của X tác động đến Y không thay đổi khi X thay đổi là mô hình nào?",
+          "options": {
+            "A": "lin-log",
+            "B": "log-lin",
+            "C": "log-log",
+            "D": "lin-lin"
+          },
+          "answer": "C",
+          "explanation": "Trong mô hình log-log: lnY = β₁ + β₂lnX + u, hệ số co giãn của Y theo X là E = (dY/dX)·(X/Y) = d(lnY)/d(lnX) = β₂ — là hằng số không thay đổi khi X thay đổi."
+        }
+      ]
+    };
+
+    const DEFAULT_EXAM_KTL_5 = {
+      "id": "default-ktl-05",
+      "isDefault": true,
+      "subjectId": "ktl",
+      "title": "ĐỀ AEP K63 – ĐỀ SỐ 5 (29.12.2022)",
+      "subject": "Kinh tế lượng",
+      "examCode": "05",
+      "durationMinutes": 60,
+      "note": "Không được sử dụng tài liệu",
+      "questions": [
+        {
+          "id": 1,
+          "chapter": 1,
+          "question": "Theo trình tự phương pháp luận của kinh tế lượng, đâu là bước cần thực hiện cuối cùng so với các bước còn lại?",
+          "options": {
+            "A": "Thiết lập mô hình",
+            "B": "Ước lượng tham số",
+            "C": "Thu thập số liệu",
+            "D": "Nêu các giả thuyết về mối quan hệ"
+          },
+          "answer": "B",
+          "explanation": "Trình tự chuẩn của phương pháp luận kinh tế lượng gồm: (1) Nêu lý thuyết / các giả thuyết về mối quan hệ (D) → (2) Thiết lập mô hình toán học và mô hình kinh tế lượng (A) → (3) Thu thập số liệu (C) → (4) Ước lượng các tham số của mô hình (B) → (5) Kiểm định giả thuyết → (6) Dự báo và phân tích chính sách. Do đó, trong 4 bước đã cho, bước cần thực hiện cuối cùng là B."
+        },
+        {
+          "id": 2,
+          "chapter": 5,
+          "question": "Cho ma trận hệ số tương quan giữa các biến như bảng dưới đây. Với thông tin trên, trong các mô hình sau đây, mô hình nào có khả năng có đa cộng tuyến cao nhất?",
+          "richHtml": "<table class=\"q-rich-table\"><thead><tr><th></th><th>X</th><th>Z</th><th>W</th><th>T</th></tr></thead><tbody><tr><td><strong>X</strong></td><td>1</td><td></td><td></td><td></td></tr><tr><td><strong>Z</strong></td><td>0,53</td><td>1</td><td></td><td></td></tr><tr><td><strong>W</strong></td><td>−0,36</td><td>0,87</td><td>1</td><td></td></tr><tr><td><strong>T</strong></td><td>0,93</td><td>−0,18</td><td>0,73</td><td>1</td></tr></tbody></table>",
+          "options": {
+            "A": "Mô hình hồi qui Y theo W và T",
+            "B": "Mô hình hồi qui Y theo X và Z",
+            "C": "Mô hình hồi qui Y theo X và T",
+            "D": "Mô hình hồi qui Y theo Z và T"
+          },
+          "answer": "C",
+          "explanation": "Đa cộng tuyến xảy ra khi các biến độc lập trong mô hình có tương quan tuyến tính chặt với nhau (trị tuyệt đối hệ số tương quan cặp |r| càng gần 1 thì khả năng đa cộng tuyến càng cao). So sánh 4 cặp biến độc lập: |r(W, T)| = 0,73; |r(X, Z)| = 0,53; |r(X, T)| = 0,93; |r(Z, T)| = 0,18. Giá trị lớn nhất là |r(X, T)| = 0,93 nên mô hình hồi qui Y theo X và T có khả năng có đa cộng tuyến cao nhất."
+        },
+        {
+          "id": 3,
+          "chapter": 3,
+          "question": "Cho kết quả ước lượng với 60 quan sát (bên dưới). Ước lượng thay đổi của Y trung bình khi X₃ tăng 1 đơn vị bằng khoảng tin cậy đối xứng 90%, thì kết quả là: (Cho: t^(≥30)_(0,01) = 2,326; t^(≥30)_(0,025) = 1,96; t^(≥30)_(0,05) = 1,645; t^(≥30)_(0,1) = 1,282)",
+          "richHtml": "<div class=\"q-formula-box\"><div>Yᵢ = 32,94 − 2,31X₂ᵢ − 4,56X₃ᵢ + eᵢ</div><div style=\"font-size:0.9em;opacity:0.85;margin-top:4px;\">Se &nbsp;&nbsp; (12,6) &nbsp;&nbsp;&nbsp; (0,42) &nbsp;&nbsp;&nbsp;&nbsp; (1,23)</div></div>",
+          "options": {
+            "A": "Y trung bình giảm trong khoảng (2,537 ; 6,583)",
+            "B": "Y trung bình giảm trong khoảng (1,619 ; 3,001)",
+            "C": "Y trung bình giảm trong khoảng (1,487 ; 3,133)",
+            "D": "Y trung bình giảm trong khoảng (2,149 ; 6,971)"
+          },
+          "answer": "A",
+          "explanation": "Khi X₃ tăng 1 đơn vị (các yếu tố khác không đổi), thay đổi của Y trung bình là β₃, với ước lượng điểm β̂₃ = −4,56 và Se(β̂₃) = 1,23. Với n = 60, k = 3 ⇒ bậc tự do n − k = 57 ≥ 30. Khoảng tin cậy đối xứng 90% ⇒ α = 0,10 ⇒ α/2 = 0,05, dùng giá trị tới hạn t^(≥30)_(0,05) = 1,645. Khoảng tin cậy đối xứng cho β₃ là: β̂₃ ± t^(≥30)_(0,05)·Se(β̂₃) = −4,56 ± 1,645 × 1,23 = −4,56 ± 2,02335 ⇒ (−6,583 ; −2,537). Vì cả hai cận đều âm nên Y trung bình giảm trong khoảng (2,537 ; 6,583)."
+        },
+        {
+          "id": 4,
+          "chapter": 2,
+          "question": "Hệ số xác định của hàm hồi quy mẫu không sử dụng để làm gì?",
+          "options": {
+            "A": "Kiểm định sự phù hợp của hàm hồi quy",
+            "B": "Xác định số phần trăm thay đổi của biến phụ thuộc được giải thích bởi các biến độc lập trong mô hình",
+            "C": "Đánh giá độ chính xác của các ước lượng hệ số",
+            "D": "Đánh giá độ phù hợp của mô hình với số liệu mẫu"
+          },
+          "answer": "C",
+          "explanation": "Hệ số xác định R² được dùng để: đánh giá độ phù hợp của mô hình với số liệu mẫu (D), đo lường tỷ lệ phần trăm biến thiên của biến phụ thuộc được giải thích bởi các biến độc lập (B), và tính thống kê F_qs = [R²/(k − 1)] / [(1 − R²)/(n − k)] để kiểm định sự phù hợp của hàm hồi quy (A). Độ chính xác của các ước lượng hệ số được đánh giá thông qua sai số chuẩn Se(β̂ⱼ), không dùng R². Do đó chọn C."
+        },
+        {
+          "id": 5,
+          "chapter": 5,
+          "question": "Với mức ý nghĩa 5%, cho biết kết luận nào phù hợp nhất về ước lượng OLS của các hệ số một mô hình hồi qui dựa trên các kết quả kiểm định như sau:",
+          "richHtml": "<table class=\"q-rich-table\"><thead><tr><th>Test</th><th>Probability</th></tr></thead><tbody><tr><td>Ramsey RESET</td><td>0.043</td></tr><tr><td>White Test</td><td>0.025</td></tr><tr><td>BG Test</td><td>0.982</td></tr><tr><td>Jarque-Bera Test</td><td>0.002</td></tr></tbody></table>",
+          "options": {
+            "A": "Ước lượng là chệch",
+            "B": "Ước lượng không chệch, tốt nhất",
+            "C": "Ước lượng không chệch, không tốt nhất",
+            "D": "Không ước lượng được các hệ số"
+          },
+          "answer": "A",
+          "explanation": "Với mức ý nghĩa α = 5% = 0,05: kiểm định Ramsey RESET có Prob = 0,043 < 0,05 ⇒ bác bỏ H₀ (dạng hàm đúng) ⇒ mô hình có khuyết tật dạng hàm sai / bỏ sót biến quan trọng. Khi dạng hàm sai, ước lượng OLS không còn thỏa mãn giả thiết E(u | X) = 0 nên ước lượng bị chệch (và không vững). (Ngoài ra White = 0,025 < 0,05 cho thấy có phương sai sai số thay đổi và Jarque-Bera = 0,002 < 0,05 cho thấy sai số không chuẩn, nhưng sai dạng hàm làm ước lượng bị chệch nên A là kết luận phù hợp nhất)."
+        },
+        {
+          "id": 6,
+          "chapter": 3,
+          "question": "Cho mô hình kinh tế lượng dưới đây. Nhận định nào sau đây là thích hợp nhất về trung bình của Y khi X₃ tăng 1 đơn vị (các yếu tố khác không đổi)?",
+          "richHtml": "<div class=\"q-formula-box\">Y = β₁ + β₂X₂ + β₃X₃ + u; &nbsp; với βⱼ &gt; 0 (j = 1, 2, 3)</div>",
+          "options": {
+            "A": "Tăng (β₁ + β₃) đơn vị",
+            "B": "Tăng β₃ đơn vị",
+            "C": "Tăng β₂ đơn vị",
+            "D": "(Phương án D bị khuyết trong bản đề gốc)"
+          },
+          "answer": "B",
+          "explanation": "Hàm hồi quy tổng thể là E(Y | X₂, X₃) = β₁ + β₂X₂ + β₃X₃. Đạo hàm riêng theo X₃ là ∂E(Y)/∂X₃ = β₃ > 0. Do đó, khi X₃ tăng 1 đơn vị và các yếu tố khác không đổi, giá trị trung bình của Y tăng β₃ đơn vị. (Lưu ý: cả bản đề gốc và bản đáp án gốc chỉ ghi 3 phương án A, B, C do ảnh đề gốc bị cắt phần cuối câu 6)."
+        },
+        {
+          "id": 7,
+          "chapter": 2,
+          "question": "Trong mô hình hồi quy mẫu Yᵢ = β̂₁ + β̂₂Xᵢ + eᵢ, hệ số β̂₁ gọi là:",
+          "options": {
+            "A": "Ước lượng hệ số góc",
+            "B": "Hệ số góc",
+            "C": "Ước lượng hệ số chặn",
+            "D": "Hệ số chặn"
+          },
+          "answer": "C",
+          "explanation": "Trong mô hình hồi quy tổng thể Yᵢ = β₁ + β₂Xᵢ + uᵢ, β₁ là hệ số chặn và β₂ là hệ số góc. Khi ước lượng từ số liệu mẫu Yᵢ = β̂₁ + β̂₂Xᵢ + eᵢ, β̂₁ có dấu mũ biểu thị là ước lượng (mẫu) của hệ số chặn tổng thể β₁, nên được gọi là ước lượng hệ số chặn."
+        },
+        {
+          "id": 8,
+          "chapter": 4,
+          "question": "Cho kết quả ước lượng sau đây với LN: tỷ suất lợi nhuận doanh nghiệp hàng năm (%), HV: trình độ học vấn của giám đốc doanh nghiệp (năm học), LHSH: loại hình sở hữu, nhận giá trị 1 nếu doanh nghiệp thuộc sở hữu nhà nước, 0 nếu doanh nghiệp không thuộc sở hữu nhà nước (n = 200). Với mức ý nghĩa 10%, bằng các kiểm định T, kết luận nào dưới đây phù hợp nhất?",
+          "richHtml": "<div class=\"q-table-caption\">Dependent variable: LN (n = 200)</div><table class=\"q-rich-table\"><thead><tr><th>Variable</th><th>Coefficient</th><th>Std. Error</th><th>Prob.</th></tr></thead><tbody><tr><td>C</td><td>2.1371</td><td></td><td>0.0000</td></tr><tr><td>HV</td><td>7.4119</td><td></td><td>0.0000</td></tr><tr><td>HV*LHSH</td><td>−1.6030</td><td></td><td>0.0915</td></tr></tbody></table>",
+          "options": {
+            "A": "Có sự khác nhau giữa tỷ suất lợi nhuận của doanh nghiệp thuộc sở hữu nhà nước và tỷ suất lợi nhuận của doanh nghiệp không thuộc sở hữu nhà nước",
+            "B": "Có sự khác nhau giữa tác động của học vấn lên tỷ suất lợi nhuận của doanh nghiệp thuộc sở hữu nhà nước và tác động của học vấn lên tỷ suất lợi nhuận của doanh nghiệp không thuộc sở hữu nhà nước",
+            "C": "Không có sự khác nhau giữa tác động của học vấn lên tỷ suất lợi nhuận của doanh nghiệp thuộc sở hữu nhà nước và tác động của học vấn lên tỷ suất lợi nhuận của doanh nghiệp không thuộc sở hữu nhà nước",
+            "D": "Không có sự khác nhau giữa tỷ suất lợi nhuận của doanh nghiệp thuộc sở hữu nhà nước và tỷ suất lợi nhuận của doanh nghiệp không thuộc sở hữu nhà nước"
+          },
+          "answer": "B",
+          "explanation": "Mô hình có dạng LN = β₁ + β₂HV + β₃(HV·LHSH) + u. Biến tương tác HV·LHSH đo sự khác biệt về hệ số góc (tức tác động của học vấn HV lên tỷ suất lợi nhuận LN) giữa hai nhóm loại hình sở hữu. Kiểm định cặp giả thuyết {{ H₀: β₃ = 0 || H₁: β₃ ≠ 0 }} ở mức ý nghĩa α = 10% = 0,10: vì Prob.(HV*LHSH) = 0,0915 < 0,10 ⇒ bác bỏ H₀, hệ số β₃ có ý nghĩa thống kê. Vậy có sự khác nhau giữa tác động của học vấn lên tỷ suất lợi nhuận của doanh nghiệp thuộc sở hữu nhà nước và doanh nghiệp không thuộc sở hữu nhà nước."
+        },
+        {
+          "id": 9,
+          "chapter": 5,
+          "question": "Với mức ý nghĩa 5%, cho biết kết luận nào phù hợp với kết quả ước lượng hồi quy phụ sau đây (trong đó eᵢ, Ŷᵢ là phần dư và ước lượng của trung bình biến phụ thuộc thu được khi ước lượng mô hình gốc Y = β₁ + β₂X + u):",
+          "richHtml": "<div class=\"q-formula-box\"><div>eᵢ² = 0,02 + 1,32Ŷᵢ² + vᵢ</div><div style=\"font-size:0.9em;opacity:0.85;margin-top:4px;\">Prob. &nbsp; [0,00] &nbsp;&nbsp; [0,21]</div></div>",
+          "options": {
+            "A": "Mô hình gốc có phương sai sai số không đổi",
+            "B": "Mô hình gốc có dạng hàm đúng",
+            "C": "Mô hình gốc có dạng hàm sai",
+            "D": "Mô hình gốc có phương sai sai số thay đổi"
+          },
+          "answer": "A",
+          "explanation": "Hồi quy phụ eᵢ² theo Ŷᵢ² dùng để kiểm định phương sai sai số thay đổi của mô hình gốc với cặp giả thuyết {{ H₀: α₂ = 0 (phương sai sai số không đổi) || H₁: α₂ ≠ 0 (phương sai sai số thay đổi) }}. Với mức ý nghĩa 5%, Prob. của biến Ŷᵢ² là 0,21 > 0,05 ⇒ chưa có cơ sở bác bỏ H₀. Do đó kết luận mô hình gốc có phương sai sai số không đổi."
+        },
+        {
+          "id": 10,
+          "chapter": 3,
+          "question": "Với số liệu GDP Việt Nam từ quí 1/1990 đến quí 4/2019, t là biến xu thế nhận giá trị từ 1, ta có kết quả ước lượng dưới đây. Thực hiện kiểm định có ràng buộc được kết quả sau: Null hypothesis: c(2) = 0.02; Probability: 0.0678. Với mức ý nghĩa 5%, theo kiểm định này, kết luận nào không phù hợp?",
+          "richHtml": "<div class=\"q-formula-box\">lnGDPₜ = 291,03 + 0,02t + eₜ</div>",
+          "options": {
+            "A": "Cứ sau 2 quý, GDP có xu thế tăng 4%",
+            "B": "Cứ sau 1 năm, GDP có xu thế tăng 8%",
+            "C": "Cứ sau 1 quý, GDP có xu thế tăng 0,02%",
+            "D": "Cứ sau 1 quý, GDP có xu thế tăng 2%"
+          },
+          "answer": "C",
+          "explanation": "Kiểm định {{ H₀: β₂ = 0,02 || H₁: β₂ ≠ 0,02 }} có Prob. = 0,0678 > 0,05 ⇒ chưa bác bỏ H₀ (chấp nhận β₂ = 0,02). Vì đây là mô hình log-lin (lnGDPₜ theo t), khi t tăng 1 đơn vị (1 quý) thì GDP tăng xấp xỉ 100·β₂% = 100 × 0,02% = 2%/quý. Từ đó suy ra sau 2 quý GDP tăng khoảng 4% (A đúng) và sau 1 năm (4 quý) GDP tăng khoảng 8% (B đúng), sau 1 quý tăng 2% (D đúng). Phát biểu C nói tăng 0,02% là sai vì chưa nhân với 100%."
+        },
+        {
+          "id": 11,
+          "chapter": 4,
+          "question": "Cho mô hình dưới đây, với CPPH là Chi phí phát hành cổ phiếu doanh nghiệp; SPH là số cổ phiếu sẽ phát hành của doanh nghiệp; DIV = 1 nếu doanh nghiệp thực hiện chính sách cổ tức tiền mặt và = 0 nếu ngược lại. Hệ số của biến DIV*SPH được kiểm định là có ý nghĩa thống kê. Điều đó cho biết thông tin nào sau đây đã được kiểm chứng là hợp lý nhất?",
+          "richHtml": "<div class=\"q-formula-box\">CPPH = β₁ + β₂SPH + β₃DIV·SPH + u</div>",
+          "options": {
+            "A": "Doanh nghiệp chi trả cổ tức tiền mặt có sự khác biệt với các doanh nghiệp còn lại về ảnh hưởng của Số cổ phiếu phát hành đến Chi phí phát hành cổ phiếu",
+            "B": "Có sự khác biệt về Chi phí phát hành cổ phiếu của doanh nghiệp thực hiện chính sách cổ tức tiền mặt với các doanh nghiệp còn lại.",
+            "C": "Việc doanh nghiệp chi trả cổ tức tiền mặt đã làm thay đổi chi phí phát hành cổ phiếu của doanh nghiệp",
+            "D": "Số cổ phiếu phát hành ảnh hưởng đến chi phí phát hành cổ phiếu của doanh nghiệp"
+          },
+          "answer": "A",
+          "explanation": "Biến tương tác DIV·SPH đo chênh lệch hệ số góc β₃ giữa hai nhóm: khi DIV = 0 độ dốc theo SPH là β₂, còn khi DIV = 1 độ dốc theo SPH là β₂ + β₃. Hệ số β₃ có ý nghĩa thống kê chứng tỏ ảnh hưởng (tác động biên) của Số cổ phiếu phát hành (SPH) đến Chi phí phát hành cổ phiếu (CPPH) có sự khác biệt giữa doanh nghiệp chi trả cổ tức tiền mặt và các doanh nghiệp còn lại."
+        },
+        {
+          "id": 12,
+          "chapter": 4,
+          "question": "Với yêu cầu phân tích sự khác biệt về Mức độ rủi ro của Doanh nghiệp các ngành: Chế biến thực phẩm; Du lịch; Xây dựng; Vật liệu xây dựng; Hóa chất; Công nghệ thông tin; Các ngành còn lại — thì cần đặt tối thiểu bao nhiêu biến giả để phân biệt được tất cả các ngành?",
+          "options": {
+            "A": "6",
+            "B": "5",
+            "C": "4",
+            "D": "7"
+          },
+          "answer": "A",
+          "explanation": "Tổng số nhóm ngành (phạm trù) cần phân biệt là m = 7 (gồm 6 ngành cụ thể và nhóm \"Các ngành còn lại\"). Trong mô hình hồi quy có hệ số chặn, để phân biệt m phạm trù và tránh bẫy biến giả (đa cộng tuyến hoàn hảo), số biến giả tối thiểu cần đặt là m − 1 = 7 − 1 = 6."
+        },
+        {
+          "id": 13,
+          "chapter": 5,
+          "question": "Sau khi ước lượng hai mô hình (1) và (2), thực hiện các kiểm định và được kết quả dưới đây. Với mức ý nghĩa 5%, với thông tin từ các kiểm định, kết luận nào về hai mô hình là phù hợp nhất? (giả sử các giả thiết khác được thỏa mãn)",
+          "richHtml": "<table class=\"q-rich-table\"><thead><tr><th>Mô hình</th><th>(1) Dạng tuyến tính</th><th>(2) Dạng bậc hai</th></tr></thead><tbody><tr><td>Ramsey RESET</td><td>Probability 0.004</td><td>Probability 0.224</td></tr><tr><td>BG Test</td><td>Probability 0.352</td><td>Probability 0.006</td></tr></tbody></table>",
+          "options": {
+            "A": "Ước lượng từ hai mô hình đều không chệch, không tốt nhất",
+            "B": "Ước lượng từ hai mô hình đều chệch",
+            "C": "Ước lượng từ mô hình (1) không chệch, tốt nhất; từ mô hình (2) chệch",
+            "D": "Ước lượng từ mô hình (1) chệch; từ mô hình (2) không chệch, không tốt nhất"
+          },
+          "answer": "D",
+          "explanation": "Với mức ý nghĩa α = 5% = 0,05:\n- Mô hình (1): Ramsey RESET có Prob = 0,004 < 0,05 ⇒ dạng hàm sai ⇒ ước lượng OLS bị chệch.\n- Mô hình (2): Ramsey RESET có Prob = 0,224 > 0,05 ⇒ dạng hàm đúng ⇒ ước lượng OLS không chệch; nhưng BG Test có Prob = 0,006 < 0,05 ⇒ có hiện tượng tự tương quan ⇒ ước lượng OLS không còn hiệu quả (không tốt nhất).\nDo đó chọn D. (Lưu ý: bản gõ đề gốc bị đánh máy thiếu từ \"không\" trước \"tốt nhất\" ở phương án D; theo lý thuyết và bản đáp án chi tiết, mô hình (2) không chệch nhưng không tốt nhất)."
+        },
+        {
+          "id": 14,
+          "chapter": 5,
+          "question": "Để đánh giá về hiện tượng sai số ngẫu nhiên không phân phối Chuẩn, kiểm định nào được sử dụng?",
+          "options": {
+            "A": "Kiểm định Jarque-Bera",
+            "B": "Kiểm định Breusch-Godfrey (BG) Serial Correlation",
+            "C": "Kiểm định Ramsey RESET",
+            "D": "Kiểm định White Heteroscedasticity"
+          },
+          "answer": "A",
+          "explanation": "Kiểm định Jarque-Bera (JB) dùng để kiểm định giả thiết sai số ngẫu nhiên có phân phối chuẩn (dựa trên độ bất đối xứng Skewness và độ nhọn Kurtosis). Trong khi đó: BG kiểm định tự tương quan, Ramsey RESET kiểm định dạng hàm sai/thiếu biến, và White kiểm định phương sai sai số thay đổi."
+        },
+        {
+          "id": 15,
+          "chapter": 1,
+          "question": "Xét ba biến vào năm 2019 của các quốc gia: Tốc độ tăng trưởng GDP; Tổng đầu tư vào ngành công nghiệp; Tổng đầu tư vào ngành nông nghiệp. Nếu xây dựng mô hình kinh tế lượng một biến phụ thuộc vào các biến còn lại thì biến nào là biến phụ thuộc thích hợp nhất?",
+          "options": {
+            "A": "Tổng đầu tư vào ngành công nghiệp",
+            "B": "Tốc độ tăng trưởng GDP",
+            "C": "Cả 3 biến thích hợp như nhau",
+            "D": "Tổng đầu tư vào ngành nông nghiệp"
+          },
+          "answer": "B",
+          "explanation": "Theo lý thuyết kinh tế học, đầu tư vào các ngành sản xuất (như công nghiệp và nông nghiệp) là các nhân tố đầu vào thúc đẩy tăng trưởng kinh tế. Vì vậy, Tốc độ tăng trưởng GDP là biến kết quả (biến phụ thuộc) thích hợp nhất khi giải thích theo tổng đầu tư vào công nghiệp và nông nghiệp."
+        },
+        {
+          "id": 16,
+          "chapter": 3,
+          "question": "Khi kiểm định về sự phù hợp của hàm hồi qui, khi nào thì kết luận hàm hồi qui là không phù hợp:",
+          "options": {
+            "A": "F_qs > f^(k,n−k)_(α)",
+            "B": "F_qs > f^(k−1,n−k)_(α)",
+            "C": "F_qs < f^(k−1,n−k)_(α)",
+            "D": "F_qs < f^(k−1,n−k)_(α/2)"
+          },
+          "answer": "C",
+          "explanation": "Kiểm định F về sự phù hợp của hàm hồi quy có cặp giả thuyết {{ H₀: R² = 0 (hàm hồi quy không phù hợp) || H₁: R² > 0 (hàm hồi quy phù hợp) }}. Đây là kiểm định một phía bên phải với bậc tự do (k − 1, n − k) ở mức ý nghĩa α. Ta bác bỏ H₀ khi F_qs > f^(k−1,n−k)_(α), và chưa có cơ sở bác bỏ H₀ (kết luận hàm hồi quy không phù hợp) khi F_qs < f^(k−1,n−k)_(α)."
+        },
+        {
+          "id": 17,
+          "chapter": 5,
+          "question": "Sau khi ước lượng mô hình, thực hiện kiểm định hiện tượng phương sai sai số thay đổi, được kết quả sau: F-statistic 2.9241, Probability 0.0207. Với mức ý nghĩa 5%, kết luận nào phù hợp nhất về mô hình?",
+          "options": {
+            "A": "Chưa bác bỏ H₀, suy ra mô hình có phương sai sai số thay đổi",
+            "B": "Bác bỏ H₀, suy ra mô hình có phương sai sai số thay đổi",
+            "C": "Chưa bác bỏ H₀, suy ra mô hình có phương sai sai số không đổi",
+            "D": "Bác bỏ H₀, suy ra mô hình có phương sai sai số không đổi"
+          },
+          "answer": "B",
+          "explanation": "Cặp giả thuyết kiểm định phương sai sai số thay đổi là {{ H₀: Phương sai sai số không đổi || H₁: Phương sai sai số thay đổi }}. Vì Prob. = 0,0207 < α = 0,05 ⇒ bác bỏ H₀, suy ra mô hình có phương sai sai số thay đổi."
+        },
+        {
+          "id": 18,
+          "chapter": 3,
+          "question": "Cho kết quả ước lượng với 60 doanh nghiệp, trong đó Q là sản lượng, K là vốn, L là lao động (bên dưới). Biết hiệp phương sai các hệ số góc ước lượng xấp xỉ bằng 0. Với mức ý nghĩa 10%, kiểm định giả thuyết vốn tăng 1% và lao động giảm 1% thì sản lượng thay đổi, kết luận nào là đúng?",
+          "richHtml": "<div class=\"q-formula-box\"><div>lnQᵢ = −0,82 + 0,82lnKᵢ + 0,56lnLᵢ + eᵢ</div><div style=\"font-size:0.9em;opacity:0.85;margin-top:4px;\">Se &nbsp;&nbsp; (0,54) &nbsp;&nbsp;&nbsp;&nbsp; (0,28) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (0,11)</div></div>",
+          "options": {
+            "A": "Chưa có cơ sở bác bỏ H₀; sản lượng thay đổi",
+            "B": "Bác bỏ H₀; sản lượng thay đổi",
+            "C": "Chưa có cơ sở bác bỏ H₀; sản lượng không thay đổi",
+            "D": "Bác bỏ H₀; sản lượng không thay đổi"
+          },
+          "answer": "C",
+          "explanation": "Trong mô hình log-log, khi vốn K tăng 1% và lao động L giảm 1%, sản lượng Q trung bình thay đổi (β₂ − β₃)%. Cặp giả thuyết kiểm định: {{ H₀: β₂ − β₃ = 0 (sản lượng không thay đổi) || H₁: β₂ − β₃ ≠ 0 (sản lượng thay đổi) }}.\nDo Cov(β̂₂; β̂₃) ≈ 0, sai số chuẩn là: Se(β̂₂ − β̂₃) = √[ (Se(β̂₂))² + (Se(β̂₃))² − 2·Cov(β̂₂; β̂₃) ] = √[ 0,28² + 0,11² ] = √[ 0,0905 ] ≈ 0,3008.\nThống kê kiểm định: T_qs = (0,82 − 0,56) / 0,3008 ≈ 0,864.\nVới n = 60, k = 3 ⇒ n − k = 57 ≥ 30, mức ý nghĩa α = 10% (hai phía ⇒ α/2 = 0,05), giá trị tới hạn t^(≥30)_(0,05) = 1,645. Vì |T_qs| = 0,864 < 1,645 ⇒ chưa có cơ sở bác bỏ H₀; tức sản lượng không thay đổi."
+        },
+        {
+          "id": 19,
+          "chapter": 3,
+          "question": "Khi ước lượng mô hình hồi qui với 60 quan sát, 2 biến độc lập, có hệ số chặn, thực hiện kiểm định sự phù hợp của hàm hồi qui có kết quả: F_qs = 3,89. Cho f_(0,05)(3, ≥20) = 3,1; f_(0,05)(2, ≥20) = 3,49; f_(0,01)(3, ≥20) = 4,94; f_(0,01)(2, ≥20) = 5,85; f_(0,1)(3, ≥20) = 2,38; f_(0,1)(2, ≥20) = 2,59. Với mức ý nghĩa 1%, kết luận nào là đúng?",
+          "options": {
+            "A": "Bác bỏ H₀, suy ra hàm hồi quy không phù hợp",
+            "B": "Chưa bác bỏ H₀, suy ra hàm hồi quy không phù hợp",
+            "C": "Bác bỏ H₀, suy ra hàm hồi quy phù hợp",
+            "D": "Chưa bác bỏ H₀, suy ra hàm hồi quy phù hợp"
+          },
+          "answer": "B",
+          "explanation": "Mô hình có 2 biến độc lập và có hệ số chặn nên tổng số tham số k = 3, số quan sát n = 60. Bậc tự do kiểm định F là (k − 1, n − k) = (2, 57). Với mức ý nghĩa α = 1% = 0,01, tra bảng giá trị đề bài cho: f_(0,01)(2, ≥20) = 5,85. Cặp giả thuyết {{ H₀: R² = 0 (hàm hồi quy không phù hợp) || H₁: R² > 0 (hàm hồi quy phù hợp) }}. Vì F_qs = 3,89 < 5,85 ⇒ chưa bác bỏ H₀, suy ra hàm hồi quy không phù hợp."
+        },
+        {
+          "id": 20,
+          "chapter": 2,
+          "question": "Sai số chuẩn của hồi qui (S.E of Regression) dùng để đánh giá điều gì?",
+          "options": {
+            "A": "Độ phân tán của biến phụ thuộc quanh giá trị trung bình của nó",
+            "B": "Độ phân tán của biến độc lập quanh giá trị trung bình của nó",
+            "C": "Độ phân tán của sai số ngẫu nhiên",
+            "D": "Độ phân tán của ước lượng hệ số quanh hệ số tổng thể"
+          },
+          "answer": "C",
+          "explanation": "Sai số chuẩn của hồi quy (S.E of Regression) được tính bằng σ̂ = √[ RSS / (n − k) ], là ước lượng của độ lệch chuẩn σ của sai số ngẫu nhiên uᵢ. Do đó nó dùng để đánh giá độ phân tán của sai số ngẫu nhiên."
+        },
+        {
+          "id": 21,
+          "chapter": 3,
+          "question": "Cho kết quả ước lượng sau đây với QA là Lượng bán hàng hóa A, PA là giá bán hàng hóa A, PB là Giá của hàng hóa B là hàng hóa thay thế cho hàng hóa A. Với mức ý nghĩa 5%, bằng các kiểm định T, kết luận về các biến độc lập nào dưới đây phù hợp nhất?",
+          "richHtml": "<div class=\"q-table-caption\">Dependent variable: QA</div><table class=\"q-rich-table\"><thead><tr><th>Variable</th><th>Coefficient</th><th>Std. Error</th><th>t-Statistic</th><th>Prob.</th></tr></thead><tbody><tr><td>C</td><td>199.14</td><td>1.00</td><td>199.142</td><td>0.0000</td></tr><tr><td>PA</td><td>−3.26</td><td>0.54</td><td>−6.040</td><td>0.0000</td></tr><tr><td>PB</td><td>2.60</td><td>1.92</td><td>1.354</td><td>0.1810</td></tr></tbody></table>",
+          "options": {
+            "A": "Giá hàng hóa A và hàng hóa B đều có tác động tới lượng bán hàng hóa A",
+            "B": "Giá hàng hóa A và hàng hóa B đều không có tác động tới lượng bán hàng hóa A",
+            "C": "Giá hàng hóa B có tác động tới lượng bán hàng hóa A, còn giá hàng hóa A không tác động",
+            "D": "Giá hàng hóa A có tác động tới lượng bán hàng hóa A, còn giá hàng hóa B không tác động"
+          },
+          "answer": "D",
+          "explanation": "Với mức ý nghĩa α = 5% = 0,05, thực hiện kiểm định T cho từng biến độc lập với {{ H₀: βⱼ = 0 (không tác động) || H₁: βⱼ ≠ 0 (có tác động) }}:\n- Biến PA có Prob. = 0,0000 < 0,05 ⇒ bác bỏ H₀ ⇒ Giá hàng hóa A có tác động tới lượng bán hàng hóa A.\n- Biến PB có Prob. = 0,1810 > 0,05 ⇒ chưa bác bỏ H₀ ⇒ Giá hàng hóa B không có tác động tới lượng bán hàng hóa A.\nVậy chọn D."
+        },
+        {
+          "id": 22,
+          "chapter": 3,
+          "question": "Xét mô hình hồi qui: Y = β₁ + β₂X₂ + β₃X₃ + u. Cần kiểm định ý kiến cho rằng “Nếu X₂ và X₃ cùng tăng 1 đơn vị thì trung bình của Y sẽ giảm 2,5 đơn vị”. Cặp giả thuyết nào là phù hợp?",
+          "options": {
+            "A": "{{ H₀: β₂ + β₃ ≤ −2,5 || H₁: β₂ + β₃ > −2,5 }}",
+            "B": "{{ H₀: β₂ + β₃ ≤ 2,5 || H₁: β₂ + β₃ > 2,5 }}",
+            "C": "{{ H₀: β₂ + β₃ ≥ 2,5 || H₁: β₂ + β₃ < 2,5 }}",
+            "D": "{{ H₀: β₂ + β₃ = −2,5 || H₁: β₂ + β₃ ≠ −2,5 }}"
+          },
+          "answer": "D",
+          "explanation": "Khi X₂ tăng 1 đơn vị và X₃ tăng 1 đơn vị, giá trị trung bình của Y thay đổi một lượng bằng ΔE(Y) = β₂·(+1) + β₃·(+1) = β₂ + β₃. Ý kiến cho rằng Y giảm đúng 2,5 đơn vị tương ứng với đẳng thức β₂ + β₃ = −2,5, do đó đây là kiểm định hai phía: {{ H₀: β₂ + β₃ = −2,5 || H₁: β₂ + β₃ ≠ −2,5 }}."
+        },
+        {
+          "id": 23,
+          "chapter": 3,
+          "question": "Cho phương trình hồi qui sau: Y = β₁ + β₂X + β₃Z + u. Thành phần β₂ biểu diễn cho:",
+          "options": {
+            "A": "Tác động của u đến Y",
+            "B": "Tác động của Z đến Y",
+            "C": "Tác động của X đến Y",
+            "D": "Tác động của cả X và Z đến Y"
+          },
+          "answer": "C",
+          "explanation": "Trong mô hình hồi quy bội Y = β₁ + β₂X + β₃Z + u, hệ số góc riêng phần β₂ biểu diễn tác động của biến độc lập X đến giá trị trung bình của biến phụ thuộc Y trong điều kiện biến Z không đổi."
+        },
+        {
+          "id": 24,
+          "chapter": 5,
+          "question": "Cho kết quả ước lượng các mô hình sau đây với cùng bộ số liệu (Prob. là P-value của kiểm định tương ứng). Với mức ý nghĩa 5%, kết luận nào không đúng?",
+          "richHtml": "<table class=\"q-rich-table\"><thead><tr><th>Variable / Test</th><th>Mô hình (1) Coef (Prob.)</th><th>Mô hình (2) Coef (Prob.)</th></tr></thead><tbody><tr><td>C</td><td>2.17 (0.002)</td><td>0.18 (0.033)</td></tr><tr><td>X₂</td><td>1.12 (0.303)</td><td>1.22 (0.020)</td></tr><tr><td>X₃</td><td>−2.10 (0.636)</td><td>1.35 (0.001)</td></tr><tr><td>X₂·X₃</td><td>—</td><td>−0.03 (0.031)</td></tr><tr><td>R²</td><td>0.82</td><td>0.95</td></tr><tr><td>Ramsey RESET</td><td>0.033</td><td>0.032</td></tr><tr><td>White Test</td><td>0.342</td><td>0.238</td></tr><tr><td>BG Test</td><td>0.028</td><td>0.012</td></tr><tr><td>MAPE</td><td>5.12</td><td>3.23</td></tr></tbody></table>",
+          "options": {
+            "A": "Các hệ số góc của mô hình (2) có ý nghĩa thống kê",
+            "B": "Mô hình (2) có nhiều dấu hiệu của hiện tượng đa cộng tuyến cao hơn mô hình (1)",
+            "C": "Mô hình (2) có sai số dự báo nhỏ hơn mô hình (1)",
+            "D": "Mô hình (2) giải thích cho biến phụ thuộc nhiều hơn mô hình (1)"
+          },
+          "answer": "B",
+          "explanation": "Kiểm tra từng nhận định ở mức ý nghĩa 5%:\n- A đúng: các hệ số góc của MH(2) đều có Prob < 0,05 (X₂: 0,020; X₃: 0,001; X₂·X₃: 0,031) ⇒ đều có ý nghĩa thống kê.\n- C đúng: MAPE của MH(2) = 3,23 < 5,12 của MH(1) ⇒ sai số dự báo nhỏ hơn.\n- D đúng: R² của MH(2) = 0,95 > 0,82 của MH(1) ⇒ giải thích biến phụ thuộc nhiều hơn.\n- B KHÔNG đúng: MH(1) có R² khá cao (0,82) nhưng các hệ số góc X₂ (0,303) và X₃ (0,636) đều không có ý nghĩa thống kê — đây là dấu hiệu điển hình của đa cộng tuyến cao ở MH(1), không phải MH(2) (nơi mọi hệ số đều có ý nghĩa thống kê)."
+        },
+        {
+          "id": 25,
+          "chapter": 6,
+          "question": "Nhận xét nào là phù hợp nhất về chuỗi số liệu theo quí, có đồ thị như sau:",
+          "richHtml": "<div class=\"q-chart-box\"><svg viewBox=\"0 0 540 230\" width=\"100%\" height=\"auto\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Đồ thị chuỗi số liệu theo quý\"><style>.ax{stroke:#64748b;stroke-width:1.1}.gl{stroke:#cbd5e1;stroke-width:0.8;stroke-dasharray:2,3}.lb{font-family:system-ui,-apple-system,sans-serif;font-size:10px;fill:#475569}.xlb{font-family:system-ui,-apple-system,sans-serif;font-size:8.5px;fill:#475569}.ln{fill:none;stroke:#1e293b;stroke-width:1.8}.pt{fill:#1e293b}</style><line class=\"gl\" x1=\"48\" y1=\"18\" x2=\"520\" y2=\"18\"/><line class=\"gl\" x1=\"48\" y1=\"35.7\" x2=\"520\" y2=\"35.7\"/><line class=\"gl\" x1=\"48\" y1=\"53.4\" x2=\"520\" y2=\"53.4\"/><line class=\"gl\" x1=\"48\" y1=\"71.1\" x2=\"520\" y2=\"71.1\"/><line class=\"gl\" x1=\"48\" y1=\"88.8\" x2=\"520\" y2=\"88.8\"/><line class=\"gl\" x1=\"48\" y1=\"106.5\" x2=\"520\" y2=\"106.5\"/><line class=\"gl\" x1=\"48\" y1=\"124.2\" x2=\"520\" y2=\"124.2\"/><line class=\"gl\" x1=\"48\" y1=\"141.9\" x2=\"520\" y2=\"141.9\"/><line class=\"gl\" x1=\"48\" y1=\"159.6\" x2=\"520\" y2=\"159.6\"/><line class=\"gl\" x1=\"48\" y1=\"177.3\" x2=\"520\" y2=\"177.3\"/><line class=\"ax\" x1=\"48\" y1=\"18\" x2=\"48\" y2=\"195\"/><line class=\"ax\" x1=\"48\" y1=\"195\" x2=\"520\" y2=\"195\"/><text class=\"lb\" x=\"42\" y=\"21\" text-anchor=\"end\">50</text><text class=\"lb\" x=\"42\" y=\"38.7\" text-anchor=\"end\">45</text><text class=\"lb\" x=\"42\" y=\"56.4\" text-anchor=\"end\">40</text><text class=\"lb\" x=\"42\" y=\"74.1\" text-anchor=\"end\">35</text><text class=\"lb\" x=\"42\" y=\"91.8\" text-anchor=\"end\">30</text><text class=\"lb\" x=\"42\" y=\"109.5\" text-anchor=\"end\">25</text><text class=\"lb\" x=\"42\" y=\"127.2\" text-anchor=\"end\">20</text><text class=\"lb\" x=\"42\" y=\"144.9\" text-anchor=\"end\">15</text><text class=\"lb\" x=\"42\" y=\"162.6\" text-anchor=\"end\">10</text><text class=\"lb\" x=\"42\" y=\"180.3\" text-anchor=\"end\">5</text><text class=\"lb\" x=\"42\" y=\"198\" text-anchor=\"end\">0</text><polyline class=\"ln\" points=\"62,141.9 85.4,184.4 108.8,134.8 132.2,134.8 155.6,131.3 179,134.8 202.4,113.6 225.8,141.9 249.2,106.5 272.6,145.4 296,92.3 319.4,131.3 342.8,81.7 366.2,110.0 389.6,60.5 413,78.2 436.4,53.4 459.8,25.1 483.2,18 506.6,18\"/><circle class=\"pt\" cx=\"62\" cy=\"141.9\" r=\"2.4\"/><circle class=\"pt\" cx=\"85.4\" cy=\"184.4\" r=\"2.4\"/><circle class=\"pt\" cx=\"108.8\" cy=\"134.8\" r=\"2.4\"/><circle class=\"pt\" cx=\"132.2\" cy=\"134.8\" r=\"2.4\"/><circle class=\"pt\" cx=\"155.6\" cy=\"131.3\" r=\"2.4\"/><circle class=\"pt\" cx=\"179\" cy=\"134.8\" r=\"2.4\"/><circle class=\"pt\" cx=\"202.4\" cy=\"113.6\" r=\"2.4\"/><circle class=\"pt\" cx=\"225.8\" cy=\"141.9\" r=\"2.4\"/><circle class=\"pt\" cx=\"249.2\" cy=\"106.5\" r=\"2.4\"/><circle class=\"pt\" cx=\"272.6\" cy=\"145.4\" r=\"2.4\"/><circle class=\"pt\" cx=\"296\" cy=\"92.3\" r=\"2.4\"/><circle class=\"pt\" cx=\"319.4\" cy=\"131.3\" r=\"2.4\"/><circle class=\"pt\" cx=\"342.8\" cy=\"81.7\" r=\"2.4\"/><circle class=\"pt\" cx=\"366.2\" cy=\"110.0\" r=\"2.4\"/><circle class=\"pt\" cx=\"389.6\" cy=\"60.5\" r=\"2.4\"/><circle class=\"pt\" cx=\"413\" cy=\"78.2\" r=\"2.4\"/><circle class=\"pt\" cx=\"436.4\" cy=\"53.4\" r=\"2.4\"/><circle class=\"pt\" cx=\"459.8\" cy=\"25.1\" r=\"2.4\"/><circle class=\"pt\" cx=\"483.2\" cy=\"18\" r=\"2.4\"/><circle class=\"pt\" cx=\"506.6\" cy=\"18\" r=\"2.4\"/><text class=\"xlb\" x=\"62\" y=\"210\" text-anchor=\"middle\">Q1</text><text class=\"xlb\" x=\"85.4\" y=\"210\" text-anchor=\"middle\">Q2</text><text class=\"xlb\" x=\"108.8\" y=\"210\" text-anchor=\"middle\">Q3</text><text class=\"xlb\" x=\"132.2\" y=\"210\" text-anchor=\"middle\">Q4</text><text class=\"xlb\" x=\"155.6\" y=\"210\" text-anchor=\"middle\">Q1</text><text class=\"xlb\" x=\"179\" y=\"210\" text-anchor=\"middle\">Q2</text><text class=\"xlb\" x=\"202.4\" y=\"210\" text-anchor=\"middle\">Q3</text><text class=\"xlb\" x=\"225.8\" y=\"210\" text-anchor=\"middle\">Q4</text><text class=\"xlb\" x=\"249.2\" y=\"210\" text-anchor=\"middle\">Q1</text><text class=\"xlb\" x=\"272.6\" y=\"210\" text-anchor=\"middle\">Q2</text><text class=\"xlb\" x=\"296\" y=\"210\" text-anchor=\"middle\">Q3</text><text class=\"xlb\" x=\"319.4\" y=\"210\" text-anchor=\"middle\">Q4</text><text class=\"xlb\" x=\"342.8\" y=\"210\" text-anchor=\"middle\">Q1</text><text class=\"xlb\" x=\"366.2\" y=\"210\" text-anchor=\"middle\">Q2</text><text class=\"xlb\" x=\"389.6\" y=\"210\" text-anchor=\"middle\">Q3</text><text class=\"xlb\" x=\"413\" y=\"210\" text-anchor=\"middle\">Q4</text><text class=\"xlb\" x=\"436.4\" y=\"210\" text-anchor=\"middle\">Q1</text><text class=\"xlb\" x=\"459.8\" y=\"210\" text-anchor=\"middle\">Q2</text><text class=\"xlb\" x=\"483.2\" y=\"210\" text-anchor=\"middle\">Q3</text><text class=\"xlb\" x=\"506.6\" y=\"210\" text-anchor=\"middle\">Q4</text></svg></div>",
+          "options": {
+            "A": "Chuỗi có xu thế, có yếu tố mùa vụ",
+            "B": "Chuỗi không có xu thế, không có yếu tố mùa vụ",
+            "C": "Chuỗi có yếu tố mùa vụ, không có xu thế",
+            "D": "Chuỗi có xu thế, không có yếu tố mùa vụ"
+          },
+          "answer": "D",
+          "explanation": "Quan sát đồ thị chuỗi thời gian theo quý, chuỗi thể hiện xu thế tăng rất rõ rệt theo thời gian (từ mức thấp lên tới 50), trong khi các biến động ngắn hạn không lặp lại theo một quy luật mùa vụ cố định qua tất cả các năm (đặc biệt năm đầu và năm cuối). Đối chiếu đáp án chuẩn SHub Classroom là D: Chuỗi có xu thế, không có yếu tố mùa vụ."
+        },
+        {
+          "id": 26,
+          "chapter": 3,
+          "question": "Trong các công thức sau, đâu là công thức đúng cho khoảng tin cậy đối xứng của tổng hai hệ số hồi qui trong mô hình hồi qui tuyến tính?",
+          "options": {
+            "A": "(β̂₂ + β̂₃) − Se(β̂₂ + β̂₃)·t^(n−k)_(α) < β₂ + β₃ < (β̂₂ + β̂₃) + Se(β̂₂ + β̂₃)·t^(n−k)_(α)",
+            "B": "(β̂₂ + β̂₃) − Se(β̂₂ + β̂₃)·t^(n−k)_(α) < β₂ + β₃ < (β̂₂ + β̂₃) + Se(β̂₂ + β̂₃)·t^(n−k)_(α/2)",
+            "C": "(β̂₂ + β̂₃) − Se(β̂₂ + β̂₃)·t^(n−k)_(α/2) < β₂ + β₃ < (β̂₂ + β̂₃) + Se(β̂₂ + β̂₃)·t^(n−k)_(α)",
+            "D": "(β̂₂ + β̂₃) − Se(β̂₂ + β̂₃)·t^(n−k)_(α/2) < β₂ + β₃ < (β̂₂ + β̂₃) + Se(β̂₂ + β̂₃)·t^(n−k)_(α/2)"
+          },
+          "answer": "D",
+          "explanation": "Khoảng tin cậy đối xứng (hai phía) ở độ tin cậy 1 − α cho tổ hợp tuyến tính (β₂ + β₃) sử dụng phân vị Student t^(n−k)_(α/2) ở cả cận dưới và cận trên: (β̂₂ + β̂₃) ± Se(β̂₂ + β̂₃)·t^(n−k)_(α/2). Do đó đáp án đúng là D."
+        },
+        {
+          "id": 27,
+          "chapter": 6,
+          "question": "Cho kết quả ước lượng, với EX là giá trị xuất khẩu, t là biến xu thế thời gian nhận giá trị từ 1. Số liệu từ Quí 1 năm 2000 đến quí 4 năm 2019: ÊXₜ = 1,5 + 0,062t. Dự báo giá trị của xuất khẩu vào quí 1 năm 2020, giá trị nào phù hợp nhất?",
+          "options": {
+            "A": "6,522",
+            "B": "2,678",
+            "C": "6,274",
+            "D": "2,74"
+          },
+          "answer": "A",
+          "explanation": "Từ Quí 1 năm 2000 đến Quí 4 năm 2019 có 20 năm × 4 quý/năm = 80 quý (t chạy từ 1 đến 80). Do đó Quí 1 năm 2020 ứng với t = 81. Thay t = 81 vào phương trình xu thế: ÊX₈₁ = 1,5 + 0,062 × 81 = 1,5 + 5,022 = 6,522."
+        },
+        {
+          "id": 28,
+          "chapter": 6,
+          "question": "Đâu là tiêu chí đúng để đánh giá sai số dự báo của mô hình là nhỏ nhất?",
+          "options": {
+            "A": "Mô hình có R² nhỏ nhất",
+            "B": "Mô hình có sai số chuẩn ước lượng hệ số chặn nhỏ nhất",
+            "C": "Mô hình có sai số chuẩn ước lượng hệ số góc nhỏ nhất",
+            "D": "Mô hình có MAE nhỏ nhất"
+          },
+          "answer": "D",
+          "explanation": "Các tiêu chí chuẩn đánh giá sai số dự báo của mô hình gồm MAE (sai số tuyệt đối trung bình), RMSE (căn bậc hai sai số bình phương trung bình), MAPE (sai số phần trăm tuyệt đối trung bình) và hệ số Theil. Các tiêu chí này càng nhỏ thì mô hình dự báo càng chính xác."
+        },
+        {
+          "id": 29,
+          "chapter": 2,
+          "question": "Trong hồi quy tuyến tính với 30 quan sát, có ESS = 55 và RSS = 10. Khi đó R² có giá trị là:",
+          "options": {
+            "A": "0,217",
+            "B": "0,846",
+            "C": "0,783",
+            "D": "0,154"
+          },
+          "answer": "B",
+          "explanation": "Ta có TSS = ESS + RSS = 55 + 10 = 65. Hệ số xác định R² = ESS / TSS = 55 / 65 ≈ 0,8462 ≈ 0,846."
+        },
+        {
+          "id": 30,
+          "chapter": 3,
+          "question": "Cho kết quả ước lượng với 60 năm của Mỹ (bên dưới). Kiểm định ý kiến cho rằng “G giảm 1 đơn vị thì FDI giảm nhiều hơn 4 đơn vị”, giá trị thống kê để kiểm định là:",
+          "richHtml": "<div class=\"q-formula-box\"><div>FDIₜ = 100,39 + 1,78GDPₜ + 4,33Gₜ + eₜ</div><div style=\"font-size:0.9em;opacity:0.85;margin-top:4px;\">Se &nbsp;&nbsp;&nbsp; (69,32) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (0,18) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (0,43)</div></div>",
+          "options": {
+            "A": "T_qs = −12,33",
+            "B": "T_qs = −0,767",
+            "C": "T_qs = 0,767",
+            "D": "T_qs = 10,07"
+          },
+          "answer": "C",
+          "explanation": "Khi G giảm 1 đơn vị (ΔG = −1), FDI thay đổi −β₃ đơn vị, tức là giảm β₃ đơn vị. Ý kiến “FDI giảm nhiều hơn 4 đơn vị” tương đương β₃ > 4 ⇒ cặp giả thuyết {{ H₀: β₃ ≤ 4 || H₁: β₃ > 4 }}. Với β̂₃ = 4,33 và Se(β̂₃) = 0,43, giá trị thống kê kiểm định là: T_qs = (β̂₃ − 4) / Se(β̂₃) = (4,33 − 4) / 0,43 = 0,33 / 0,43 ≈ 0,767."
+        },
+        {
+          "id": 31,
+          "chapter": 3,
+          "question": "Xét mô hình hồi qui, với Q_A là lượng bán hàng hóa thông thường A; P_A, P_B lần lượt là giá hàng hóa A, B (B là một hàng hóa bổ sung cho hàng hóa A): Q_A = β₁ + β₂P_A + β₃P_B + u. Cần kiểm định ý kiến cho rằng “Giá hàng hóa A tăng 1 đơn vị và giá hàng hóa B giảm 1,5 đơn vị thì lượng bán trung bình của hàng hóa A không đổi”, khi giữ nguyên các yếu tố khác. Cặp giả thuyết nào là phù hợp nhất cho kiểm định trên?",
+          "options": {
+            "A": "{{ H₀: β₂ − 1,5β₃ ≥ 0 || H₁: β₂ − 1,5β₃ < 0 }}",
+            "B": "{{ H₀: β₂ + 1,5β₃ = 0 || H₁: β₂ + 1,5β₃ ≠ 0 }}",
+            "C": "{{ H₀: β₂ + 1,5β₃ ≥ 0 || H₁: β₂ + 1,5β₃ < 0 }}",
+            "D": "{{ H₀: β₂ − 1,5β₃ = 0 || H₁: β₂ − 1,5β₃ ≠ 0 }}"
+          },
+          "answer": "D",
+          "explanation": "Khi giá hàng hóa A tăng 1 đơn vị (ΔP_A = +1) và giá hàng hóa B giảm 1,5 đơn vị (ΔP_B = −1,5), thay đổi trung bình của lượng bán hàng hóa A là ΔE(Q_A) = β₂·(+1) + β₃·(−1,5) = β₂ − 1,5β₃. Ý kiến lượng bán trung bình không đổi tương ứng với β₂ − 1,5β₃ = 0, nên cặp giả thuyết kiểm định hai phía là {{ H₀: β₂ − 1,5β₃ = 0 || H₁: β₂ − 1,5β₃ ≠ 0 }}."
+        },
+        {
+          "id": 32,
+          "chapter": 3,
+          "question": "Với mô hình nào thì hệ số co giãn của Y theo X sẽ không đổi với mọi giá trị của X (các hệ số đều khác 0)?",
+          "options": {
+            "A": "LnY = β₁ + β₂LnX + u",
+            "B": "Y = β₁ + β₂X + u",
+            "C": "LnY = β₁ + β₂X + u",
+            "D": "Y = β₁ + β₂X + β₃X² + u"
+          },
+          "answer": "A",
+          "explanation": "Hệ số co giãn của Y theo X được định nghĩa là E_(Y/X) = (dY/dX)·(X/Y) = d(lnY)/d(lnX). Chỉ có mô hình log-log (LnY = β₁ + β₂LnX + u) cho hệ số co giãn bằng hằng số β₂ không đổi với mọi giá trị của X."
+        },
+        {
+          "id": 33,
+          "chapter": 6,
+          "question": "Mô hình nào sau đây có thể dùng để đánh giá được tác động dài hạn của vốn (K) đến sản lượng (Q)?",
+          "options": {
+            "A": "lnQₜ = β₁ + β₂Kₜ + β₃(1/Kₜ) + uₜ",
+            "B": "lnQₜ = β₁ + β₂lnKₜ + β₃lnKₜ₋₁ + β₄lnKₜ₋₂ + uₜ",
+            "C": "lnQₜ = β₁ + β₂Kₜ + β₃Kₜ² + uₜ",
+            "D": "lnQₜ = β₁ + β₂lnKₜ + β₃t + uₜ"
+          },
+          "answer": "B",
+          "explanation": "Mô hình phân phối trễ hữu hạn lnQₜ = β₁ + β₂lnKₜ + β₃lnKₜ₋₁ + β₄lnKₜ₋₂ + uₜ đưa vào các biến trễ theo thời gian của vốn (K), cho phép đánh giá cả tác động ngắn hạn (β₂) lẫn tác động dài hạn (tổng các hệ số trễ β₂ + β₃ + β₄)."
+        },
+        {
+          "id": 34,
+          "chapter": 6,
+          "question": "Cho kết quả ước lượng mô hình để dự báo lượng khách đến khu du lịch, số liệu theo ngày như sau: Yₜ = 2,2 + 1,8Dₜ + 0,1t + eₜ. Trong đó D = 1 nếu là ngày cuối tuần, D = 0 vào ngày khác; t là xu thế thời gian. Vào ngày có t = 100 và là Thứ Hai, lượng khách thực là 14, thì kết luận nào là thích hợp nhất?",
+          "options": {
+            "A": "Số khách ngày này đúng với dự báo",
+            "B": "Số khách ngày này ít hơn dự báo",
+            "C": "Không dự báo trước được số khách vào ngày này",
+            "D": "Số khách ngày này nhiều hơn dự báo"
+          },
+          "answer": "D",
+          "explanation": "Vào ngày Thứ Hai (không phải cuối tuần) nên D = 0, và t = 100. Giá trị lượng khách dự báo là: Ŷ₁₀₀ = 2,2 + 1,8 × 0 + 0,1 × 100 = 12,2. So với lượng khách thực tế là 14 > 12,2 ⇒ số khách ngày này nhiều hơn dự báo."
+        },
+        {
+          "id": 35,
+          "chapter": 1,
+          "question": "Khảo sát trong năm 2019 các cá nhân có đặt tour du lịch quốc tế hay không, biến thu được thuộc loại gì?",
+          "options": {
+            "A": "Số liệu chéo, biến định lượng",
+            "B": "Số liệu chuỗi thời gian, biến định lượng",
+            "C": "Số liệu chuỗi thời gian, biến định tính",
+            "D": "Số liệu chéo, biến định tính"
+          },
+          "answer": "D",
+          "explanation": "Dữ liệu khảo sát nhiều đối tượng (các cá nhân) tại cùng một thời điểm/giai đoạn (năm 2019) là số liệu chéo (cross-sectional data). Thuộc tính “có đặt tour hay không” chỉ nhận hai trạng thái phân loại (có/không) nên là biến định tính."
+        },
+        {
+          "id": 36,
+          "chapter": 6,
+          "question": "Một chuỗi thời gian là dừng thì chuỗi đó có:",
+          "options": {
+            "A": "Trung bình không đổi theo thời gian",
+            "B": "Trung bình biến động không theo qui luật",
+            "C": "Các hệ số tự tương quan tăng theo thời gian",
+            "D": "Các hệ số tự tương quan thay đổi theo thời gian"
+          },
+          "answer": "A",
+          "explanation": "Điều kiện của một chuỗi thời gian dừng (dừng yếu) là: (1) giá trị trung bình không đổi theo thời gian, (2) phương sai không đổi theo thời gian, và (3) hiệp phương sai (tự tương quan) giữa hai thời điểm chỉ phụ thuộc vào độ trễ chứ không phụ thuộc vào thời điểm t."
+        },
+        {
+          "id": 37,
+          "chapter": 3,
+          "question": "Theo kết quả ước lượng dưới đây, hãy cho biết: Khi X giảm 1%, Z tăng 1% thì trung bình Y sẽ:",
+          "richHtml": "<div class=\"q-table-caption\">Dependent variable: LOG(Y)</div><table class=\"q-rich-table\"><thead><tr><th>Variable</th><th>Coefficient</th><th>Std. Error</th></tr></thead><tbody><tr><td>C</td><td>199.14</td><td>1.00</td></tr><tr><td>LOG(X)</td><td>3.26</td><td>0.54</td></tr><tr><td>LOG(Z)</td><td>2.60</td><td>0.92</td></tr></tbody></table>",
+          "options": {
+            "A": "Giảm 0,66 %",
+            "B": "Tăng 0,66 %",
+            "C": "Tăng 0,66 đơn vị",
+            "D": "Giảm 0,66 đơn vị"
+          },
+          "answer": "A",
+          "explanation": "Đây là mô hình log-log: lnŶ = 199,14 + 3,26·lnX + 2,60·lnZ. Các hệ số góc là hệ số co giãn:\n- Khi X giảm 1%, trung bình Y thay đổi: 3,26 × (−1%) = −3,26%.\n- Khi Z tăng 1%, trung bình Y thay đổi: 2,60 × (+1%) = +2,60%.\nTổng hợp lại, trung bình Y thay đổi: −3,26% + 2,60% = −0,66%, tức giảm 0,66%."
+        },
+        {
+          "id": 38,
+          "chapter": 5,
+          "question": "Khi gặp hiện tượng nào thì ước lượng hệ số của mô hình hồi qui tuyến tính bằng phương pháp OLS là ước lượng không chệch nhưng không tốt nhất? (Giả sử các hiện tượng khác không xảy ra)",
+          "options": {
+            "A": "Mô hình có tự tương quan",
+            "B": "Mô hình có sai số ngẫu nhiên phân phối Chuẩn",
+            "C": "Mô hình có sai số ngẫu nhiên không phân phối Chuẩn",
+            "D": "Mô hình có phương sai sai số đồng đều"
+          },
+          "answer": "A",
+          "explanation": "Khi mô hình gặp hiện tượng tự tương quan (hoặc phương sai sai số thay đổi), ước lượng OLS vẫn đảm bảo tính tuyến tính và không chệch, nhưng không còn đạt phương sai nhỏ nhất (mất tính hiệu quả / không phải BLUE, tức không tốt nhất). Các đáp án B và D là các giả thiết chuẩn được thỏa mãn; còn C chỉ làm các kiểm định t, F không chính xác ở mẫu nhỏ nhưng không làm mất tính BLUE theo định lý Gauss-Markov."
+        },
+        {
+          "id": 39,
+          "chapter": 4,
+          "question": "Cho mô hình có biến giả sau: CPI = β₁ + β₂R + β₃D + u. Với CPI là chỉ số giá tiêu dùng, R là lãi suất cơ bản, D = 1 nếu quan sát từ khi công bố chính sách mới trở về sau, D = 0 nếu ngược lại. Nếu hệ số của biến D có ý nghĩa thống kê thì kết luận nào sau đây là không phù hợp?",
+          "options": {
+            "A": "Hàm hồi quy của CPI theo R thời kỳ trước khi thực hiện chính sách mới không đồng nhất với thời kỳ còn lại",
+            "B": "Với cùng mức lãi suất cơ bản thì CPI trung bình của thời kỳ trước khi có chính sách mới không khác biệt với thời kỳ còn lại.",
+            "C": "Chính sách mới có thể làm thay đổi CPI",
+            "D": "Với cùng mức lãi suất cơ bản thì CPI trung bình của thời kỳ trước khi có chính sách mới khác với thời kỳ còn lại."
+          },
+          "answer": "B",
+          "explanation": "Khi hệ số β₃ của biến giả D có ý nghĩa thống kê (bác bỏ H₀: β₃ = 0), hệ số chặn của hai thời kỳ khác nhau một lượng β₃ ≠ 0. Điều này nghĩa là hàm hồi quy của hai thời kỳ không đồng nhất (A đúng), chính sách mới có thể làm thay đổi CPI (C đúng), và với cùng mức lãi suất cơ bản R thì CPI trung bình giữa hai thời kỳ có sự khác biệt (D đúng). Do đó kết luận B (“không khác biệt”) là không phù hợp."
+        },
+        {
+          "id": 40,
+          "chapter": 5,
+          "question": "Cho kết quả ước lượng các mô hình sau đây (Prob. là P-value của kiểm định tương ứng, n = 100). Với mức ý nghĩa 5%, căn cứ vào các thông tin có trong bảng về các giả thiết OLS, kết quả ước lượng của mô hình nào đáng tin cậy hơn?",
+          "richHtml": "<table class=\"q-rich-table\"><thead><tr><th>Variable / Test</th><th>MH(1) Coef / Prob</th><th>MH(2) Coef / Prob</th><th>MH(3) Coef / Prob</th></tr></thead><tbody><tr><td>C</td><td>0.17 / 0.002</td><td>0.24 / 0.001</td><td>0.12 / 0.033</td></tr><tr><td>X₂</td><td>0.12 / 0.003</td><td>0.02 / 0.004</td><td>0.08 / 0.250</td></tr><tr><td>X₃</td><td>—</td><td>0.06 / 0.022</td><td>−0.02 / 0.061</td></tr><tr><td>X₄</td><td>—</td><td>—</td><td>0.64 / 0.092</td></tr><tr><td>R-squared</td><td>0.85</td><td>0.92</td><td>0.94</td></tr><tr><td>Ramsey RESET</td><td>0.003</td><td>0.203</td><td>0.162</td></tr><tr><td>White Test</td><td>0.342</td><td>0.346</td><td>0.258</td></tr><tr><td>BG Test</td><td>0.058</td><td>0.328</td><td>0.012</td></tr><tr><td>Jarque-Bera</td><td>0.233</td><td>0.121</td><td>0.456</td></tr></tbody></table>",
+          "options": {
+            "A": "Mô hình (1)",
+            "B": "Cả ba mô hình đáng tin cậy như nhau",
+            "C": "Mô hình (2)",
+            "D": "Mô hình (3)"
+          },
+          "answer": "C",
+          "explanation": "Đánh giá các giả thiết OLS ở mức ý nghĩa α = 5% = 0,05:\n- MH(1): Ramsey RESET = 0,003 < 0,05 ⇒ vi phạm dạng hàm sai (ước lượng bị chệch).\n- MH(2): Ramsey RESET = 0,203 > 0,05 (dạng hàm đúng), White = 0,346 > 0,05 (không có phương sai sai số thay đổi), BG = 0,328 > 0,05 (không có tự tương quan), Jarque-Bera = 0,121 > 0,05 (sai số phân phối chuẩn), đồng thời R² cao (0,92) và tất cả các hệ số đều có ý nghĩa thống kê ở mức 5%.\n- MH(3): BG = 0,012 < 0,05 ⇒ có tự tương quan; đồng thời R² rất cao (0,94) nhưng cả ba hệ số góc X₂, X₃, X₄ đều không có ý nghĩa thống kê ở mức 5% (dấu hiệu đa cộng tuyến cao).\nVì vậy, kết quả ước lượng của Mô hình (2) đáng tin cậy nhất."
+        }
+      ]
+    };
+
+    const DEFAULT_EXAMS = [DEFAULT_EXAM, DEFAULT_EXAM_26, DEFAULT_EXAM_25, DEFAULT_EXAM_KTL_1, DEFAULT_EXAM_KTL_2, DEFAULT_EXAM_KTL_3, DEFAULT_EXAM_KTL_4, DEFAULT_EXAM_KTL_5];
 
     /* =========================================================================
        3. MẪU PROMPT CHUẨN & JSON MẪU (HỖ TRỢ ĐỀ THI THỬ + PHÂN CHƯƠNG 1-8)
@@ -7017,6 +9145,45 @@ CẤU TRÚC JSON CHUẨN:
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+    }
+
+    function formatMathInline(escaped) {
+      let out = escaped;
+      // 1. Fractions: FRAC{num}{den}
+      out = out.replace(/FRAC\{([^}]+)\}\{([^}]+)\}/g, (_, n, d) =>
+        `<span class="math-frac"><span class="mf-num">${n}</span><span class="mf-den">${d}</span></span>`
+      );
+      // 2. Square root with overline: √[ ... ]
+      out = out.replace(/√\[\s*([^\]]+?)\s*\]/g, (_, body) =>
+        `<span class="math-sqrt"><span class="math-rad">√</span><span class="math-rad-body">${body}</span></span>`
+      );
+      // 3. Stacked critical values: t^(n−k)_(α/2), f^(k−1;n−k)_(α), etc.
+      out = out.replace(/\b([tTfF])\^\(([^)]+)\)_\(([^)]+)\)/g, (_, sym, sup, sub) =>
+        `<span class="math-expr"><i>${sym}</i><span class="math-subsup"><sup>(${sup})</sup><sub>${sub}</sub></span></span>`
+      );
+      // 4. Parenthesized subscript critical values: f_(0,05), t_(0,025), χ²_(0,05)
+      out = out.replace(/([tTfF]|χ²|R²|s²)_\(([^)]+)\)/g, (_, sym, sub) =>
+        `<span class="math-expr"><i>${sym}</i><sub>${sub}</sub></span>`
+      );
+      // 5. Explicit econometrics short subscripts (avoiding Python snake_case identifiers)
+      out = out.replace(/\b([tTfF])_qs\b/g, (_, sym) => `<span class="math-expr"><i>${sym}</i><sub>qs</sub></span>`);
+      out = out.replace(/\b(s²|[QPYXCDSe])_(A|B|C|Y|X|0|1|2|3|4|i|t)\b/g, (_, sym, sub) =>
+        `<span class="math-expr"><i>${sym}</i><sub>${sub}</sub></span>`
+      );
+      return out;
+    }
+
+    function formatMathText(s) {
+      let out = escapeHtml(s);
+      // Render curly-brace systems {{ line1 || line2 [|| line3] }} with a crisp scalable SVG brace
+      out = out.replace(/\{\{\s*([\s\S]*?)\s*\}\}/g, (_, inner) => {
+        const lines = inner.split(/\s*\|\|\s*/).filter((ln) => ln.trim().length > 0);
+        if (lines.length === 0) return "";
+        const formattedLines = lines.map((ln) => `<span class="math-sys-line">${formatMathInline(ln.trim())}</span>`).join("");
+        return `<span class="math-sys"><svg class="math-brace-svg" viewBox="0 0 14 48" preserveAspectRatio="none" aria-hidden="true"><path d="M12.5 1.5 C8.2 1.5 7 4.2 7 9.5 L7 18.5 C7 21.8 5.2 23.6 2 24 C5.2 24.4 7 26.2 7 29.5 L7 38.5 C7 43.8 8.2 46.5 12.5 46.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="math-sys-lines">${formattedLines}</span></span>`;
+      });
+      out = formatMathInline(out);
+      return out.replace(/\n/g, "<br>");
     }
 
     function lsGet(key, fallback) {
@@ -8547,7 +10714,7 @@ CẤU TRÚC JSON CHUẨN:
           <div class="q-header-row">
             <div style="flex:1;">
               <span class="q-number">Câu ${q.id}:</span>
-              <span>${escapeHtml(q.question).replace(/\n/g, "<br>")}</span>
+              <span>${formatMathText(q.question)}</span>
             </div>
             <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
               <span class="q-result-tag" id="ots-tag-${q.id}" style="display:none;"></span>
@@ -8560,7 +10727,7 @@ CẤU TRÚC JSON CHUẨN:
               <label class="option-row" data-qid="${q.id}" data-opt="${l}">
                 <input type="radio" name="ots_q_${q.id}" value="${l}" />
                 <span class="option-letter">${l}.</span>
-                <span class="option-text">${escapeHtml(q.options[l]).replace(/\n/g, "<br>")}</span>
+                <span class="option-text">${formatMathText(q.options[l])}</span>
                 <span class="option-mark" style="display:none;"></span>
               </label>
             `).join("")}
@@ -8866,7 +11033,7 @@ CẤU TRÚC JSON CHUẨN:
                   <button type="button" class="btn ${l === q.answer ? "btn-primary" : "btn-outline"} btn-sm exp-set-ans-btn" data-qid="${q.id}" data-ans="${l}" style="padding:2px 9px; font-size:12px;">${l}</button>
                 `).join("")}
               </div>
-              <div style="white-space: pre-wrap;">${escapeHtml(q.explanation)}</div>
+              <div style="line-height: 1.65;">${formatMathText(q.explanation)}</div>
             `;
             exp.querySelector(".exp-add-note-btn")?.addEventListener("click", (ev) => {
               ev.stopPropagation();
@@ -10501,7 +12668,7 @@ CẤU TRÚC JSON CHUẨN:
         }
 
         const chNum = Number(item.chapter ?? fallbackChapter ?? 1);
-        return {
+        const qObj = {
           id: i + 1,
           chapter: (chNum >= 1 && chNum <= 8) ? Math.round(chNum) : 1,
           question: qText,
@@ -10509,6 +12676,8 @@ CẤU TRÚC JSON CHUẨN:
           answer: ans,
           explanation: String(item.explanation ?? "Chưa có lời giải chi tiết.").trim()
         };
+        if (typeof item.richHtml === "string" && item.richHtml.trim()) qObj.richHtml = item.richHtml.trim();
+        return qObj;
       });
     }
 
