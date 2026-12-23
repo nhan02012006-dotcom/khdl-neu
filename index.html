@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KHDL.neu — Ôn thi Khoa học dữ liệu trong Kinh tế và Kinh doanh</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236EE7B7'/%3E%3Cstop offset='1' stop-color='%23059669'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)' stroke='%23FFFFFF' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Segoe UI,Arial,sans-serif' font-size='21' font-weight='900' fill='%23FFFFFF'%3EKH%3C/text%3E%3C/svg%3E" />
-  <meta name="description" content="KHDL.neu — Web app ôn thi trắc nghiệm, luyện tập theo 8 chương, phòng thi thử OTS Client và lý thuyết môn Khoa học dữ liệu trong Kinh tế và Kinh doanh." />
+  <title>NEU.exam — Luyện đề thi kết thúc học phần NEU</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236EE7B7'/%3E%3Cstop offset='1' stop-color='%23059669'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)' stroke='%23FFFFFF' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Segoe UI,Arial,sans-serif' font-size='18' font-weight='900' fill='%23FFFFFF'%3ENEU%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="NEU.exam — Web luyện đề thi kết thúc học phần Đại học Kinh tế Quốc dân (Khoa học dữ liệu, Kinh tế lượng và các môn khác) chuẩn phòng thi máy OTS Client." />
   <style>
     :root {
       /* === XANH MINT + TRẮNG (FRESH PASTEL MINT & WHITE - MẶC ĐỊNH) === */
@@ -2993,6 +2993,176 @@
       border-left: 3px solid var(--warning);
       color: var(--text-main);
     }
+    /* Multi-Subject Hub (NEU.exam) */
+    .subjects-hub-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 720px) { .subjects-hub-grid { grid-template-columns: 1fr; } }
+
+    .subject-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: var(--bg-surface);
+      border: 2px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      text-align: left;
+    }
+    .subject-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .subject-card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+    }
+
+    .subject-card-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 25px;
+      flex-shrink: 0;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px var(--primary-glow);
+    }
+    .subject-card-icon.theme-mint  { background: linear-gradient(135deg, #10B981, #059669); }
+    .subject-card-icon.theme-teal  { background: linear-gradient(135deg, #06B6D4, #0284C7); }
+    .subject-card-icon.theme-amber { background: linear-gradient(135deg, #F59E0B, #D97706); }
+    .subject-card-icon.theme-violet{ background: linear-gradient(135deg, #8B5CF6, #6D28D9); }
+    .subject-card-icon.theme-rose  { background: linear-gradient(135deg, #F43F5E, #BE123C); }
+
+    .subject-card-info { min-width: 0; flex: 1; }
+    .subject-code-tag {
+      display: inline-block;
+      font-size: 10.8px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-tint);
+      color: var(--primary-dark);
+      margin-bottom: 5px;
+    }
+    .subject-card-title {
+      font-size: 16.5px;
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+    .subject-card-desc {
+      font-size: 12.4px;
+      color: var(--text-muted);
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .subject-card-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+    }
+    .subject-stat-item {
+      text-align: center;
+      line-height: 1.25;
+    }
+    .subject-stat-item strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--primary-dark);
+      font-family: var(--font-mono);
+    }
+    .subject-stat-item span {
+      font-size: 10.8px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .subject-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 2px;
+    }
+
+    .subject-add-card {
+      border-style: dashed;
+      border-width: 2px;
+      border-color: var(--border-soft);
+      background: var(--bg-subtle);
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 196px;
+      color: var(--primary-dark);
+    }
+    .subject-add-card:hover {
+      background: var(--bg-tint);
+      border-color: var(--primary);
+    }
+
+    .subject-switcher-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-soft);
+      box-shadow: var(--shadow-xs);
+    }
+    .subject-pills-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .subject-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .subject-pill:hover { border-color: var(--primary); color: var(--primary-dark); }
+    .subject-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px var(--primary-glow);
+    }
   </style>
 </head>
 <body>
@@ -3002,16 +3172,16 @@
   <div class="portal-shell" id="portalShell">
     <header class="top-nav">
       <div class="top-nav-inner">
-        <div class="brand" id="brandHomeBtn" title="Về Bảng điều khiển">
-          <div class="brand-logo">KH</div>
+        <div class="brand" id="brandHomeBtn" title="Về trang chọn Học phần NEU">
+          <div class="brand-logo" style="font-size: 14px;">NEU</div>
           <div class="brand-text">
-            <strong>KHDL.neu</strong>
-            <span data-i18n="brandSub">Ôn thi KHDL trong KT &amp; KD</span>
+            <strong>NEU.exam</strong>
+            <span data-i18n="brandSub">Luyện đề thi kết thúc học phần NEU</span>
           </div>
         </div>
 
         <nav class="nav-tabs" aria-label="Điều hướng chính">
-          <button type="button" class="nav-tab active" data-screen="dashboard">🏠 <span data-i18n="navDashboard">Bảng điều khiển</span></button>
+          <button type="button" class="nav-tab active" data-screen="dashboard">🏠 <span data-i18n="navDashboard">Học phần &amp; Đề thi</span></button>
           <button type="button" class="nav-tab" data-screen="leaderboard">🏆 <span data-i18n="navLeaderboard">Lịch sử &amp; BXH</span></button>
           <button type="button" class="nav-tab" data-screen="theory">📘 <span data-i18n="navTheory">Lý thuyết</span></button>
         </nav>
@@ -3032,24 +3202,24 @@
     </header>
 
     <main class="portal-main">
-      <!-- ================= SCREEN 1: DASHBOARD ================= -->
+      <!-- ================= SCREEN 1: DASHBOARD (NEU MULTI-SUBJECT HUB) ================= -->
       <section class="screen-pane active" id="screen-dashboard">
         <div class="welcome-banner">
           <div class="welcome-left">
-            <div class="welcome-kicker">✨ <span data-i18n="courseBadge">Khoa học dữ liệu trong Kinh tế và Kinh doanh</span></div>
+            <div class="welcome-kicker">🎓 <span data-i18n="courseBadge">Đại học Kinh tế Quốc dân • Luyện đề thi kết thúc học phần</span></div>
             <h1 id="welcomeHeading">Chào mừng trở lại, Nguyễn Thanh Nhàn!</h1>
             <p data-i18n="welcomeDesc">
-              Không gian luyện đề thi cuối kì chuẩn OTS Client 60 phút — nạp đề JSON hoặc đăng file PDF thi trực tiếp, chấm điểm hệ 10 &amp; giải thích chi tiết.
+              Chọn học phần bên dưới để luyện đề thi kết thúc học phần chuẩn OTS Client 60 phút — nạp đề JSON hoặc đăng file PDF thi trực tiếp, chấm điểm hệ 10 &amp; tờ Note lỗi sai.
             </p>
           </div>
           <div class="overview-stats">
             <div class="kpi-card">
-              <span class="kpi-val" id="kpiExams">3</span>
-              <span class="kpi-lbl" data-i18n="kpiExams">Đề thi cuối kì</span>
+              <span class="kpi-val" id="kpiSubjects">2</span>
+              <span class="kpi-lbl" data-i18n="kpiSubjects">Học phần NEU</span>
             </div>
             <div class="kpi-card">
-              <span class="kpi-val" id="kpiQuestions">125</span>
-              <span class="kpi-lbl" data-i18n="kpiQuestions">Tổng câu hỏi</span>
+              <span class="kpi-val" id="kpiExams">3</span>
+              <span class="kpi-lbl" data-i18n="kpiExams">Tổng đề thi</span>
             </div>
             <div class="kpi-card">
               <span class="kpi-val" id="kpiAttempts">0</span>
@@ -3063,39 +3233,62 @@
         </div>
 
         <div class="dash-grid">
-          <!-- Left Column: Big Final Exam List -->
+          <!-- Left Column: View A (Subject Cards Hub) OR View B (Selected Subject's Exam List) -->
           <div>
-            <div class="card mock-exam-card">
-              <div class="section-head" style="margin-bottom: 12px;">
+            <!-- VIEW A: SUBJECT HUB GRID -->
+            <div class="card mock-exam-card" id="dashSubjectsHubView">
+              <div class="section-head" style="margin-bottom: 14px;">
                 <div>
-                  <h2 class="section-title" style="font-size: 19px;">🖥️ <span data-i18n="mockExamTitle">Danh sách Đề thi cuối kì (OTS Client)</span></h2>
-                  <p class="section-sub" data-i18n="mockExamSub">Chọn đề để vào thẳng phòng thi máy 60 phút, xem điểm cao nhất sau các lần thi và đối chiếu giải thích chi tiết.</p>
+                  <h2 class="section-title" style="font-size: 19px;">📚 <span data-i18n="subjectsHubTitle">Chọn Học phần luyện thi kết thúc học phần</span></h2>
+                  <p class="section-sub" data-i18n="subjectsHubSub">Bấm vào từng ô học phần để mở danh sách đề thi, xem điểm cao nhất hoặc nạp thêm đề mới.</p>
                 </div>
                 <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-                  <button type="button" class="btn btn-primary btn-sm" id="dashPdfExamBtn">📄 <span data-i18n="startPdfExamBtn">Đăng file PDF thi ngay</span></button>
-                  <button type="button" class="btn btn-soft btn-sm" id="dashImportBtn">➕ <span data-i18n="importMoreExams">Nạp thêm đề JSON</span></button>
-                  <button type="button" class="btn btn-warning-outline btn-sm" id="dashAuditExamsBtn" title="Tự động quét toàn bộ đề trên máy (Đề 13–18...) tìm câu bị lệch chữ cái đáp án và chấm lại lịch sử">🔍 Soát lỗi đáp án</button>
+                  <button type="button" class="btn btn-primary btn-sm" id="hubAddSubjectBtn">➕ Thêm học phần</button>
+                  <button type="button" class="btn btn-warning-outline btn-sm" id="hubAuditExamsBtn" title="Quét toàn bộ đề trên máy tìm câu bị lệch đáp án">🔍 Soát lỗi đáp án</button>
                 </div>
               </div>
+              <div class="subjects-hub-grid" id="subjectsHubGrid"></div>
+            </div>
 
-              <div class="exam-list-toolbar">
-                <input type="search" id="dashExamSearch" class="exam-list-search" placeholder="🔍 Tìm nhanh theo tên đề hoặc mã đề..." />
-                <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-                  <label for="dashExamSortSelect" style="font-size: 12.2px; font-weight: 800; color: var(--primary-dark);">↕️ Sắp xếp:</label>
-                  <select id="dashExamSortSelect" class="exam-select" style="flex: 0 0 auto; min-width: 175px; padding: 6px 10px; font-size: 12.5px;" title="Sắp xếp danh sách đề thi">
-                    <option value="newest">🕒 Mới đăng nhất</option>
-                    <option value="oldest">⏳ Cũ nhất trước</option>
-                    <option value="alpha_asc">🔤 Tên đề A → Z</option>
-                    <option value="alpha_desc">🔡 Tên đề Z → A</option>
-                    <option value="code_asc">🔢 Mã đề tăng dần</option>
-                    <option value="code_desc">🔢 Mã đề giảm dần</option>
-                    <option value="best_desc">🏅 Điểm cao nhất</option>
-                    <option value="qcount_desc">📝 Số câu nhiều nhất</option>
-                  </select>
-                </div>
+            <!-- VIEW B: ACTIVE SUBJECT'S FINAL EXAM LIST -->
+            <div id="dashSubjectExamsView" style="display: none;">
+              <div class="subject-switcher-bar">
+                <button type="button" class="btn btn-outline btn-sm" id="backToSubjectsBtn">← Tất cả học phần</button>
+                <div class="subject-pills-wrap" id="dashSubjectPills"></div>
               </div>
 
-              <div class="final-exam-list" id="dashExamList"></div>
+              <div class="card mock-exam-card">
+                <div class="section-head" style="margin-bottom: 12px;">
+                  <div>
+                    <h2 class="section-title" style="font-size: 19px;" id="activeSubjectExamHeading">🖥️ Danh sách Đề thi cuối kì</h2>
+                    <p class="section-sub" id="activeSubjectExamSub">Chọn đề để vào thẳng phòng thi máy 60 phút, xem điểm cao nhất sau các lần thi và đối chiếu giải thích chi tiết.</p>
+                  </div>
+                  <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                    <button type="button" class="btn btn-primary btn-sm" id="dashPdfExamBtn">📄 <span data-i18n="startPdfExamBtn">Đăng file PDF thi ngay</span></button>
+                    <button type="button" class="btn btn-soft btn-sm" id="dashImportBtn">➕ <span data-i18n="importMoreExams">Nạp thêm đề JSON</span></button>
+                    <button type="button" class="btn btn-warning-outline btn-sm" id="dashAuditExamsBtn" title="Tự động quét các đề của môn này tìm câu bị lệch chữ cái đáp án và chấm lại lịch sử">🔍 Soát lỗi đáp án</button>
+                  </div>
+                </div>
+
+                <div class="exam-list-toolbar">
+                  <input type="search" id="dashExamSearch" class="exam-list-search" placeholder="🔍 Tìm nhanh theo tên đề hoặc mã đề..." />
+                  <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+                    <label for="dashExamSortSelect" style="font-size: 12.2px; font-weight: 800; color: var(--primary-dark);">↕️ Sắp xếp:</label>
+                    <select id="dashExamSortSelect" class="exam-select" style="flex: 0 0 auto; min-width: 175px; padding: 6px 10px; font-size: 12.5px;" title="Sắp xếp danh sách đề thi">
+                      <option value="newest">🕒 Mới đăng nhất</option>
+                      <option value="oldest">⏳ Cũ nhất trước</option>
+                      <option value="alpha_asc">🔤 Tên đề A → Z</option>
+                      <option value="alpha_desc">🔡 Tên đề Z → A</option>
+                      <option value="code_asc">🔢 Mã đề tăng dần</option>
+                      <option value="code_desc">🔢 Mã đề giảm dần</option>
+                      <option value="best_desc">🏅 Điểm cao nhất</option>
+                      <option value="qcount_desc">📝 Số câu nhiều nhất</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="final-exam-list" id="dashExamList"></div>
+              </div>
             </div>
           </div>
 
@@ -3212,6 +3405,7 @@
             <p class="section-sub" data-i18n="lbPageSub">Theo dõi điểm số cao nhất và bấm "Xem lại" ở bất kỳ lần làm bài nào để đối chiếu đáp án &amp; lời giải chi tiết.</p>
           </div>
           <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <select id="lbSubjectFilter" class="exam-select" style="min-width: 170px; padding: 6px 10px; font-size: 12.5px;"></select>
             <select id="lbExamFilter" class="exam-select" style="min-width: 190px; padding: 6px 10px; font-size: 12.5px;"></select>
             <button type="button" class="btn btn-outline btn-sm" id="exportHistoryBtn">⬇ Xuất lịch sử</button>
             <button type="button" class="btn btn-danger-outline btn-sm" id="clearHistoryBtn">🗑 Xóa lịch sử</button>
@@ -3245,12 +3439,13 @@
       <section class="screen-pane" id="screen-theory">
         <div class="theory-toolbar">
           <div>
-            <h1 class="section-title" style="font-size: 21px;">📘 <span data-i18n="theoryPageTitle">Tóm tắt Lý thuyết &amp; Công thức (8 Chương)</span></h1>
-            <p class="section-sub" data-i18n="theoryPageSub">Hệ thống hóa kiến thức trọng tâm, cú pháp Python/NumPy/Pandas/Matplotlib và công thức ôn thi nhanh.</p>
+            <h1 class="section-title" style="font-size: 21px;">📘 <span data-i18n="theoryPageTitle">Tóm tắt Lý thuyết &amp; Công thức NEU</span></h1>
+            <p class="section-sub" data-i18n="theoryPageSub">Hệ thống hóa kiến thức trọng tâm, công thức Kinh tế lượng và cú pháp Python/Pandas ôn thi nhanh.</p>
           </div>
-          <input type="search" id="theorySearchInput" class="search-input" placeholder="Tìm nhanh công thức, hàm pandas, biểu đồ..." />
+          <input type="search" id="theorySearchInput" class="search-input" placeholder="Tìm nhanh công thức OLS, VIF, pandas, biểu đồ..." />
         </div>
 
+        <div class="subject-pills-wrap" id="theorySubjectTabs" style="margin-bottom: 12px;"></div>
         <div class="theory-pills" id="theoryChapterPills"></div>
         <div class="theory-cards" id="theoryCardsGrid"></div>
       </section>
@@ -3382,7 +3577,7 @@
       <section class="ots-paper-viewport" id="otsPaperViewport">
         <article class="exam-paper" id="otsExamPaper">
           <div class="paper-header">
-            <div class="paper-org">KHDL.neu • Hệ thống thi trắc nghiệm trên máy tính (OTS Client)</div>
+            <div class="paper-org">NEU.exam • Hệ thống luyện thi kết thúc học phần trên máy tính (OTS Client)</div>
             <h1 class="paper-title" id="otsPaperTitle">ĐỀ CUỐI KÌ SỐ 27</h1>
             <div class="paper-subject" id="otsPaperSubject">Môn học: Khoa học dữ liệu trong Kinh tế và Kinh doanh</div>
             <div class="paper-meta">
@@ -3613,10 +3808,15 @@
           <button type="button" class="btn btn-outline btn-sm" id="pdfUrlLoadBtn" style="white-space:nowrap;">🔗 Tải từ link</button>
         </div>
 
+        <div class="form-field" style="margin-bottom: 10px;">
+          <label for="pdfSubjectSelect">Thuộc học phần NEU</label>
+          <select id="pdfSubjectSelect" class="exam-select" style="width: 100%; padding: 7px 10px; font-size: 13px;"></select>
+        </div>
+
         <div class="form-grid-3">
           <div class="form-field">
-            <label for="pdfExamTitleInput">Tên môn thi / Đề thi</label>
-            <input type="text" id="pdfExamTitleInput" value="Đề thi trắc nghiệm PDF" placeholder="VD: Khoa học dữ liệu - Đề 27" />
+            <label for="pdfExamTitleInput">Tên đề thi</label>
+            <input type="text" id="pdfExamTitleInput" value="Đề thi trắc nghiệm PDF" placeholder="VD: Kinh tế lượng - Đề 01" />
           </div>
           <div class="form-field">
             <label for="pdfQuestionCountInput">Số câu hỏi</label>
@@ -3656,6 +3856,62 @@
       <div class="modal-footer">
         <button type="button" class="btn btn-outline btn-sm" id="pdfModalCancelBtn">Hủy</button>
         <button type="button" class="btn btn-primary" id="startPdfExamConfirmBtn">🚀 Vào phòng thi PSC OTS ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: THÊM HỌC PHẦN MỚI (NEU SUBJECTS)
+       ========================================================================= -->
+  <div class="modal-backdrop" id="addSubjectModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-sm" style="max-width: 500px;">
+      <div class="modal-header">
+        <h2 class="modal-title">➕ Thêm học phần NEU mới</h2>
+        <button type="button" class="modal-close" id="addSubjectCloseBtn">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-field" style="margin-bottom: 10px;">
+          <label for="newSubNameInput">Tên học phần</label>
+          <input type="text" id="newSubNameInput" placeholder="VD: Kinh tế vi mô 1, Xác suất thống kê, Tư tưởng HCM..." />
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+          <div class="form-field">
+            <label for="newSubCodeInput">Mã viết tắt</label>
+            <input type="text" id="newSubCodeInput" placeholder="VD: VIMO1" maxlength="12" />
+          </div>
+          <div class="form-field">
+            <label for="newSubIconSelect">Biểu tượng</label>
+            <select id="newSubIconSelect" class="exam-select" style="width:100%; padding:7px 8px; font-size:13px;">
+              <option value="📘">📘 Sách</option>
+              <option value="📈">📈 Biểu đồ</option>
+              <option value="📊">📊 Dữ liệu</option>
+              <option value="💰">💰 Kinh tế</option>
+              <option value="🧮">🧮 Toán/XS</option>
+              <option value="⚖️">⚖️ Luật/CT</option>
+              <option value="💻">💻 Tin học</option>
+              <option value="🌍">🌍 Quốc tế</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="newSubThemeSelect">Màu ô</label>
+            <select id="newSubThemeSelect" class="exam-select" style="width:100%; padding:7px 8px; font-size:13px;">
+              <option value="mint">Xanh Mint</option>
+              <option value="teal">Xanh Ngọc</option>
+              <option value="amber">Vàng Cam</option>
+              <option value="violet">Tím Pastel</option>
+              <option value="rose">Hồng Đỏ</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="newSubDescInput">Mô tả ngắn (tùy chọn)</label>
+          <input type="text" id="newSubDescInput" placeholder="VD: Luyện đề trắc nghiệm cuối kì 60 phút, tổng hợp công thức..." />
+        </div>
+        <div class="form-alert" id="addSubjectAlert"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline btn-sm" id="addSubjectCancelBtn">Hủy</button>
+        <button type="button" class="btn btn-primary btn-sm" id="addSubjectConfirmBtn">✓ Tạo ô học phần</button>
       </div>
     </div>
   </div>
@@ -3735,7 +3991,8 @@
             <p style="font-size: 12.6px; color: var(--text-muted); margin: 0; flex: 1; min-width: 220px;">
               Tất cả đề thi thử và bộ câu hỏi bổ sung được lưu trong <code>localStorage</code> ngay trên máy bạn.
             </p>
-            <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; flex-shrink:0;">
+              <select id="mgrSubjectFilter" class="exam-select" style="min-width: 155px; padding: 5px 9px; font-size: 12.5px;"></select>
               <label for="mgrExamSortSelect" style="font-size: 12.2px; font-weight: 800; color: var(--primary-dark);">↕️ Sắp xếp:</label>
               <select id="mgrExamSortSelect" class="exam-select" style="min-width: 170px; padding: 5px 9px; font-size: 12.5px;">
                 <option value="newest">🕒 Mới đăng nhất</option>
@@ -3762,6 +4019,11 @@
             <input type="file" id="jsonFileInput" accept=".json,application/json" style="display: none;" />
             <p>📄 Nhấn để chọn tệp JSON từ máy tính (hoặc kéo thả vào đây)</p>
             <small>Hỗ trợ nạp thành Đề thi cuối kì OTS mới và lưu ngay trên máy bạn</small>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px; padding:9px 12px; border-radius:10px; background:var(--bg-tint); border:1.5px solid var(--border-soft);">
+            <label for="importSubjectSelect" style="font-size: 12.8px; font-weight: 800; color: var(--primary-dark); white-space: nowrap;">📚 Lưu vào học phần:</label>
+            <select id="importSubjectSelect" class="exam-select" style="flex:1; min-width: 220px; padding: 6px 10px; font-size: 13px;"></select>
           </div>
 
           <div class="import-mode-row" style="display: none;">
@@ -5608,35 +5870,26 @@
     /* =========================================================================
        3. MẪU PROMPT CHUẨN & JSON MẪU (HỖ TRỢ ĐỀ THI THỬ + PHÂN CHƯƠNG 1-8)
        ========================================================================= */
-    const PDF_TO_JSON_PROMPT = `Hãy trích xuất TOÀN BỘ câu hỏi trắc nghiệm, 4 phương án A/B/C/D, đáp án đúng, phân loại chương (1-8) và lời giải chi tiết từ file PDF đề thi (và file PDF đáp án) tôi đính kèm sang ĐÚNG định dạng JSON sau cho ứng dụng KHDL.neu.
-
-DANH SÁCH 8 CHƯƠNG (gán số 1-8 vào trường "chapter"):
-1: Tổng quan KHDL
-2: Python cơ bản
-3: NumPy & Pandas
-4: Nhập & lưu trữ dữ liệu
-5: Làm sạch dữ liệu
-6: Sắp xếp & biến đổi dữ liệu
-7: Trực quan hóa dữ liệu
-8: Học máy có giám sát
+    const PDF_TO_JSON_PROMPT = `Hãy trích xuất TOÀN BỘ câu hỏi trắc nghiệm, 4 phương án A/B/C/D, đáp án đúng và lời giải chi tiết từ file PDF đề thi (và file PDF đáp án) tôi đính kèm sang ĐÚNG định dạng JSON sau cho ứng dụng NEU.exam (Luyện đề thi kết thúc học phần NEU).
 
 QUY TẮC BẮT BUỘC:
 1. Chỉ trả về DUY NHẤT 1 khối JSON hợp lệ (không thêm chữ giải thích bên ngoài).
 2. Trích xuất ĐẦY ĐỦ 100% câu hỏi, KHÔNG cắt bớt, KHÔNG dùng placeholder.
-3. "answer" chỉ nhận "A", "B", "C" hoặc "D".
-4. "explanation" ghi đầy đủ lời giải chi tiết. Escape đúng dấu ngoặc kép (\\").
+3. Điền đúng tên học phần vào trường "subject" (ví dụ: "Kinh tế lượng", "Khoa học dữ liệu trong Kinh tế và Kinh doanh", "Kinh tế vi mô 1"...).
+4. "answer" chỉ nhận "A", "B", "C" hoặc "D" (đối chiếu kỹ khớp đúng chữ cái phương án với lời giải!).
+5. "explanation" ghi đầy đủ lời giải chi tiết. Escape đúng dấu ngoặc kép (\\").
 
 CẤU TRÚC JSON CHUẨN:
 {
-  "title": "ĐỀ CUỐI KÌ SỐ 28",
-  "subject": "Khoa học dữ liệu trong Kinh tế và Kinh doanh",
-  "examCode": "28",
+  "title": "ĐỀ CUỐI KÌ SỐ 01",
+  "subject": "Kinh tế lượng",
+  "examCode": "01",
   "durationMinutes": 60,
   "note": "Không được sử dụng tài liệu",
   "questions": [
     {
       "id": 1,
-      "chapter": 2,
+      "chapter": 1,
       "question": "Nội dung đầy đủ câu hỏi số 1...",
       "options": {
         "A": "Nội dung đáp án A",
@@ -5681,8 +5934,8 @@ CẤU TRÚC JSON CHUẨN:
        ========================================================================= */
     const I18N = {
       vi: {
-        brandSub: "Ôn thi KHDL trong KT & KD",
-        navDashboard: "Bảng điều khiển",
+        brandSub: "Luyện đề kết thúc học phần NEU",
+        navDashboard: "Học phần & Đề thi",
         navLeaderboard: "Lịch sử & BXH",
         navTheory: "Lý thuyết",
         localBadge: "Lưu ngay trên máy bạn",
@@ -5690,12 +5943,14 @@ CẤU TRÚC JSON CHUẨN:
         loadExamBtn: "Tải đề mới",
         pdfExamNav: "Thi từ PDF",
         startPdfExamBtn: "Đăng file PDF thi ngay",
-        courseBadge: "Khoa học dữ liệu trong Kinh tế và Kinh doanh",
-        welcomeDesc: "Không gian luyện đề thi cuối kì chuẩn OTS Client 60 phút — nạp đề JSON hoặc đăng file PDF thi trực tiếp, chấm điểm hệ 10 & giải thích chi tiết.",
-        kpiExams: "Đề thi cuối kì",
-        kpiQuestions: "Tổng câu hỏi",
+        courseBadge: "Đại học Kinh tế Quốc dân • Luyện đề thi kết thúc học phần",
+        welcomeDesc: "Chọn học phần bên dưới để luyện đề thi kết thúc học phần chuẩn OTS Client 60 phút — nạp đề JSON hoặc đăng file PDF thi trực tiếp, chấm điểm hệ 10 & tờ Note lỗi sai.",
+        kpiSubjects: "Học phần NEU",
+        kpiExams: "Tổng đề thi",
         kpiAttempts: "Lượt đã thi",
         kpiBestOverall: "Điểm cao nhất",
+        subjectsHubTitle: "Chọn Học phần luyện thi kết thúc học phần",
+        subjectsHubSub: "Bấm vào từng ô học phần để mở danh sách đề thi, xem điểm cao nhất hoặc nạp thêm đề mới.",
         mockExamTitle: "Danh sách Đề thi cuối kì (OTS Client)",
         mockExamSub: "Chọn đề để vào thẳng phòng thi máy 60 phút, xem điểm cao nhất sau các lần thi và đối chiếu giải thích chi tiết.",
         noMaterials: "Không dùng tài liệu",
@@ -5713,15 +5968,15 @@ CẤU TRÚC JSON CHUẨN:
         backToDash: "Về Bảng điều khiển",
         restartChapter: "Luyện lại",
         lbPageTitle: "Bảng xếp hạng & Lịch sử bài làm",
-        lbPageSub: "Theo dõi điểm số cao nhất và bấm \"Xem lại\" ở bất kỳ lần làm bài nào để đối chiếu đáp án & lời giải chi tiết.",
+        lbPageSub: "Theo dõi điểm số cao nhất theo từng học phần và bấm \"Xem lại\" ở bất kỳ lần làm bài nào.",
         topScoresTitle: "Bảng xếp hạng điểm thi thử",
         recentHistoryTitle: "Lịch sử bài làm chi tiết",
-        theoryPageTitle: "Tóm tắt Lý thuyết & Công thức (8 Chương)",
-        theoryPageSub: "Hệ thống hóa kiến thức trọng tâm, cú pháp Python/NumPy/Pandas/Matplotlib và công thức ôn thi nhanh."
+        theoryPageTitle: "Tóm tắt Lý thuyết & Công thức NEU",
+        theoryPageSub: "Hệ thống hóa kiến thức trọng tâm, công thức Kinh tế lượng và cú pháp Python/Pandas ôn thi nhanh."
       },
       en: {
-        brandSub: "Data Science Exam Prep",
-        navDashboard: "Dashboard",
+        brandSub: "NEU Final Exam Simulator",
+        navDashboard: "Subjects & Exams",
         navLeaderboard: "History & Ranks",
         navTheory: "Theory",
         localBadge: "Saved locally on device",
@@ -5729,12 +5984,14 @@ CẤU TRÚC JSON CHUẨN:
         loadExamBtn: "Load Exam",
         pdfExamNav: "PDF Exam",
         startPdfExamBtn: "Upload PDF Exam",
-        courseBadge: "Data Science in Economics & Business",
-        welcomeDesc: "Dedicated 60-minute OTS Client final exam simulator — import JSON exams or upload PDFs directly with 10-point grading & explanations.",
-        kpiExams: "Final Exams",
-        kpiQuestions: "Questions",
+        courseBadge: "National Economics University • Final Exam Hub",
+        welcomeDesc: "Pick a course below to practice 60-minute OTS Client final exams — import JSON exams or upload PDFs directly with 10-point grading & mistake notes.",
+        kpiSubjects: "NEU Courses",
+        kpiExams: "Total Exams",
         kpiAttempts: "Attempts",
         kpiBestOverall: "Best Score",
+        subjectsHubTitle: "Select a NEU Course",
+        subjectsHubSub: "Click any course card to open its final exam list, track highest scores, or add new exams.",
         mockExamTitle: "Final Exam List (OTS Client)",
         mockExamSub: "Select any exam to start a 60-minute OTS simulation, track your best scores and review detailed explanations.",
         noMaterials: "Closed-book exam",
@@ -5752,13 +6009,120 @@ CẤU TRÚC JSON CHUẨN:
         backToDash: "Back to Dashboard",
         restartChapter: "Restart",
         lbPageTitle: "Leaderboard & Attempt History",
-        lbPageSub: "Track your best scores and click Review on any attempt to inspect answers and explanations.",
+        lbPageSub: "Track your best scores across courses and click Review on any attempt to inspect answers and explanations.",
         topScoresTitle: "Mock Exam Top Scores",
         recentHistoryTitle: "Detailed Attempt History",
-        theoryPageTitle: "Theory & Formula Cheat-Sheet (8 Chapters)",
-        theoryPageSub: "Core concepts, Python/NumPy/Pandas/Matplotlib syntax and exam formulas."
+        theoryPageTitle: "NEU Theory & Formula Cheat-Sheet",
+        theoryPageSub: "Core concepts, Econometrics OLS/tests formulas, and Python/Pandas exam cheat-sheets."
       }
     };
+
+    /* =========================================================================
+       4B. DANH MỤC HỌC PHẦN NEU & TÓM TẮT CÔNG THỨC KINH TẾ LƯỢNG
+       ========================================================================= */
+    const DEFAULT_SUBJECTS = [
+      {
+        id: "khdl",
+        code: "KHDL",
+        name: "Khoa học dữ liệu trong Kinh tế và Kinh doanh",
+        shortName: "Khoa học dữ liệu",
+        icon: "📊",
+        theme: "mint",
+        desc: "Python, NumPy, Pandas, Làm sạch & Biến đổi dữ liệu, Trực quan hóa, Học máy có giám sát.",
+        isDefault: true
+      },
+      {
+        id: "ktl",
+        code: "KTL",
+        name: "Kinh tế lượng",
+        shortName: "Kinh tế lượng",
+        icon: "📈",
+        theme: "teal",
+        desc: "Hồi quy 2 biến & hồi quy bội (OLS), kiểm định t/F, biến giả, đa cộng tuyến, phương sai sai số thay đổi & tự tương quan.",
+        isDefault: true
+      }
+    ];
+
+    const ECONOMETRICS_CHAPTERS = [
+      {
+        id: 1,
+        name: "Hồi quy 2 biến & OLS",
+        nameEn: "Simple Regression & OLS",
+        desc: "PRF, SRF, ước lượng OLS, định lý Gauss-Markov (BLUE) và hệ số xác định R²",
+        theoryPoints: [
+          "Hàm hồi quy tổng thể (PRF): E(Y|X) = β1 + β2·X; Mô hình tổng thể: Y_i = β1 + β2·X_i + u_i.",
+          "Ước lượng OLS cực tiểu hóa tổng bình phương phần dư RSS = Σ e_i² = Σ (Y_i − Ŷ_i)².",
+          "Định lý Gauss-Markov: Khi thỏa các giả thiết cổ điển (tuyến tính, E(u|X)=0, Var(u|X)=σ² không đổi, Cov(u_i,u_j)=0), ước lượng OLS là BLUE (tuyến tính, không chệch, có phương sai nhỏ nhất).",
+          "Phân tích phương sai: TSS = ESS + RSS; Hệ số xác định R² = ESS / TSS = 1 − RSS / TSS ∈ [0, 1] cho biết tỷ lệ % biến thiên của Y được giải thích bởi X."
+        ],
+        code: `β̂2 = Σ(X_i - X̄)(Y_i - Ȳ) / Σ(X_i - X̄)²\nβ̂1 = Ȳ - β̂2·X̄\nTSS = ESS + RSS   |   R² = ESS / TSS = 1 - RSS / TSS\nσ̂² = RSS / (n - 2)`
+      },
+      {
+        id: 2,
+        name: "Hồi quy bội & R² hiệu chỉnh",
+        nameEn: "Multiple Regression & Adjusted R²",
+        desc: "Diễn giải hệ số riêng phần, bậc tự do (n−k), so sánh mô hình bằng R̄²",
+        theoryPoints: [
+          "Mô hình hồi quy k tham số: Y = β1 + β2·X2 + ... + βk·Xk + u (bậc tự do df = n − k).",
+          "β̂j đo tác động riêng phần của Xj lên Y khi giữ các biến giải thích khác không đổi (ceteris paribus).",
+          "Thêm biến mới vào mô hình luôn làm R² tăng hoặc không đổi, vì vậy cần dùng R² hiệu chỉnh (Adjusted R̄²) để so sánh các mô hình có số biến giải thích khác nhau.",
+          "R̄² chỉ tăng khi biến thêm vào có |t| > 1 (tức F riêng phần > 1)."
+        ],
+        code: `df = n - k    (k = số hệ số hồi quy kể cả hệ số chặn)\nσ̂² = RSS / (n - k)\nR̄² = 1 - (1 - R²)·(n - 1)/(n - k)`
+      },
+      {
+        id: 3,
+        name: "Kiểm định giả thuyết t & F",
+        nameEn: "t-Test & F-Test Inference",
+        desc: "Kiểm định ý nghĩa từng hệ số (t), sự phù hợp toàn mô hình (F), kiểm định thu hẹp (Wald)",
+        theoryPoints: [
+          "Kiểm định ý nghĩa thống kê 1 hệ số H0: βj = βj* dùng thống kê t = (β̂j − βj*) / se(β̂j) ~ t(n − k). Bác bỏ H0 nếu |t| > t_(α/2; n−k) hoặc p-value < α.",
+          "Khoảng tin cậy 2 phía (1−α) cho βj: β̂j ± t_(α/2; n−k) · se(β̂j).",
+          "Kiểm định sự phù hợp của hàm hồi quy H0: β2 = β3 = ... = βk = 0 (tức R² = 0) dùng thống kê F = [R²/(k−1)] / [(1−R²)/(n−k)] ~ F(k−1, n−k).",
+          "Kiểm định ràng buộc thu hẹp (m ràng buộc): F = [(RSS_R − RSS_UR)/m] / [RSS_UR/(n − k_UR)] = [(R²_UR − R²_R)/m] / [(1 − R²_UR)/(n − k_UR)]."
+        ],
+        code: `t = (β̂j - βj*) / se(β̂j)   ~ t(n - k)\nF_toàn_mô_hình = (R² / (k-1)) / ((1 - R²) / (n-k))\nF_thu_hẹp = ((RSS_R - RSS_UR)/m) / (RSS_UR/(n - k_UR))\nQuy tắc nhanh: p-value < α  ⇒  Bác bỏ H0`
+      },
+      {
+        id: 4,
+        name: "Biến giả (Dummy) & Dạng hàm Log",
+        nameEn: "Dummy Variables & Log Models",
+        desc: "Bẫy biến giả, biến tương tác, diễn giải Log-Log, Log-Lin, Lin-Log",
+        theoryPoints: [
+          "Quy tắc tránh bẫy biến giả (Dummy Variable Trap): Một biến định tính có m phạm trù chỉ đưa tối đa (m − 1) biến giả vào mô hình có hệ số chặn.",
+          "Log-Log (lnY = β1 + β2·lnX): β2 là hệ số co giãn — X tăng 1% thì Y thay đổi trung bình β2%.",
+          "Log-Lin (lnY = β1 + β2·X): X tăng 1 đơn vị thì Y thay đổi trung bình (100·β2)% (bán co giãn).",
+          "Lin-Log (Y = β1 + β2·lnX): X tăng 1% thì Y thay đổi trung bình (β2 / 100) đơn vị."
+        ],
+        code: `Log-Log : X ↑ 1%      ⇒ Y thay đổi β2 %\nLog-Lin : X ↑ 1 đv    ⇒ Y thay đổi (100·β2) %\nLin-Log : X ↑ 1%      ⇒ Y thay đổi (β2 / 100) đv\nSố biến giả tối đa (có hệ số chặn) = m - 1`
+      },
+      {
+        id: 5,
+        name: "Đa cộng tuyến (Multicollinearity)",
+        nameEn: "Multicollinearity & VIF",
+        desc: "Hậu quả, dấu hiệu (R² cao nhưng t thấp), nhân tử phóng đại phương sai VIF",
+        theoryPoints: [
+          "Đa cộng tuyến hoàn hảo: không thể ước lượng OLS. Đa cộng tuyến không hoàn hảo: ước lượng OLS vẫn KHÔNG CHỆCH và vẫn BLUE, nhưng phương sai & sai số chuẩn se(β̂j) lớn.",
+          "Dấu hiệu: R² cao, F có ý nghĩa thống kê, nhưng nhiều thống kê t riêng lẻ nhỏ (không có ý nghĩa), hệ số hồi quy nhạy cảm khi thêm/bớt quan sát.",
+          "Nhân tử phóng đại phương sai: VIF_j = 1 / (1 − R_j²). Thường VIF > 10 (hoặc R_j² > 0.9) báo hiệu đa cộng tuyến nghiêm trọng.",
+          "Khắc phục: tăng cỡ mẫu, bỏ bớt biến gây đa cộng tuyến (chú ý tránh sai lệch bỏ sót biến), kết hợp biến hoặc lấy sai phân."
+        ],
+        code: `VIF_j = 1 / (1 - R_j²)\nVIF > 10  ⇒ Đa cộng tuyến cao (cần xử lý)\nLưu ý: Đa cộng tuyến KHÔNG làm ước lượng OLS bị chệch!`
+      },
+      {
+        id: 6,
+        name: "PSSS thay đổi & Tự tương quan",
+        nameEn: "Heteroskedasticity & Autocorrelation",
+        desc: "Kiểm định White, Breusch-Pagan, Durbin-Watson (DW), Breusch-Godfrey (BG)",
+        theoryPoints: [
+          "Phương sai sai số thay đổi (Heteroskedasticity) & Tự tương quan (Autocorrelation): ước lượng OLS vẫn KHÔNG CHỆCH nhưng KHÔNG CÒN HIỆU QUẢ (không còn phương sai nhỏ nhất), và se(β̂j) bị chệch → kiểm định t, F không đáng tin cậy.",
+          "Phát hiện PSSS thay đổi: Kiểm định White (n·R² ~ χ²), Breusch-Pagan-Godfrey, Park, Glejser. Khắc phục: dùng sai số chuẩn vững White (Robust SE) hoặc WLS/GLS.",
+          "Phát hiện Tự tương quan bậc 1: Thống kê Durbin-Watson d ≈ 2(1 − ρ̂). Nếu d ≈ 2 → không có tự tương quan bậc 1; d gần 0 → tự tương quan dương; d gần 4 → tự tương quan âm.",
+          "Kiểm định Breusch-Godfrey (BG): phát hiện tự tương quan bậc p bất kỳ và dùng được cả khi có biến trễ của Y (n·R² ~ χ²(p))."
+        ],
+        code: `White / BPG / BG test:  LM = n·R² ~ χ²(df)\n  p-value < α ⇒ Có khuyết tật (bác bỏ H0)\nDurbin-Watson: d ≈ 2(1 - ρ̂)\n  d ≈ 2: Không tự tương quan | d → 0: Dương (+) | d → 4: Âm (-)`
+      }
+    ];
 
     /* =========================================================================
        5. STORAGE & GLOBAL STATE
@@ -5771,17 +6135,23 @@ CẤU TRÚC JSON CHUẨN:
       CHAPTER_PROG: "khdl_neu_chapter_prog_v1",
       PREFS: "khdl_neu_prefs_v1",
       STUDENT: "khdl_neu_student_v1",
-      EXAM_NOTES: "khdl_neu_exam_notes_v1"
+      EXAM_NOTES: "khdl_neu_exam_notes_v1",
+      SUBJECTS: "neu_exam_subjects_v1"
     };
 
     const app = {
       screen: "dashboard",
+      activeSubjectId: null,      // null = Subject Hub Grid; "khdl" / "ktl" / custom id = inside that subject
+      customSubjects: [],
       dashExamQuery: "",
+      lbSubjectFilter: "all",
+      mgrSubjectFilter: "all",
+      theorySubjectId: "khdl",
       prefs: { lang: "vi", sound: true, softMode: false, examSort: "newest" },
       student: { id: "11220001", name: "Nguyễn Thanh Nhàn", dob: "01/01/2004" },
       savedExams: [],
       customChapterQuestions: [], // extra questions imported specifically for chapter practice
-      examNotes: {},              // { [noteKey]: { text, updatedAt, examTitle } }
+      examNotes: {},              // { [noteKey]: { text, html, updatedAt, examTitle } }
       noteModalExam: null,
       history: [],
       historyModeFilter: "all",   // "all" | "mock" | "chapter"
@@ -5935,8 +6305,161 @@ CẤU TRÚC JSON CHUẨN:
     }
 
     /* =========================================================================
-       7. DATA AGGREGATORS (EXAMS & CHAPTER QUESTION BANKS)
+       7. DATA AGGREGATORS (SUBJECTS, EXAMS & ATTEMPTS)
        ========================================================================= */
+    function getAllSubjects() {
+      const builtInIds = new Set(DEFAULT_SUBJECTS.map((s) => s.id));
+      const extras = (app.customSubjects || []).filter((s) => s && s.id && !builtInIds.has(s.id));
+      return [...DEFAULT_SUBJECTS, ...extras];
+    }
+
+    function getSubjectById(id) {
+      return getAllSubjects().find((s) => s.id === id) || DEFAULT_SUBJECTS[0];
+    }
+
+    function inferExamSubjectId(ex) {
+      if (!ex) return "khdl";
+      const allSubs = getAllSubjects();
+      if (ex.subjectId && allSubs.some((s) => s.id === ex.subjectId)) return ex.subjectId;
+      if (ex.isDefault) return "khdl";
+      const hay = `${ex.subject || ""} ${ex.title || ""}`.toLowerCase();
+      if (hay.includes("kinh tế lượng") || hay.includes("kinh te luong") || hay.includes("econometrics") || /\bktl\b/i.test(hay)) {
+        return "ktl";
+      }
+      const matched = allSubs.find((s) =>
+        s.id !== "khdl" && (
+          hay.includes(s.name.toLowerCase()) ||
+          (s.code && s.code.length >= 2 && new RegExp(`\\b${s.code.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i").test(hay))
+        )
+      );
+      return matched ? matched.id : "khdl";
+    }
+
+    function inferHistorySubjectId(rec) {
+      if (!rec) return "khdl";
+      if (rec.subjectId && getAllSubjects().some((s) => s.id === rec.subjectId)) return rec.subjectId;
+      if (rec.examSnapshot) return inferExamSubjectId(rec.examSnapshot);
+      const ex = getAllExams().find((e) => e.id === rec.examId);
+      if (ex) return inferExamSubjectId(ex);
+      const hay = `${rec.label || ""}`.toLowerCase();
+      if (hay.includes("kinh tế lượng") || hay.includes("kinh te luong") || /\bktl\b/i.test(hay)) return "ktl";
+      return "khdl";
+    }
+
+    function getExamsBySubject(subjectId) {
+      return getAllExams().filter((ex) => inferExamSubjectId(ex) === subjectId);
+    }
+
+    function getSubjectStats(subjectId) {
+      const exams = getExamsBySubject(subjectId);
+      const qTotal = exams.reduce((s, e) => s + (e.questions?.length || 0), 0);
+      const attempts = app.history.filter((h) => h.mode === "mock" && inferHistorySubjectId(h) === subjectId);
+      const bestScore = attempts.length > 0 ? Math.max(...attempts.map((h) => Number(h.score))) : -1;
+      return { examCount: exams.length, qTotal, attemptCount: attempts.length, bestScore };
+    }
+
+    function populateSubjectSelect(selectEl, { includeAll = false, allLabel = "Tất cả học phần", selected = null } = {}) {
+      if (!selectEl) return;
+      const subs = getAllSubjects();
+      const opts = [];
+      if (includeAll) opts.push(`<option value="all">${escapeHtml(allLabel)}</option>`);
+      subs.forEach((s) => {
+        opts.push(`<option value="${escapeHtml(s.id)}">${s.icon} ${escapeHtml(s.name)} (${escapeHtml(s.code)})</option>`);
+      });
+      selectEl.innerHTML = opts.join("");
+      if (selected && (selected === "all" || subs.some((s) => s.id === selected))) {
+        selectEl.value = selected;
+      } else if (!includeAll && subs.length > 0) {
+        selectEl.value = subs[0].id;
+      }
+    }
+
+    function openSubjectHub() {
+      app.activeSubjectId = null;
+      app.dashExamQuery = "";
+      const sInp = document.getElementById("dashExamSearch");
+      if (sInp) sInp.value = "";
+      renderDashboard();
+    }
+
+    function openSubjectDetail(subjectId) {
+      app.activeSubjectId = subjectId;
+      app.dashExamQuery = "";
+      const sInp = document.getElementById("dashExamSearch");
+      if (sInp) sInp.value = "";
+      renderDashboard();
+    }
+
+    function openAddSubjectModal() {
+      document.getElementById("newSubNameInput").value = "";
+      document.getElementById("newSubCodeInput").value = "";
+      document.getElementById("newSubDescInput").value = "";
+      document.getElementById("addSubjectAlert").className = "form-alert";
+      document.getElementById("addSubjectAlert").textContent = "";
+      document.getElementById("addSubjectModal").classList.add("open");
+      setTimeout(() => document.getElementById("newSubNameInput").focus(), 60);
+    }
+
+    function closeAddSubjectModal() {
+      document.getElementById("addSubjectModal")?.classList.remove("open");
+    }
+
+    function createCustomSubject() {
+      const name = document.getElementById("newSubNameInput").value.trim();
+      const codeRaw = document.getElementById("newSubCodeInput").value.trim();
+      const icon = document.getElementById("newSubIconSelect").value || "📘";
+      const theme = document.getElementById("newSubThemeSelect").value || "mint";
+      const desc = document.getElementById("newSubDescInput").value.trim() || "Luyện đề thi kết thúc học phần NEU chuẩn OTS Client 60 phút.";
+      const al = document.getElementById("addSubjectAlert");
+      al.className = "form-alert";
+      if (!name) {
+        al.className = "form-alert error";
+        al.textContent = "Vui lòng nhập tên học phần NEU (ví dụ: Kinh tế vi mô 1).";
+        return;
+      }
+      const code = (codeRaw || name.split(/\s+/).map((w) => w[0]).join("").slice(0, 6)).toUpperCase();
+      const newSub = {
+        id: `sub-${Date.now()}`,
+        code,
+        name,
+        shortName: name.length > 22 ? `${name.slice(0, 22)}…` : name,
+        icon,
+        theme,
+        desc,
+        isDefault: false
+      };
+      app.customSubjects.push(newSub);
+      lsSet(STORAGE.SUBJECTS, app.customSubjects);
+      closeAddSubjectModal();
+      openSubjectDetail(newSub.id);
+      showToast(`✨ Đã thêm học phần "${name}"!`);
+    }
+
+    function deleteCustomSubject(subjectId) {
+      const target = app.customSubjects.find((s) => s.id === subjectId);
+      if (!target) return;
+      const examsCount = getExamsBySubject(subjectId).length;
+      openConfirm({
+        title: "Xóa học phần tự thêm",
+        msg: examsCount > 0
+          ? `Xóa ô học phần "${target.name}"? (${examsCount} đề đã lưu trong môn này sẽ được chuyển về môn Khoa học dữ liệu để không bị mất dữ liệu).`
+          : `Bạn có chắc muốn xóa ô học phần "${target.name}" không?`,
+        okText: "🗑 Xóa học phần",
+        showStats: false,
+        onOk: () => {
+          app.savedExams.forEach((ex) => {
+            if (ex.subjectId === subjectId) ex.subjectId = "khdl";
+          });
+          lsSet(STORAGE.EXAMS, app.savedExams);
+          app.customSubjects = app.customSubjects.filter((s) => s.id !== subjectId);
+          lsSet(STORAGE.SUBJECTS, app.customSubjects);
+          if (app.activeSubjectId === subjectId) app.activeSubjectId = null;
+          renderDashboard();
+          showToast(`🗑 Đã xóa học phần "${target.name}".`);
+        }
+      });
+    }
+
     function getExamTimestamp(ex, fallbackIdx = 0) {
       if (Number.isFinite(Number(ex.createdAt)) && Number(ex.createdAt) > 0) return Number(ex.createdAt);
       const m = String(ex.id || "").match(/^custom-(\d{10,})$/);
@@ -6177,8 +6700,8 @@ CẤU TRÚC JSON CHUẨN:
        9. RENDER DASHBOARD, LEADERBOARD, THEORY
        ========================================================================= */
     function renderDashboard() {
-      const exams = getAllExams();
-      const pool = getAllQuestionsPool();
+      const subs = getAllSubjects();
+      const allExams = getAllExams();
       const mockHistory = app.history.filter((h) => h.mode === "mock");
 
       document.getElementById("welcomeHeading").textContent =
@@ -6186,139 +6709,279 @@ CẤU TRÚC JSON CHUẨN:
           ? `Welcome back, ${app.student.name || "Student"}!`
           : `Chào mừng trở lại, ${app.student.name || "bạn"}!`;
 
-      document.getElementById("kpiExams").textContent = exams.length;
-      document.getElementById("kpiQuestions").textContent = pool.length;
+      document.getElementById("kpiSubjects").textContent = subs.length;
+      document.getElementById("kpiExams").textContent = allExams.length;
       document.getElementById("kpiAttempts").textContent = mockHistory.length;
       document.getElementById("kpiBestOverall").textContent =
         mockHistory.length > 0 ? Math.max(...mockHistory.map((h) => Number(h.score))).toFixed(2) : "—";
 
-      const dashSortSel = document.getElementById("dashExamSortSelect");
-      if (dashSortSel) dashSortSel.value = app.prefs.examSort || "newest";
+      const hubView = document.getElementById("dashSubjectsHubView");
+      const examsView = document.getElementById("dashSubjectExamsView");
 
-      // Filter by search query
-      const q = (app.dashExamQuery || "").trim().toLowerCase();
-      const filtered = q
-        ? exams.filter((ex) =>
-            `${ex.title} ${ex.examCode} ${ex.subject || ""}`.toLowerCase().includes(q)
-          )
-        : exams;
-
-      const listEl = document.getElementById("dashExamList");
-      const dupeCount = countDuplicateCustomExams();
-      let html = "";
-
-      if (dupeCount > 0 && !q) {
-        html += `
-          <div class="final-exam-row" style="background: var(--warning-bg); border-color: var(--warning); padding: 11px 15px;">
-            <div style="font-size: 13px; font-weight: 700; color: var(--warning);">
-              ⚠️ Phát hiện <strong>${dupeCount} đề tự thêm bị trùng lặp</strong> — nhấn để xóa gọn và giữ lại 1 bản duy nhất.
-            </div>
-            <button type="button" class="btn btn-warning-active btn-sm" id="dashDedupeBtn" style="white-space: nowrap;">🧹 Xóa ${dupeCount} đề trùng</button>
-          </div>
-        `;
+      // Validate activeSubjectId if set
+      if (app.activeSubjectId && !subs.some((s) => s.id === app.activeSubjectId)) {
+        app.activeSubjectId = null;
       }
 
-      if (filtered.length === 0) {
-        html += `<div class="empty-state">Không tìm thấy đề thi nào khớp với từ khóa "${escapeHtml(app.dashExamQuery)}".</div>`;
-      } else {
-        html += filtered.map((ex) => {
-          const st = getExamAttemptStats(ex.id);
-          const upTime = formatExamUploadTime(ex);
-          let bestCls = "";
-          let bestMain = app.prefs.lang === "en" ? "Not taken" : "Chưa thi";
-          let bestSub = app.prefs.lang === "en" ? "0 attempts" : "Chưa có điểm";
-          if (st.count > 0) {
-            bestCls = st.bestScore >= 8 ? "score-high" : (st.bestScore >= 5 ? "score-mid" : "score-low");
-            bestMain = `${st.bestScore.toFixed(2)} / 10`;
-            bestSub = app.prefs.lang === "en"
-              ? `Best (${st.count} ${st.count === 1 ? "try" : "tries"})`
-              : `Cao nhất (${st.count} lần)`;
-          }
-          const canRev = st.bestRecord && hasReviewData(st.bestRecord);
+      if (!app.activeSubjectId) {
+        // VIEW A: MULTI-SUBJECT HUB (CÁC Ô HỌC PHẦN NEU)
+        hubView.style.display = "";
+        examsView.style.display = "none";
+
+        const hubGrid = document.getElementById("subjectsHubGrid");
+        const cardsHtml = subs.map((sub) => {
+          const st = getSubjectStats(sub.id);
+          const bestText = st.bestScore >= 0 ? st.bestScore.toFixed(2) : "—";
+          const themeCls = `theme-${sub.theme || "mint"}`;
           return `
-            <div class="final-exam-row" data-exam-id="${escapeHtml(ex.id)}">
-              <div class="final-exam-left">
-                <div class="exam-code-tile">
-                  <small>Mã đề</small>
-                  <strong>${escapeHtml(ex.examCode || "?")}</strong>
-                </div>
-                <div class="final-exam-meta">
-                  <div class="final-exam-title-row">
-                    <span class="final-exam-title">${escapeHtml(ex.title)}</span>
-                    ${ex.isDefault
-                      ? `<span class="tag-pill default">Đề mặc định</span>`
-                      : `<span class="tag-pill chapter-tag">Đề tự thêm</span>`}
-                  </div>
-                  <div class="final-exam-sub">
-                    <span>📝 ${ex.questions.length} ${app.prefs.lang === "en" ? "questions" : "câu"}</span>
-                    <span>⏱️ ${ex.durationMinutes} ${app.prefs.lang === "en" ? "min" : "phút"}</span>
-                    <span>📊 ${st.count} ${app.prefs.lang === "en" ? "attempts" : "lượt thi"}</span>
-                    ${upTime ? `<span>🕒 ${upTime}</span>` : ""}
-                  </div>
+            <div class="subject-card" data-sub-id="${escapeHtml(sub.id)}" role="button" tabindex="0">
+              <div class="subject-card-top">
+                <div class="subject-card-icon ${themeCls}">${sub.icon}</div>
+                <div class="subject-card-info">
+                  <span class="subject-code-tag">${escapeHtml(sub.code)}</span>
+                  <div class="subject-card-title">${escapeHtml(sub.name)}</div>
+                  <div class="subject-card-desc">${escapeHtml(sub.desc || "")}</div>
                 </div>
               </div>
-              <div class="final-exam-right">
-                <div class="exam-best-box ${bestCls}" title="Điểm cao nhất trong các lần thi đề này">
-                  <span class="best-lbl">🏅 ${bestSub}</span>
-                  <span class="best-val">${bestMain}</span>
+              <div class="subject-card-stats">
+                <div class="subject-stat-item">
+                  <strong>${st.examCount}</strong>
+                  <span>${app.prefs.lang === "en" ? "Exams" : "Đề thi"}</span>
                 </div>
-                <div class="final-exam-actions">
-                  <button type="button" class="btn btn-primary btn-sm dash-start-exam-btn" data-id="${escapeHtml(ex.id)}">🚀 ${app.prefs.lang === "en" ? "Start" : "Thi ngay"}</button>
-                  <button type="button" class="btn btn-outline btn-sm dash-note-exam-btn ${hasExamNote(ex) ? "btn-has-note" : ""}" data-id="${escapeHtml(ex.id)}" title="${hasExamNote(ex) ? "Xem / sửa tờ Note lỗi sai đã lưu của đề này" : "Mở tờ Note lỗi sai cho đề này"}">📒 ${hasExamNote(ex) ? "Note ✓" : "Note"}</button>
-                  ${canRev ? `<button type="button" class="btn btn-soft btn-sm dash-review-best-btn" data-rid="${escapeHtml(st.bestRecord.id)}" title="Xem lại bài đạt điểm cao nhất">👁️ Xem lại</button>` : ""}
-                  ${!ex.isDefault ? `<button type="button" class="btn btn-danger-outline btn-sm dash-del-exam-btn" data-id="${escapeHtml(ex.id)}" title="Xóa đề này">🗑</button>` : ""}
+                <div class="subject-stat-item">
+                  <strong>${st.attemptCount}</strong>
+                  <span>${app.prefs.lang === "en" ? "Attempts" : "Lượt thi"}</span>
                 </div>
+                <div class="subject-stat-item">
+                  <strong>${bestText}</strong>
+                  <span>${app.prefs.lang === "en" ? "Best" : "Cao nhất"}</span>
+                </div>
+              </div>
+              <div class="subject-card-foot">
+                <span style="font-size: 12.5px; font-weight: 800; color: var(--primary-dark);">
+                  📂 ${st.examCount > 0 ? `Mở kho ${st.examCount} đề →` : "Mở & thêm đề ngay →"}
+                </span>
+                ${!sub.isDefault
+                  ? `<button type="button" class="btn btn-danger-outline btn-sm hub-del-sub-btn" data-sub-id="${escapeHtml(sub.id)}" title="Xóa học phần này" style="padding: 3px 8px; font-size: 11.5px;">🗑</button>`
+                  : `<span style="font-size: 11.5px; color: var(--text-muted); font-weight: 700;">OTS 60p</span>`
+                }
               </div>
             </div>
           `;
         }).join("");
+
+        const addCardHtml = `
+          <div class="subject-card subject-add-card" id="hubAddSubjectCard" role="button" tabindex="0">
+            <div style="font-size: 30px; line-height: 1; margin-bottom: 4px;">➕</div>
+            <div style="font-size: 15.5px; font-weight: 900; color: var(--primary-dark);">Thêm học phần NEU mới</div>
+            <div style="font-size: 12.5px; color: var(--text-muted); font-weight: 600; max-width: 240px;">
+              Tạo ô riêng cho Kinh tế vi mô, Xác suất thống kê, Marketing, Tài chính...
+            </div>
+          </div>
+        `;
+
+        hubGrid.innerHTML = cardsHtml + addCardHtml;
+
+        hubGrid.querySelectorAll(".subject-card[data-sub-id]").forEach((card) => {
+          const openIt = () => openSubjectDetail(card.dataset.subId);
+          card.addEventListener("click", (e) => {
+            if (e.target.closest(".hub-del-sub-btn")) return;
+            openIt();
+          });
+          card.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openIt(); }
+          });
+        });
+
+        hubGrid.querySelectorAll(".hub-del-sub-btn").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            deleteCustomSubject(btn.dataset.subId);
+          });
+        });
+
+        const addCard = document.getElementById("hubAddSubjectCard");
+        addCard?.addEventListener("click", openAddSubjectModal);
+        addCard?.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openAddSubjectModal(); }
+        });
+      } else {
+        // VIEW B: DANH SÁCH ĐỀ THI CỦA 1 HỌC PHẦN ĐANG CHỌN
+        hubView.style.display = "none";
+        examsView.style.display = "";
+
+        const activeSub = getSubjectById(app.activeSubjectId);
+        const subjectExams = getExamsBySubject(activeSub.id);
+
+        // Quick 1-click subject switcher pills
+        const pillsWrap = document.getElementById("dashSubjectPills");
+        pillsWrap.innerHTML = subs.map((s) => {
+          const cnt = getExamsBySubject(s.id).length;
+          return `
+            <button type="button" class="subject-pill ${s.id === activeSub.id ? "active" : ""}" data-sub-id="${escapeHtml(s.id)}">
+              <span>${s.icon}</span>
+              <span>${escapeHtml(s.shortName || s.name)}</span>
+              <span style="opacity:0.8; font-size:11px;">(${cnt})</span>
+            </button>
+          `;
+        }).join("") + `<button type="button" class="subject-pill" id="pillAddSubjectBtn" style="border-style:dashed;">＋ Thêm môn</button>`;
+
+        pillsWrap.querySelectorAll(".subject-pill[data-sub-id]").forEach((btn) => {
+          btn.addEventListener("click", () => openSubjectDetail(btn.dataset.subId));
+        });
+        document.getElementById("pillAddSubjectBtn")?.addEventListener("click", openAddSubjectModal);
+
+        document.getElementById("activeSubjectExamHeading").textContent = `${activeSub.icon} ${activeSub.name}`;
+        document.getElementById("activeSubjectExamSub").textContent =
+          activeSub.desc || "Chọn đề để vào thẳng phòng thi máy 60 phút, xem điểm cao nhất sau các lần thi và đối chiếu giải thích chi tiết.";
+
+        const dashSortSel = document.getElementById("dashExamSortSelect");
+        if (dashSortSel) dashSortSel.value = app.prefs.examSort || "newest";
+
+        // Filter by search query
+        const q = (app.dashExamQuery || "").trim().toLowerCase();
+        const filtered = q
+          ? subjectExams.filter((ex) =>
+              `${ex.title} ${ex.examCode} ${ex.subject || ""}`.toLowerCase().includes(q)
+            )
+          : subjectExams;
+
+        const listEl = document.getElementById("dashExamList");
+        const dupeCount = countDuplicateCustomExams();
+        let html = "";
+
+        if (dupeCount > 0 && !q) {
+          html += `
+            <div class="final-exam-row" style="background: var(--warning-bg); border-color: var(--warning); padding: 11px 15px;">
+              <div style="font-size: 13px; font-weight: 700; color: var(--warning);">
+                ⚠️ Phát hiện <strong>${dupeCount} đề tự thêm bị trùng lặp</strong> — nhấn để xóa gọn và giữ lại 1 bản duy nhất.
+              </div>
+              <button type="button" class="btn btn-warning-active btn-sm" id="dashDedupeBtn" style="white-space: nowrap;">🧹 Xóa ${dupeCount} đề trùng</button>
+            </div>
+          `;
+        }
+
+        if (subjectExams.length === 0 && !q) {
+          html += `
+            <div class="empty-state" style="padding: 32px 20px; border: 2px dashed var(--border-soft); border-radius: 14px; background: var(--bg-subtle);">
+              <div style="font-size: 38px; margin-bottom: 8px;">${activeSub.icon}</div>
+              <div style="font-size: 16px; font-weight: 900; color: var(--primary-dark); margin-bottom: 6px;">
+                Kho đề môn ${escapeHtml(activeSub.name)} đang trống
+              </div>
+              <div style="font-size: 13px; color: var(--text-muted); max-width: 470px; margin: 0 auto 16px; line-height: 1.55;">
+                Bạn có thể tải file <strong>PDF đề thi ${escapeHtml(activeSub.shortName || activeSub.name)}</strong> lên làm bài trực tiếp ngay (chọn A/B/C/D cột trái), hoặc dán mã <strong>JSON</strong> để lưu lâu dài vào môn này!
+              </div>
+              <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary" id="emptySubjectPdfBtn">📄 Đăng file PDF đề ${escapeHtml(activeSub.shortName || activeSub.code)}</button>
+                <button type="button" class="btn btn-soft" id="emptySubjectJsonBtn">➕ Nạp đề ${escapeHtml(activeSub.shortName || activeSub.code)} (JSON)</button>
+              </div>
+            </div>
+          `;
+        } else if (filtered.length === 0) {
+          html += `<div class="empty-state">Không tìm thấy đề thi nào trong môn ${escapeHtml(activeSub.name)} khớp với "${escapeHtml(app.dashExamQuery)}".</div>`;
+        } else {
+          html += filtered.map((ex) => {
+            const st = getExamAttemptStats(ex.id);
+            const upTime = formatExamUploadTime(ex);
+            let bestCls = "";
+            let bestMain = app.prefs.lang === "en" ? "Not taken" : "Chưa thi";
+            let bestSub = app.prefs.lang === "en" ? "0 attempts" : "Chưa có điểm";
+            if (st.count > 0) {
+              bestCls = st.bestScore >= 8 ? "score-high" : (st.bestScore >= 5 ? "score-mid" : "score-low");
+              bestMain = `${st.bestScore.toFixed(2)} / 10`;
+              bestSub = app.prefs.lang === "en"
+                ? `Best (${st.count} ${st.count === 1 ? "try" : "tries"})`
+                : `Cao nhất (${st.count} lần)`;
+            }
+            const canRev = st.bestRecord && hasReviewData(st.bestRecord);
+            return `
+              <div class="final-exam-row" data-exam-id="${escapeHtml(ex.id)}">
+                <div class="final-exam-left">
+                  <div class="exam-code-tile">
+                    <small>Mã đề</small>
+                    <strong>${escapeHtml(ex.examCode || "?")}</strong>
+                  </div>
+                  <div class="final-exam-meta">
+                    <div class="final-exam-title-row">
+                      <span class="final-exam-title">${escapeHtml(ex.title)}</span>
+                      ${ex.isDefault
+                        ? `<span class="tag-pill default">Đề mặc định</span>`
+                        : `<span class="tag-pill chapter-tag">Đề tự thêm</span>`}
+                    </div>
+                    <div class="final-exam-sub">
+                      <span>📝 ${ex.questions.length} ${app.prefs.lang === "en" ? "questions" : "câu"}</span>
+                      <span>⏱️ ${ex.durationMinutes} ${app.prefs.lang === "en" ? "min" : "phút"}</span>
+                      <span>📊 ${st.count} ${app.prefs.lang === "en" ? "attempts" : "lượt thi"}</span>
+                      ${upTime ? `<span>🕒 ${upTime}</span>` : ""}
+                    </div>
+                  </div>
+                </div>
+                <div class="final-exam-right">
+                  <div class="exam-best-box ${bestCls}" title="Điểm cao nhất trong các lần thi đề này">
+                    <span class="best-lbl">🏅 ${bestSub}</span>
+                    <span class="best-val">${bestMain}</span>
+                  </div>
+                  <div class="final-exam-actions">
+                    <button type="button" class="btn btn-primary btn-sm dash-start-exam-btn" data-id="${escapeHtml(ex.id)}">🚀 ${app.prefs.lang === "en" ? "Start" : "Thi ngay"}</button>
+                    <button type="button" class="btn btn-outline btn-sm dash-note-exam-btn ${hasExamNote(ex) ? "btn-has-note" : ""}" data-id="${escapeHtml(ex.id)}" title="${hasExamNote(ex) ? "Xem / sửa tờ Note lỗi sai đã lưu của đề này" : "Mở tờ Note lỗi sai cho đề này"}">📒 ${hasExamNote(ex) ? "Note ✓" : "Note"}</button>
+                    ${canRev ? `<button type="button" class="btn btn-soft btn-sm dash-review-best-btn" data-rid="${escapeHtml(st.bestRecord.id)}" title="Xem lại bài đạt điểm cao nhất">👁️ Xem lại</button>` : ""}
+                    ${!ex.isDefault ? `<button type="button" class="btn btn-danger-outline btn-sm dash-del-exam-btn" data-id="${escapeHtml(ex.id)}" title="Xóa đề này">🗑</button>` : ""}
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join("");
+        }
+
+        listEl.innerHTML = html;
+
+        document.getElementById("emptySubjectPdfBtn")?.addEventListener("click", openPdfExamModal);
+        document.getElementById("emptySubjectJsonBtn")?.addEventListener("click", () => openManagerModal("import"));
+
+        document.getElementById("dashDedupeBtn")?.addEventListener("click", () => {
+          const seen = new Set(DEFAULT_EXAMS.map(getExamSignature));
+          const kept = [];
+          let removed = 0;
+          app.savedExams.forEach((ex) => {
+            const sig = getExamSignature(ex);
+            if (seen.has(sig)) removed++;
+            else { seen.add(sig); kept.push(ex); }
+          });
+          app.savedExams = kept;
+          lsSet(STORAGE.EXAMS, app.savedExams);
+          renderDashboard();
+          if (document.getElementById("managerModal").classList.contains("open")) renderSavedExamsModal();
+          showToast(`🧹 Đã xóa gọn ${removed} đề bị trùng lặp!`);
+        });
+
+        listEl.querySelectorAll(".dash-start-exam-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const ex = subjectExams.find((x) => x.id === btn.dataset.id);
+            if (!ex) return;
+            app.selectedDashExamId = ex.id;
+            enterOtsRoom(ex);
+          });
+        });
+
+        listEl.querySelectorAll(".dash-note-exam-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const ex = subjectExams.find((x) => x.id === btn.dataset.id);
+            if (ex) openExamNoteModal(ex);
+          });
+        });
+
+        listEl.querySelectorAll(".dash-review-best-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            openHistoryReview(btn.dataset.rid);
+          });
+        });
+
+        listEl.querySelectorAll(".dash-del-exam-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            deleteCustomExamById(btn.dataset.id);
+          });
+        });
       }
-
-      listEl.innerHTML = html;
-
-      document.getElementById("dashDedupeBtn")?.addEventListener("click", () => {
-        const seen = new Set(DEFAULT_EXAMS.map(getExamSignature));
-        const kept = [];
-        let removed = 0;
-        app.savedExams.forEach((ex) => {
-          const sig = getExamSignature(ex);
-          if (seen.has(sig)) removed++;
-          else { seen.add(sig); kept.push(ex); }
-        });
-        app.savedExams = kept;
-        lsSet(STORAGE.EXAMS, app.savedExams);
-        renderDashboard();
-        if (document.getElementById("managerModal").classList.contains("open")) renderSavedExamsModal();
-        showToast(`🧹 Đã xóa gọn ${removed} đề bị trùng lặp!`);
-      });
-
-      listEl.querySelectorAll(".dash-start-exam-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const ex = exams.find((x) => x.id === btn.dataset.id);
-          if (!ex) return;
-          app.selectedDashExamId = ex.id;
-          enterOtsRoom(ex);
-        });
-      });
-
-      listEl.querySelectorAll(".dash-note-exam-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const ex = exams.find((x) => x.id === btn.dataset.id);
-          if (ex) openExamNoteModal(ex);
-        });
-      });
-
-      listEl.querySelectorAll(".dash-review-best-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          openHistoryReview(btn.dataset.rid);
-        });
-      });
-
-      listEl.querySelectorAll(".dash-del-exam-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          deleteCustomExamById(btn.dataset.id);
-        });
-      });
 
       renderStreakWidget();
       renderDashRecentAttempts();
@@ -6351,18 +7014,21 @@ CẤU TRÚC JSON CHUẨN:
       const wrap = document.getElementById("dashRecentAttempts");
       if (!wrap) return;
       if (app.history.length === 0) {
-        wrap.innerHTML = `<div style="font-size:12.5px; color:var(--text-muted); text-align:center; padding:12px 6px;">Chưa có lượt thi nào. Hãy chọn một đề bên trái để thi thử và lưu lịch sử tại đây!</div>`;
+        wrap.innerHTML = `<div style="font-size:12.5px; color:var(--text-muted); text-align:center; padding:12px 6px;">Chưa có lượt thi nào. Hãy chọn một học phần bên trái để thi thử và lưu lịch sử tại đây!</div>`;
         return;
       }
 
       wrap.innerHTML = app.history.slice(0, 4).map((r) => {
         const sCls = r.score >= 8 ? "" : (r.score >= 5 ? "mid" : "low");
-        const icon = r.mode === "mock" ? "🖥️" : "📚";
+        const sub = getSubjectById(inferHistorySubjectId(r));
+        const icon = r.mode === "mock" ? sub.icon : "📚";
         const canRev = hasReviewData(r);
         return `
           <div class="recent-attempt-item">
             <div class="recent-attempt-meta">
-              <div class="recent-attempt-title" title="${escapeHtml(r.label)}">${icon} ${escapeHtml(r.label)}</div>
+              <div class="recent-attempt-title" title="${escapeHtml(r.label)}">
+                <span class="tag-pill" style="font-size:10px; padding:1px 6px; margin-right:4px;">${escapeHtml(sub.code)}</span>${icon} ${escapeHtml(r.label)}
+              </div>
               <div class="recent-attempt-sub">
                 <span class="score-pill ${sCls}" style="font-size:11px; padding:1px 7px;">${Number(r.score).toFixed(2)}</span>
                 <span>${r.correct}/${r.total} đúng</span>
@@ -6383,19 +7049,31 @@ CẤU TRÚC JSON CHUẨN:
     }
 
     function renderLeaderboard() {
-      const exams = getAllExams();
+      const subFilterEl = document.getElementById("lbSubjectFilter");
+      populateSubjectSelect(subFilterEl, {
+        includeAll: true,
+        allLabel: "Tất cả học phần",
+        selected: app.lbSubjectFilter || "all"
+      });
+      const selSub = subFilterEl ? subFilterEl.value : "all";
+      app.lbSubjectFilter = selSub;
+
+      const exams = selSub === "all" ? getAllExams() : getExamsBySubject(selSub);
       const filterEl = document.getElementById("lbExamFilter");
       const currentVal = filterEl.value || "all";
       filterEl.innerHTML = `<option value="all">Tất cả mã đề</option>` +
         exams.map((ex) => `<option value="${escapeHtml(ex.id)}">${escapeHtml(ex.title)} (Mã ${escapeHtml(ex.examCode)})</option>`).join("");
-      filterEl.value = currentVal;
+      filterEl.value = (currentVal === "all" || exams.some((e) => e.id === currentVal)) ? currentVal : "all";
 
       const selectedFilter = filterEl.value;
+      const matchesSub = (h) => selSub === "all" || inferHistorySubjectId(h) === selSub;
+
       const mockRows = app.history
-        .filter((h) => h.mode === "mock" && (selectedFilter === "all" || h.examId === selectedFilter))
+        .filter((h) => h.mode === "mock" && matchesSub(h) && (selectedFilter === "all" || h.examId === selectedFilter))
         .sort((a, b) => (b.score - a.score) || (a.durationSec - b.durationSec));
 
       const filteredHist = app.history.filter((h) => {
+        if (!matchesSub(h)) return false;
         if (app.historyModeFilter !== "all" && h.mode !== app.historyModeFilter) return false;
         if (h.mode === "mock" && selectedFilter !== "all" && h.examId !== selectedFilter) return false;
         return true;
@@ -6410,7 +7088,7 @@ CẤU TRÚC JSON CHUẨN:
 
       const lbWrap = document.getElementById("leaderboardTableWrap");
       if (mockRows.length === 0) {
-        lbWrap.innerHTML = `<div class="empty-state">Chưa có lượt thi thử nào. Hãy vào <strong>Phòng thi thử OTS Client</strong> để ghi nhận bảng điểm đầu tiên!</div>`;
+        lbWrap.innerHTML = `<div class="empty-state">Chưa có lượt thi thử nào trong bộ lọc này. Hãy vào <strong>Phòng thi thử OTS Client</strong> để ghi nhận bảng điểm đầu tiên!</div>`;
       } else {
         const medals = ["🥇", "🥈", "🥉"];
         lbWrap.innerHTML = `
@@ -6430,11 +7108,14 @@ CẤU TRÚC JSON CHUẨN:
               ${mockRows.slice(0, 20).map((r, i) => {
                 const sCls = r.score >= 8 ? "" : (r.score >= 5 ? "mid" : "low");
                 const canRev = hasReviewData(r);
+                const sub = getSubjectById(inferHistorySubjectId(r));
                 return `
                   <tr>
                     <td><strong>${medals[i] || (i + 1)}</strong></td>
                     <td><strong>${escapeHtml(r.studentName || "Thí sinh")}</strong><div style="font-size:11px;color:var(--text-muted);">${escapeHtml(r.studentId || "")}</div></td>
-                    <td>${escapeHtml(r.label)}</td>
+                    <td>
+                      <span class="tag-pill" style="font-size:10.5px; padding:1px 6px; margin-right:5px;">${escapeHtml(sub.code)}</span>${escapeHtml(r.label)}
+                    </td>
                     <td><span class="score-pill ${sCls}">${Number(r.score).toFixed(2)}</span></td>
                     <td>${r.correct}/${r.total}</td>
                     <td>${formatTime(r.durationSec)}</td>
@@ -6454,14 +7135,14 @@ CẤU TRÚC JSON CHUẨN:
 
       const histWrap = document.getElementById("historyTableWrap");
       if (filteredHist.length === 0) {
-        histWrap.innerHTML = `<div class="empty-state">Chưa có bài làm nào trong mục này. Mọi bài thi thử OTS và luyện chương sẽ tự động lưu chi tiết tại đây để bạn xem lại bất cứ lúc nào.</div>`;
+        histWrap.innerHTML = `<div class="empty-state">Chưa có bài làm nào trong mục này. Mọi bài thi thử OTS sẽ tự động lưu chi tiết tại đây để bạn xem lại bất cứ lúc nào.</div>`;
       } else {
         histWrap.innerHTML = `
           <table class="data-table">
             <thead>
               <tr>
                 <th>Thời điểm</th>
-                <th>Chế độ</th>
+                <th>Học phần</th>
                 <th>Nội dung</th>
                 <th>Kết quả</th>
                 <th>Điểm</th>
@@ -6471,14 +7152,13 @@ CẤU TRÚC JSON CHUẨN:
             <tbody>
               ${filteredHist.slice(0, 40).map((r) => {
                 const sCls = r.score >= 8 ? "" : (r.score >= 5 ? "mid" : "low");
-                const modeBadge = r.mode === "mock"
-                  ? `<span class="tag-pill">Thi thử OTS</span>`
-                  : `<span class="tag-pill chapter-tag">Luyện chương</span>`;
+                const sub = getSubjectById(inferHistorySubjectId(r));
+                const subBadge = `<span class="tag-pill">${sub.icon} ${escapeHtml(sub.code)}</span>`;
                 const canRev = hasReviewData(r);
                 return `
                   <tr>
                     <td style="white-space:nowrap;font-size:11.8px;">${escapeHtml(r.timestamp)}</td>
-                    <td>${modeBadge}</td>
+                    <td>${subBadge}</td>
                     <td>
                       <strong>${escapeHtml(r.label)}</strong>
                       ${r.isPartial ? `<div style="font-size:11px; color:var(--warning); font-weight:700;">(Làm dở)</div>` : ""}
@@ -6613,12 +7293,35 @@ CẤU TRÚC JSON CHUẨN:
     }
 
     function renderTheory() {
+      const subTabsEl = document.getElementById("theorySubjectTabs");
+      if (subTabsEl) {
+        subTabsEl.innerHTML = `
+          <button type="button" class="subject-pill ${app.theorySubjectId === "khdl" ? "active" : ""}" data-tsub="khdl">
+            📊 Khoa học dữ liệu (${CHAPTERS.length} chương)
+          </button>
+          <button type="button" class="subject-pill ${app.theorySubjectId === "ktl" ? "active" : ""}" data-tsub="ktl">
+            📈 Kinh tế lượng (${ECONOMETRICS_CHAPTERS.length} chuyên đề)
+          </button>
+        `;
+        subTabsEl.querySelectorAll(".subject-pill").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            app.theorySubjectId = btn.dataset.tsub;
+            app.theoryFilter = "all";
+            renderTheory();
+          });
+        });
+      }
+
+      const isKtl = app.theorySubjectId === "ktl";
+      const sourceChapters = isKtl ? ECONOMETRICS_CHAPTERS : CHAPTERS;
       const pillsEl = document.getElementById("theoryChapterPills");
       pillsEl.innerHTML = `
-        <button type="button" class="theory-pill ${app.theoryFilter === "all" ? "active" : ""}" data-ch="all">Tất cả 8 chương</button>
-        ${CHAPTERS.map((ch) => `
+        <button type="button" class="theory-pill ${app.theoryFilter === "all" ? "active" : ""}" data-ch="all">
+          ${isKtl ? `Tất cả ${sourceChapters.length} chuyên đề` : `Tất cả ${sourceChapters.length} chương`}
+        </button>
+        ${sourceChapters.map((ch) => `
           <button type="button" class="theory-pill ${String(app.theoryFilter) === String(ch.id) ? "active" : ""}" data-ch="${ch.id}">
-            C${ch.id}: ${escapeHtml(app.prefs.lang === "en" ? ch.nameEn : ch.name)}
+            ${isKtl ? "CĐ" : "C"}${ch.id}: ${escapeHtml(app.prefs.lang === "en" ? ch.nameEn : ch.name)}
           </button>
         `).join("")}
       `;
@@ -6631,7 +7334,7 @@ CẤU TRÚC JSON CHUẨN:
       });
 
       const q = app.theoryQuery.trim().toLowerCase();
-      const visibleChapters = CHAPTERS.filter((ch) => {
+      const visibleChapters = sourceChapters.filter((ch) => {
         if (app.theoryFilter !== "all" && String(ch.id) !== String(app.theoryFilter)) return false;
         if (!q) return true;
         const hay = `${ch.name} ${ch.nameEn} ${ch.desc} ${ch.theoryPoints.join(" ")} ${ch.code}`.toLowerCase();
@@ -6645,6 +7348,25 @@ CẤU TRÚC JSON CHUẨN:
       }
 
       grid.innerHTML = visibleChapters.map((ch) => {
+        if (isKtl) {
+          return `
+            <article class="theory-card">
+              <h3>
+                <span>Chuyên đề ${ch.id}: ${escapeHtml(app.prefs.lang === "en" ? ch.nameEn : ch.name)}</span>
+                <span class="badge-pill">KTL</span>
+              </h3>
+              <ul class="theory-list">
+                ${ch.theoryPoints.map((pt) => `<li>${escapeHtml(pt)}</li>`).join("")}
+              </ul>
+              <pre class="theory-code">${escapeHtml(ch.code)}</pre>
+              <div style="display:flex; justify-content:flex-end; margin-top:auto;">
+                <button type="button" class="btn btn-soft btn-sm theory-goto-ktl-btn">
+                  📈 Vào kho đề Kinh tế lượng →
+                </button>
+              </div>
+            </article>
+          `;
+        }
         const count = getQuestionsByChapter(ch.id).length;
         return `
           <article class="theory-card">
@@ -6657,16 +7379,25 @@ CẤU TRÚC JSON CHUẨN:
             </ul>
             <pre class="theory-code">${escapeHtml(ch.code)}</pre>
             <div style="display:flex; justify-content:flex-end; margin-top:auto;">
-              <button type="button" class="btn btn-soft btn-sm theory-practice-btn" data-ch="${ch.id}">
-                Luyện tập Chương ${ch.id} ngay →
+              <button type="button" class="btn btn-soft btn-sm theory-goto-khdl-btn">
+                📊 Vào kho đề KHDL →
               </button>
             </div>
           </article>
         `;
       }).join("");
 
-      grid.querySelectorAll(".theory-practice-btn").forEach((btn) => {
-        btn.addEventListener("click", () => startChapterPractice(Number(btn.dataset.ch)));
+      grid.querySelectorAll(".theory-goto-ktl-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          app.activeSubjectId = "ktl";
+          switchPortalScreen("dashboard");
+        });
+      });
+      grid.querySelectorAll(".theory-goto-khdl-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          app.activeSubjectId = "khdl";
+          switchPortalScreen("dashboard");
+        });
       });
     }
 
@@ -7716,16 +8447,25 @@ CẤU TRÚC JSON CHUẨN:
       const scopeSel = document.getElementById("auditExamScopeSelect");
       const all = getAllExams();
       const customOnly = app.savedExams;
+      const subs = getAllSubjects();
       const opts = [];
       if (customOnly.length > 0) {
         opts.push(`<option value="custom">Tất cả đề tự thêm (${customOnly.length} đề)</option>`);
       }
       opts.push(`<option value="all">Tất cả mọi đề (${all.length} đề)</option>`);
+      subs.forEach((s) => {
+        const cnt = getExamsBySubject(s.id).length;
+        opts.push(`<option value="sub::${escapeHtml(s.id)}">${s.icon} Riêng môn: ${escapeHtml(s.name)} (${cnt} đề)</option>`);
+      });
       all.forEach((ex) => {
-        opts.push(`<option value="${escapeHtml(ex.id)}">${escapeHtml(ex.title)} (Mã ${escapeHtml(ex.examCode)} • ${ex.questions.length} câu)</option>`);
+        const sub = getSubjectById(inferExamSubjectId(ex));
+        opts.push(`<option value="${escapeHtml(ex.id)}">[${escapeHtml(sub.code)}] ${escapeHtml(ex.title)} (Mã ${escapeHtml(ex.examCode)} • ${ex.questions.length} câu)</option>`);
       });
       scopeSel.innerHTML = opts.join("");
-      scopeSel.value = defaultScope || (customOnly.length > 0 ? "custom" : "all");
+      const fallbackScope = app.activeSubjectId
+        ? `sub::${app.activeSubjectId}`
+        : (customOnly.length > 0 ? "custom" : "all");
+      scopeSel.value = defaultScope || fallbackScope;
       renderAuditExamsResults();
       document.getElementById("auditExamsModal").classList.add("open");
     }
@@ -7740,6 +8480,7 @@ CẤU TRÚC JSON CHUẨN:
       let targetExams = [];
       if (scope === "custom") targetExams = app.savedExams;
       else if (scope === "all") targetExams = all;
+      else if (scope.startsWith("sub::")) targetExams = getExamsBySubject(scope.slice(5));
       else targetExams = all.filter((e) => e.id === scope);
 
       let totalQs = 0;
@@ -7903,9 +8644,11 @@ CẤU TRÚC JSON CHUẨN:
         showToast("Đã nộp bài PDF! Dán bảng đáp án để chấm điểm thang 10 ngay.");
         return;
       }
+      const subId = inferExamSubjectId(app.ots.exam);
       app.history.unshift({
         id: `mock-${Date.now()}`,
         mode: "mock",
+        subjectId: subId,
         examId: app.ots.exam.id,
         label: `${app.ots.exam.title} (Mã ${app.ots.exam.examCode})`,
         studentName: app.student.name,
@@ -7921,6 +8664,7 @@ CẤU TRÚC JSON CHUẨN:
         flags: Array.from(app.ots.flags),
         examSnapshot: {
           id: app.ots.exam.id,
+          subjectId: subId,
           title: app.ots.exam.title,
           subject: app.ots.exam.subject,
           examCode: app.ots.exam.examCode,
@@ -8083,6 +8827,10 @@ CẤU TRÚC JSON CHUẨN:
     }
 
     function openPdfExamModal() {
+      populateSubjectSelect(document.getElementById("pdfSubjectSelect"), {
+        includeAll: false,
+        selected: app.activeSubjectId || "khdl"
+      });
       document.getElementById("pdfModalAlert").className = "form-alert";
       document.getElementById("pdfModalAlert").textContent = "";
       updatePdfKeyPreviewStatus();
@@ -8316,11 +9064,14 @@ CẤU TRÚC JSON CHUẨN:
         explanation: keyMap[i + 1] ? `Đáp án đúng theo bảng đáp án: ${keyMap[i + 1]}` : "Chưa nhập đáp án."
       }));
 
+      const chosenSubId = document.getElementById("pdfSubjectSelect")?.value || app.activeSubjectId || "khdl";
+      const chosenSub = getSubjectById(chosenSubId);
       const pdfExamObj = {
         id: `pdf-${Date.now()}`,
         isPdf: true,
+        subjectId: chosenSub.id,
         title: title.toUpperCase(),
-        subject: title,
+        subject: chosenSub.name,
         examCode: "PDF",
         durationMinutes: duration,
         note: "Không được sử dụng tài liệu",
@@ -8680,6 +9431,16 @@ CẤU TRÚC JSON CHUẨN:
        12. QUẢN LÝ & NHẬP ĐỀ JSON (ĐỀ THI THỬ + NGÂN HÀNG CHƯƠNG)
        ========================================================================= */
     function openManagerModal(tab = "saved") {
+      app.mgrSubjectFilter = app.activeSubjectId || app.mgrSubjectFilter || "all";
+      populateSubjectSelect(document.getElementById("mgrSubjectFilter"), {
+        includeAll: true,
+        allLabel: "Tất cả học phần",
+        selected: app.mgrSubjectFilter
+      });
+      populateSubjectSelect(document.getElementById("importSubjectSelect"), {
+        includeAll: false,
+        selected: app.activeSubjectId || "khdl"
+      });
       renderSavedExamsModal();
       switchManagerTab(tab);
       clearImportAlert();
@@ -8751,7 +9512,12 @@ CẤU TRÚC JSON CHUẨN:
       const list = document.getElementById("savedExamList");
       const mSortSel = document.getElementById("mgrExamSortSelect");
       if (mSortSel) mSortSel.value = app.prefs.examSort || "newest";
-      const all = getAllExams();
+      const subSel = document.getElementById("mgrSubjectFilter");
+      const filterSub = subSel ? subSel.value : (app.mgrSubjectFilter || "all");
+      app.mgrSubjectFilter = filterSub;
+
+      const subs = getAllSubjects();
+      const all = filterSub === "all" ? getAllExams() : getExamsBySubject(filterSub);
       const dupeCount = countDuplicateCustomExams();
 
       let html = "";
@@ -8767,34 +9533,46 @@ CẤU TRÚC JSON CHUẨN:
         `;
       }
 
-      html += all.map((ex) => {
-        const isCurrent = app.ots.active && app.ots.exam.id === ex.id;
-        const upTime = formatExamUploadTime(ex);
-        return `
-          <div class="exam-item ${isCurrent ? "current" : ""}">
-            <div>
-              <h4>
-                <span>${escapeHtml(ex.title)}</span>
-                ${ex.isDefault ? `<span class="tag-pill default">Đề mặc định</span>` : `<span class="tag-pill chapter-tag">Đề tự thêm</span>`}
-                ${isCurrent ? `<span class="tag-pill">Đang thi</span>` : ""}
-              </h4>
-              <p>Mã đề: <strong>${escapeHtml(ex.examCode)}</strong> • ${ex.questions.length} câu • ${ex.durationMinutes} phút${upTime ? ` • 🕒 ${upTime}` : ""}</p>
+      if (all.length === 0) {
+        html += `<div class="empty-state" style="padding: 20px;">Chưa có đề thi nào trong học phần này. Chuyển sang tab <strong>➕ Nạp đề mới (JSON)</strong> để thêm đề nhé!</div>`;
+      } else {
+        html += all.map((ex) => {
+          const isCurrent = app.ots.active && app.ots.exam.id === ex.id;
+          const upTime = formatExamUploadTime(ex);
+          const exSubId = inferExamSubjectId(ex);
+          const exSub = getSubjectById(exSubId);
+          return `
+            <div class="exam-item ${isCurrent ? "current" : ""}">
+              <div>
+                <h4>
+                  <span class="tag-pill">${exSub.icon} ${escapeHtml(exSub.code)}</span>
+                  <span>${escapeHtml(ex.title)}</span>
+                  ${ex.isDefault ? `<span class="tag-pill default">Đề mặc định</span>` : `<span class="tag-pill chapter-tag">Đề tự thêm</span>`}
+                  ${isCurrent ? `<span class="tag-pill">Đang thi</span>` : ""}
+                </h4>
+                <p>Mã đề: <strong>${escapeHtml(ex.examCode)}</strong> • ${ex.questions.length} câu • ${ex.durationMinutes} phút${upTime ? ` • 🕒 ${upTime}` : ""}</p>
+              </div>
+              <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                ${!ex.isDefault ? `
+                  <select class="exam-select mgr-move-sub-sel" data-id="${escapeHtml(ex.id)}" title="Chuyển đề này sang học phần khác" style="min-width:115px; padding:4px 7px; font-size:11.8px;">
+                    ${subs.map((s) => `<option value="${escapeHtml(s.id)}" ${s.id === exSubId ? "selected" : ""}>${s.icon} ${escapeHtml(s.code)}</option>`).join("")}
+                  </select>
+                ` : ""}
+                <button type="button" class="btn btn-primary btn-sm mgr-open-btn" data-id="${escapeHtml(ex.id)}">🖥️ Thi thử</button>
+                <button type="button" class="btn btn-outline btn-sm mgr-export-btn" data-id="${escapeHtml(ex.id)}">⬇ JSON</button>
+                ${!ex.isDefault ? `<button type="button" class="btn btn-danger-outline btn-sm mgr-del-btn" data-id="${escapeHtml(ex.id)}" title="Xóa đề này">🗑 Xóa đề</button>` : ""}
+              </div>
             </div>
-            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-              <button type="button" class="btn btn-primary btn-sm mgr-open-btn" data-id="${escapeHtml(ex.id)}">🖥️ Thi thử</button>
-              <button type="button" class="btn btn-outline btn-sm mgr-export-btn" data-id="${escapeHtml(ex.id)}">⬇ JSON</button>
-              ${!ex.isDefault ? `<button type="button" class="btn btn-danger-outline btn-sm mgr-del-btn" data-id="${escapeHtml(ex.id)}" title="Xóa đề này">🗑 Xóa đề</button>` : ""}
-            </div>
-          </div>
-        `;
-      }).join("");
+          `;
+        }).join("");
+      }
 
       if (app.customChapterQuestions.length > 0) {
         html += `
           <div class="exam-item">
             <div>
               <h4><span>Câu hỏi bổ sung theo chương</span> <span class="tag-pill chapter-tag">${app.customChapterQuestions.length} câu</span></h4>
-              <p>Đã tích hợp trực tiếp vào lưới Luyện tập theo 8 chương trên Bảng điều khiển.</p>
+              <p>Ngân hàng câu hỏi bổ sung lưu cục bộ trên máy bạn.</p>
             </div>
             <button type="button" class="btn btn-danger-outline btn-sm" id="clearCustomChQsBtn">🗑 Xóa nhóm này</button>
           </div>
@@ -8827,6 +9605,20 @@ CẤU TRÚC JSON CHUẨN:
         showToast(`🧹 Đã xóa gọn ${removed} đề bị trùng lặp!`);
       });
 
+      list.querySelectorAll(".mgr-move-sub-sel").forEach((sel) => {
+        sel.addEventListener("change", () => {
+          const target = app.savedExams.find((x) => x.id === sel.dataset.id);
+          if (!target) return;
+          const nextSub = getSubjectById(sel.value);
+          target.subjectId = nextSub.id;
+          target.subject = nextSub.name;
+          lsSet(STORAGE.EXAMS, app.savedExams);
+          renderSavedExamsModal();
+          renderDashboard();
+          showToast(`📦 Đã chuyển "${target.title}" sang môn ${nextSub.name}!`);
+        });
+      });
+
       list.querySelectorAll(".mgr-open-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           const ex = all.find((x) => x.id === btn.dataset.id);
@@ -8842,14 +9634,16 @@ CẤU TRÚC JSON CHUẨN:
         btn.addEventListener("click", () => {
           const ex = all.find((x) => x.id === btn.dataset.id);
           if (!ex) return;
+          const sub = getSubjectById(inferExamSubjectId(ex));
           downloadJsonFile({
+            subjectId: sub.id,
             title: ex.title,
-            subject: ex.subject,
+            subject: ex.subject || sub.name,
             examCode: ex.examCode,
             durationMinutes: ex.durationMinutes,
             note: ex.note,
             questions: ex.questions
-          }, `khdl-neu-de-${ex.examCode || "export"}.json`);
+          }, `neu-exam-${sub.code.toLowerCase()}-de-${ex.examCode || "export"}.json`);
         });
       });
 
@@ -8957,7 +9751,7 @@ CẤU TRÚC JSON CHUẨN:
           document.getElementById("jsonPasteInput").value = "";
           renderDashboard();
           renderTheory();
-          showToast(`Đã bổ sung ${qs.length} câu hỏi vào ngân hàng luyện tập theo chương!`);
+          showToast(`Đã bổ sung ${qs.length} câu hỏi vào ngân hàng câu hỏi!`);
           return;
         }
 
@@ -8965,12 +9759,21 @@ CẤU TRÚC JSON CHUẨN:
         const qs = validateQuestionsArray(rawQs, fallbackCh);
         const dur = Number(parsed.durationMinutes ?? parsed.duration ?? 60);
         const nowMs = Date.now();
+        let chosenSubId = document.getElementById("importSubjectSelect")?.value || app.activeSubjectId || "khdl";
+        // If user opened Manager from Subject Hub (default khdl) and JSON explicitly declares another subject (e.g. Kinh tế lượng), auto-route cleanly!
+        if (!app.activeSubjectId && chosenSubId === "khdl" && (parsed.subject || parsed.subjectId)) {
+          const inferred = inferExamSubjectId({ subjectId: parsed.subjectId, subject: parsed.subject, title: parsed.title });
+          if (inferred && inferred !== "khdl") chosenSubId = inferred;
+        }
+        const chosenSub = getSubjectById(chosenSubId);
+
         const newExam = {
           id: `custom-${nowMs}`,
           createdAt: nowMs,
           isDefault: false,
+          subjectId: chosenSub.id,
           title: String(parsed.title ?? "ĐỀ THI MỚI").trim(),
-          subject: String(parsed.subject ?? "Khoa học dữ liệu trong Kinh tế và Kinh doanh").trim(),
+          subject: String(parsed.subject ?? chosenSub.name).trim(),
           examCode: String(parsed.examCode ?? parsed.code ?? "NEW").trim(),
           durationMinutes: Number.isFinite(dur) && dur > 0 ? Math.round(dur) : 60,
           note: String(parsed.note ?? "Không được sử dụng tài liệu").trim(),
@@ -8980,6 +9783,7 @@ CẤU TRÚC JSON CHUẨN:
         app.savedExams.unshift(newExam);
         if (saveLocal) lsSet(STORAGE.EXAMS, app.savedExams);
         app.selectedDashExamId = newExam.id;
+        app.activeSubjectId = chosenSub.id;
         closeManagerModal();
         document.getElementById("jsonPasteInput").value = "";
         renderDashboard();
@@ -8988,7 +9792,7 @@ CẤU TRÚC JSON CHUẨN:
         if (app.ots.active) {
           loadOtsExam(newExam);
         }
-        showToast(`Đã nạp thành công "${newExam.title}" (${qs.length} câu)!`);
+        showToast(`Đã nạp "${newExam.title}" (${qs.length} câu) vào môn ${chosenSub.name}!`);
       } catch (err) {
         setImportAlert("error", err.message);
       }
@@ -9051,9 +9855,29 @@ CẤU TRÚC JSON CHUẨN:
 
     function bindEvents() {
       // Top nav
-      document.getElementById("brandHomeBtn").addEventListener("click", () => switchPortalScreen("dashboard"));
+      document.getElementById("brandHomeBtn").addEventListener("click", () => {
+        app.activeSubjectId = null;
+        switchPortalScreen("dashboard");
+      });
       document.querySelectorAll(".nav-tab").forEach((t) => {
-        t.addEventListener("click", () => switchPortalScreen(t.dataset.screen));
+        t.addEventListener("click", () => {
+          if (t.dataset.screen === "dashboard") app.activeSubjectId = null;
+          switchPortalScreen(t.dataset.screen);
+        });
+      });
+
+      // Multi-Subject Hub & Add Subject Modal
+      document.getElementById("hubAddSubjectBtn").addEventListener("click", openAddSubjectModal);
+      document.getElementById("hubAuditExamsBtn").addEventListener("click", () => openAuditExamsModal());
+      document.getElementById("backToSubjectsBtn").addEventListener("click", openSubjectHub);
+      document.getElementById("addSubjectCloseBtn").addEventListener("click", closeAddSubjectModal);
+      document.getElementById("addSubjectCancelBtn").addEventListener("click", closeAddSubjectModal);
+      document.getElementById("addSubjectConfirmBtn").addEventListener("click", createCustomSubject);
+      document.getElementById("addSubjectModal").addEventListener("click", (e) => {
+        if (e.target.id === "addSubjectModal") closeAddSubjectModal();
+      });
+      document.getElementById("newSubNameInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") { e.preventDefault(); createCustomSubject(); }
       });
 
       // Utilities
@@ -9095,7 +9919,7 @@ CẤU TRÚC JSON CHUẨN:
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = "khdl-neu-on-thi.html";
+        a.download = "neu-exam-on-thi.html";
         document.body.appendChild(a);
         a.click();
         a.remove();
@@ -9104,7 +9928,7 @@ CẤU TRÚC JSON CHUẨN:
 
       document.getElementById("downloadHtmlBtn").addEventListener("click", () => {
         triggerDownloadHtml();
-        showToast("⬇️ Đã tải file khdl-neu-on-thi.html! Nhấp đúp file để mở toàn màn hình.");
+        showToast("⬇️ Đã tải file neu-exam-on-thi.html! Nhấp đúp file để mở toàn màn hình.");
       });
 
       document.getElementById("openNewTabBtn").addEventListener("click", () => {
@@ -9114,9 +9938,9 @@ CẤU TRÚC JSON CHUẨN:
         if (!win) {
           URL.revokeObjectURL(url);
           triggerDownloadHtml();
-          showToast("Khung xem trước chặn mở tab mới — đã tải file khdl-neu-on-thi.html về máy để mở toàn màn hình!");
+          showToast("Khung xem trước chặn mở tab mới — đã tải file neu-exam-on-thi.html về máy để mở toàn màn hình!");
         } else {
-          showToast("↗️ Đã mở KHDL.neu ở tab mới!");
+          showToast("↗️ Đã mở NEU.exam ở tab mới!");
         }
       });
 
@@ -9133,6 +9957,10 @@ CẤU TRÚC JSON CHUẨN:
       };
       document.getElementById("dashExamSortSelect").addEventListener("change", onSortChange);
       document.getElementById("mgrExamSortSelect").addEventListener("change", onSortChange);
+      document.getElementById("mgrSubjectFilter").addEventListener("change", (e) => {
+        app.mgrSubjectFilter = e.target.value;
+        renderSavedExamsModal();
+      });
 
       // Streak Heatmap nav & Freeze button
       document.getElementById("hmPrevMonth").addEventListener("click", () => {
@@ -9171,6 +9999,10 @@ CẤU TRÚC JSON CHUẨN:
       document.getElementById("restartPracticeBtn").addEventListener("click", () => startChapterPractice(app.practice.chapterId));
 
       // Leaderboard & History controls
+      document.getElementById("lbSubjectFilter").addEventListener("change", (e) => {
+        app.lbSubjectFilter = e.target.value;
+        renderLeaderboard();
+      });
       document.getElementById("lbExamFilter").addEventListener("change", renderLeaderboard);
       document.querySelectorAll("#historyModePills .filter-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -9404,9 +10236,11 @@ CẤU TRÚC JSON CHUẨN:
         const elapsedSec = Math.max(1, app.ots.totalSec - app.ots.remainSec);
         const { okCount, wrongCount, skipCount, scoreStr } = applyOtsGradedUI({ elapsedSec, autoTimeout: false, reviewRecord: null });
 
+        const subId = inferExamSubjectId(app.ots.exam);
         app.history.unshift({
           id: `mock-${Date.now()}`,
           mode: "mock",
+          subjectId: subId,
           examId: app.ots.exam.id,
           label: `${app.ots.exam.title} (PDF)`,
           studentName: app.student.name,
@@ -9419,7 +10253,7 @@ CẤU TRÚC JSON CHUẨN:
           durationSec: elapsedSec,
           answers: { ...app.ots.answers },
           flags: Array.from(app.ots.flags),
-          examSnapshot: { ...app.ots.exam },
+          examSnapshot: { ...app.ots.exam, subjectId: subId },
           timestamp: new Date().toLocaleString("vi-VN")
         });
         persistHistory();
@@ -9728,7 +10562,7 @@ CẤU TRÚC JSON CHUẨN:
         const tag = (e.target.tagName || "").toLowerCase();
         if (tag === "input" || tag === "textarea" || tag === "select" || e.target.isContentEditable) return;
         if (document.querySelector(".modal-backdrop.open")) {
-          if (e.key === "Escape") { closeConfirm(); closeManagerModal(); closeChapterReviewModal(); closePdfExamModal(); closeExamNoteModal(); closeAuditExamsModal(); }
+          if (e.key === "Escape") { closeConfirm(); closeManagerModal(); closeChapterReviewModal(); closePdfExamModal(); closeExamNoteModal(); closeAuditExamsModal(); closeAddSubjectModal(); }
           return;
         }
         if (!app.ots.active) return;
@@ -9750,6 +10584,7 @@ CẤU TRÚC JSON CHUẨN:
         app.student.name = "Nguyễn Thanh Nhàn";
         lsSet(STORAGE.STUDENT, app.student);
       }
+      app.customSubjects = lsGet(STORAGE.SUBJECTS, []);
       app.savedExams = lsGet(STORAGE.EXAMS, []);
       app.customChapterQuestions = lsGet(STORAGE.CHAPTER_BANKS, []);
       app.examNotes = lsGet(STORAGE.EXAM_NOTES, {});
