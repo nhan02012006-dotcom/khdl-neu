@@ -3454,6 +3454,84 @@
     body.soft-mode #otsExamPaper.ktl-paper .explanation-box {
       color: #F1F5F9;
     }
+
+    /* Structured Step-by-Step Explanations (Multi-line, Clear ⇒ Logic) */
+    .exp-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .exp-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.62;
+    }
+    .exp-step-marker {
+      flex-shrink: 0;
+      width: 18px;
+      text-align: center;
+      font-weight: 900;
+      color: var(--primary-dark);
+      user-select: none;
+    }
+    .exp-step-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .exp-step.is-infer .exp-step-marker {
+      color: #059669;
+      font-size: 1.05em;
+    }
+    .exp-step.is-math {
+      margin: 2px 0 2px 24px;
+      padding: 6px 12px;
+      border-left: 3px solid var(--primary);
+      border-radius: 0 8px 8px 0;
+      background: rgba(16, 185, 129, 0.08);
+    }
+    body.soft-mode .exp-step.is-math {
+      background: rgba(52, 211, 153, 0.12);
+    }
+    .exp-step.is-note {
+      margin-top: 2px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px dashed rgba(217, 119, 6, 0.45);
+      font-size: 0.92em;
+      font-style: italic;
+    }
+    .exp-step.is-final {
+      margin-top: 3px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(5, 150, 105, 0.35);
+      font-weight: 800;
+      color: #065F46;
+    }
+    body.soft-mode .exp-step.is-final {
+      background: rgba(52, 211, 153, 0.18);
+      color: #A7F3D0;
+    }
+    .exp-arrow {
+      display: inline-block;
+      font-weight: 900;
+      color: #059669;
+      margin: 0 2px;
+    }
+    body.soft-mode .exp-arrow {
+      color: #34D399;
+    }
+    .exp-lead-label {
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+    body.soft-mode .exp-lead-label {
+      color: #6EE7B7;
+    }
   </style>
 </head>
 <body>
@@ -11953,6 +12031,138 @@ CẤU TRÚC JSON CHUẨN:
       return out.replace(/\n/g, "<br>");
     }
 
+    function formatStructuredExplanation(rawText, correctAns = "") {
+      let text = String(rawText || "").trim();
+      if (!text) return "";
+
+      // Normalize arrows -> / → into crisp mathematical implication arrow ⇒
+      text = text.replace(/\s*(?:->|→)\s*/g, " ⇒ ");
+
+      // Protect delicate tokens before splitting sentences
+      const tokens = [];
+      const hold = (str) => {
+        const idx = tokens.length;
+        tokens.push(str);
+        return `\uE000${idx}\uE001`;
+      };
+      text = text.replace(/\{\{[\s\S]*?\}\}/g, hold);
+      text = text.replace(/FRAC\{[^}]+\}\{[^}]+\}/g, hold);
+      text = text.replace(/√\[[^\]]+\]/g, hold);
+      text = text.replace(/\([^()]{1,150}\)/g, hold);
+      text = text.replace(/\[[^\]]{1,140}\]/g, hold);
+      text = text.replace(/\b(Prob|Coef|Std|St|Obs|Var|Cov|Se|VD|vd|v\.v)\./g, (m) => m.slice(0, -1) + "\uE002");
+
+      const rawLines = text.split(/\n+/).map((s) => s.trim()).filter(Boolean);
+      const chunks = [];
+
+      for (const rawLine of rawLines) {
+        // Split on sentence boundaries (period/!/? followed by space + any Unicode uppercase letter, bullet, ⇒, or token)
+        const parts = rawLine.split(/(?<=[.!?])\s+(?=[\p{Lu}•\-⇒\uE000])/u);
+        for (const p of parts) {
+          // Split multi-item lists after header ":" when listing models / options / variables
+          let colonParts = [p];
+          const mHead = p.match(/^((?:Với|Kiểm tra|So sánh|Đánh giá|Kiểm định)[^:]{5,65}:)\s+((?:Mô hình|MH\s*\(|Biến\s|biến\s|Phương án|[ABCD]\s+(?:đúng|sai))[\s\S]+)$/);
+          if (mHead) colonParts = [mHead[1].trim(), mHead[2].trim()];
+
+          for (const cp of colonParts) {
+            // Split parallel semicolon clauses
+            const semiParts = cp.split(/;\s+(?=(?:Mô hình|mô hình|MH\s*\(|Phương án|phương án|Biến\s|biến\s|Với\s|với\s|Còn\s|còn\s|Ngược lại|Riêng\s|Nhóm\s|[ABCD]\s+(?:đúng|sai)|[ABCD]\s*:))/);
+            for (const sp of semiParts) {
+              // Split off trailing "⇒ Chọn X." if preceded by content
+              const mChon = sp.match(/^(.{25,}?)\s+(⇒\s*Chọn\s+(?:đáp án\s+)?[ABCD]\.?)$/i);
+              if (mChon) {
+                chunks.push(mChon[1].trim());
+                chunks.push(mChon[2].trim());
+              } else {
+                chunks.push(sp.trim());
+              }
+            }
+          }
+        }
+      }
+
+      // Restore protected tokens & separate standalone {{ ... }} blocks and trailing Lưu ý notes
+      const steps = [];
+      for (let s of chunks) {
+        s = s.replace(/\uE002/g, ".").replace(/\uE000(\d+)\uE001/g, (_, i) => tokens[Number(i)]).trim();
+        if (!s) continue;
+
+        // Pull trailing [Lưu ý: ...] or (Lưu ý: ...) onto its own note step
+        let noteTail = "";
+        const mNote = s.match(/^(.+?)\s+([(\[](?:Lưu ý|Ghi chú)[\s\S]*[)\]]\.?)$/i);
+        if (mNote && mNote[1].trim().length > 10) {
+          s = mNote[1].trim();
+          noteTail = mNote[2].trim();
+        }
+
+        // Pull embedded {{ H0 || H1 }} onto its own indented math step
+        const mSys = s.match(/^(.*?(?:[:：]|là|giả thuyết|với))\s*(\{\{[\s\S]*?\}\})\s*([.,;]?\s*[\s\S]*)$/i);
+        if (mSys && mSys[1].trim().length > 3) {
+          steps.push(mSys[1].trim());
+          steps.push(mSys[2].trim());
+          const tail = mSys[3].replace(/^[.,;\s]+/, "").trim();
+          if (tail) steps.push(tail);
+        } else {
+          steps.push(s);
+        }
+        if (noteTail) steps.push(noteTail);
+      }
+
+      // Deduplicate trailing standalone "Chọn X" so we show one clean final conclusion line
+      const cleaned = [];
+      const notes = [];
+      for (let i = 0; i < steps.length; i++) {
+        let s = steps[i].replace(/^[•\-–—]\s+/, "").trim();
+        if (!s) continue;
+        // Pure "Chọn B." or "⇒ Chọn đáp án B."
+        if (/^(?:⇒\s*)?Chọn\s+(?:đáp án\s+)?[ABCD]\.?$/i.test(s)) continue;
+        // Strip trailing ". Chọn B." from end of a sentence
+        s = s.replace(/\s*[.,;]?\s*(?:⇒\s*)?Chọn\s+(?:đáp án\s+)?[ABCD]\.?$/i, "").trim();
+        if (!s) continue;
+        if (/^[(\[]?(?:Lưu ý|Ghi chú)\b/i.test(s)) {
+          notes.push(s.replace(/^[(\[]/, "").replace(/[)\]]\.?$/, "").trim());
+        } else {
+          cleaned.push(s);
+        }
+      }
+
+      const styleBody = (line) => {
+        let html = formatMathText(line);
+        // Highlight ⇒ and ⇔ arrows
+        html = html.replace(/([⇒⇔])/g, `<span class="exp-arrow">$1</span>`);
+        // Bold crisp leading label before ":" (up to 48 chars, excluding math-only expressions)
+        html = html.replace(
+          /^((?:Với|Kiểm định|Cặp giả thuyết|Công thức|Thay số|Tính|So sánh|Kết luận|Mô hình\s*\(\d\)|MH\s*\(\d\)|Phương án\s+[ABCD](?:\s*\([^)]+\))?|Biến\s+[^:<]{1,18}|[ABCD]\s+(?:đúng|sai)|Doanh thu[^:<]{1,18}|Khoảng tin cậy[^:<]{1,24}|Độ tin cậy[^:<]{1,18}|Bước\s+\d+)[^:<]{0,30}:)/i,
+          `<span class="exp-lead-label">$1</span>`
+        );
+        return html;
+      };
+
+      const rows = cleaned.map((line) => {
+        const isPureSys = /^\{\{[\s\S]*\}\}$/.test(line);
+        const isMathLine = isPureSys || (/^[A-Za-zβŶÊT̂F̂R²s²ln\s()\[\]_^\-+=×·/.,0-9<>≤≥≠≈]+$/.test(line) && line.includes("=") && line.length < 110);
+        if (isMathLine) {
+          return `<div class="exp-step is-math"><div class="exp-step-body">${styleBody(line)}</div></div>`;
+        }
+        const isInfer = /^(?:⇒|Suy ra\b|Do đó\b|Vì vậy\b|Vậy\b|Kết luận\b|Suy ra:|Kết luận:)/i.test(line);
+        const displayLine = line.replace(/^⇒\s*/, "");
+        if (isInfer) {
+          return `<div class="exp-step is-infer"><span class="exp-step-marker">⇒</span><div class="exp-step-body">${styleBody(displayLine)}</div></div>`;
+        }
+        return `<div class="exp-step"><span class="exp-step-marker">•</span><div class="exp-step-body">${styleBody(displayLine)}</div></div>`;
+      });
+
+      notes.forEach((n) => {
+        rows.push(`<div class="exp-step is-note"><span class="exp-step-marker">📌</span><div class="exp-step-body">${styleBody(n)}</div></div>`);
+      });
+
+      if (correctAns && ["A", "B", "C", "D"].includes(correctAns)) {
+        rows.push(`<div class="exp-step is-final"><span class="exp-step-marker">⇒</span><div class="exp-step-body">Chọn đáp án <strong>${escapeHtml(correctAns)}</strong>.</div></div>`);
+      }
+
+      return `<div class="exp-steps">${rows.join("")}</div>`;
+    }
+
     function lsGet(key, fallback) {
       try {
         const raw = localStorage.getItem(key);
@@ -13801,7 +14011,7 @@ CẤU TRÚC JSON CHUẨN:
                   <button type="button" class="btn ${l === q.answer ? "btn-primary" : "btn-outline"} btn-sm exp-set-ans-btn" data-qid="${q.id}" data-ans="${l}" style="padding:2px 9px; font-size:12px;">${l}</button>
                 `).join("")}
               </div>
-              <div style="line-height: 1.65;">${formatMathText(q.explanation)}</div>
+              <div>${formatStructuredExplanation(q.explanation, q.answer)}</div>
             `;
             exp.querySelector(".exp-add-note-btn")?.addEventListener("click", (ev) => {
               ev.stopPropagation();
