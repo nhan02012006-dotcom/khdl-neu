@@ -3949,7 +3949,7 @@
             <span class="zoom-label" id="otsZoomReset" title="Đặt lại 100%">100%</span>
             <button type="button" class="zoom-btn" id="otsZoomIn" title="Phóng to cỡ chữ (tới 240%)">A+</button>
           </div>
-          <button type="button" class="btn btn-outline btn-sm" id="otsScratchBtn" title="Mở giấy nháp">📝 Nháp</button>
+          <button type="button" class="btn btn-outline btn-sm" id="otsHeaderNoteBtn" title="Mở / ẩn tờ Note ghi chú của đề này (tự lưu trên máy bạn)">📒 Note</button>
           <button type="button" class="btn btn-outline btn-sm" id="otsExpandBtn" title="Ẩn/hiện cột trái để mở rộng đề hết màn hình">⤢</button>
           <button type="button" class="btn btn-outline btn-sm" id="otsPdfBtn" title="Đăng file PDF mới làm đề thi">📄 PDF</button>
           <button type="button" class="btn btn-outline btn-sm" id="otsManagerBtn" title="Quản lý kho đề JSON">📂 Đề</button>
@@ -4141,18 +4141,6 @@
         </div>
       </aside>
     </main>
-
-    <!-- Floating Scratchpad (Giấy nháp) -->
-    <div class="scratchpad-panel" id="otsScratchpad" role="dialog" aria-label="Giấy nháp">
-      <div class="scratchpad-head">
-        <span>📝 Giấy nháp</span>
-        <div style="display:flex; gap:6px; align-items:center;">
-          <button type="button" class="btn btn-outline btn-sm" id="clearScratchBtn" style="padding:2px 7px; font-size:11px;">Xóa</button>
-          <button type="button" class="modal-close" id="closeScratchBtn" style="width:24px; height:24px; font-size:14px;">×</button>
-        </div>
-      </div>
-      <textarea id="otsScratchTextarea" class="scratchpad-textarea" placeholder="Ghi nháp công thức, tính toán nhanh trong lúc làm bài..."></textarea>
-    </div>
   </div>
 
   <!-- =========================================================================
@@ -15915,10 +15903,18 @@ CẤU TRÚC JSON CHUẨN:
       editorEl.dispatchEvent(new Event("input", { bubbles: true }));
     }
 
+    function syncOtsHeaderNoteBtn() {
+      const hBtn = document.getElementById("otsHeaderNoteBtn");
+      if (!hBtn) return;
+      const isOpen = document.getElementById("otsNoteDrawer")?.classList.contains("open");
+      const hasNote = Boolean(app.ots.exam && hasExamNote(app.ots.exam));
+      hBtn.classList.toggle("btn-has-note", isOpen || hasNote);
+      hBtn.textContent = isOpen ? "📒 Ẩn Note" : (hasNote ? "📒 Note ✓" : "📒 Note");
+    }
+
     function openOtsNoteDrawer(prefillLine = "", shouldFocus = true) {
       const exam = app.ots.exam;
       if (!exam) return;
-      document.getElementById("otsScratchpad")?.classList.remove("open");
       const drawer = document.getElementById("otsNoteDrawer");
       const ed = document.getElementById("otsNoteEditor");
       const noteObj = getExamNoteObj(exam);
@@ -15939,6 +15935,7 @@ CẤU TRÚC JSON CHUẨN:
       drawer.classList.add("open");
       const bBtn = document.getElementById("otsBannerNoteBtn");
       if (bBtn) bBtn.textContent = "📒 Ẩn cột Note";
+      syncOtsHeaderNoteBtn();
       if (shouldFocus) {
         moveCaretToEnd(ed);
       }
@@ -15948,6 +15945,7 @@ CẤU TRÚC JSON CHUẨN:
       document.getElementById("otsNoteDrawer")?.classList.remove("open");
       const bBtn = document.getElementById("otsBannerNoteBtn");
       if (bBtn) bBtn.textContent = "📒 Mở cột Note";
+      syncOtsHeaderNoteBtn();
     }
 
     function insertWrongQuestionsIntoOtsNote() {
@@ -16845,24 +16843,14 @@ CẤU TRÚC JSON CHUẨN:
         app.ots.autoNext = e.target.checked;
       });
 
-      // Scratchpad (Giấy nháp)
-      document.getElementById("otsScratchBtn").addEventListener("click", () => {
-        closeOtsNoteDrawer();
-        document.getElementById("otsScratchpad").classList.toggle("open");
-      });
-      document.getElementById("closeScratchBtn").addEventListener("click", () => {
-        document.getElementById("otsScratchpad").classList.remove("open");
-      });
-      document.getElementById("clearScratchBtn").addEventListener("click", () => {
-        document.getElementById("otsScratchTextarea").value = "";
-      });
-
-      // Per-Exam Error Note Drawer (in OTS Room)
-      document.getElementById("otsBannerNoteBtn").addEventListener("click", () => {
+      // Per-Exam Error Note Drawer (in OTS Header & Result Banner)
+      const toggleOtsNoteDrawer = () => {
         const d = document.getElementById("otsNoteDrawer");
         if (d.classList.contains("open")) closeOtsNoteDrawer();
         else openOtsNoteDrawer();
-      });
+      };
+      document.getElementById("otsHeaderNoteBtn").addEventListener("click", toggleOtsNoteDrawer);
+      document.getElementById("otsBannerNoteBtn").addEventListener("click", toggleOtsNoteDrawer);
       document.getElementById("otsPieNoteBtn").addEventListener("click", () => openOtsNoteDrawer());
       document.getElementById("closeOtsNoteBtn").addEventListener("click", closeOtsNoteDrawer);
       document.getElementById("otsNoteInsertWrongBtn").addEventListener("click", insertWrongQuestionsIntoOtsNote);
