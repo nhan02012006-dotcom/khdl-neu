@@ -3532,6 +3532,70 @@
     body.soft-mode .exp-lead-label {
       color: #6EE7B7;
     }
+
+    /* Rendered LaTeX Math inside Note Paper Editor */
+    .note-math {
+      font-family: "Cambria Math", "Cambria", "Times New Roman", "Noto Serif", Georgia, serif;
+      font-size: 1.08em;
+      font-weight: 600;
+      color: #0F172A;
+      padding: 0 2px;
+      border-radius: 4px;
+    }
+    .note-math.is-display {
+      display: inline-block;
+      margin: 4px 0;
+      padding: 3px 10px;
+      background: rgba(16, 185, 129, 0.08);
+      border-left: 2.5px solid #059669;
+      border-radius: 0 6px 6px 0;
+    }
+    body.soft-mode .note-math {
+      color: #F8FAFC;
+    }
+    .note-math sub,
+    .note-math sup {
+      font-size: 0.74em;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+    }
+    .note-math sup { top: -0.45em; }
+    .note-math sub { bottom: -0.22em; }
+    .note-math .math-hat {
+      position: relative;
+      display: inline-block;
+    }
+    .note-math .math-hat::before {
+      content: "ˆ";
+      position: absolute;
+      left: 50%;
+      top: -0.36em;
+      transform: translateX(-50%);
+      font-style: normal;
+      font-size: 0.9em;
+      line-height: 1;
+    }
+    .note-math .math-bar {
+      display: inline-block;
+      border-top: 1.3px solid currentColor;
+      line-height: 1.05;
+      padding-top: 1px;
+    }
+    .hl-btn-math {
+      background: #ECFDF5;
+      color: #065F46;
+      border-color: #34D399;
+      font-weight: 800;
+    }
+    .hl-btn-math:hover {
+      background: #D1FAE5;
+    }
+    body.soft-mode .hl-btn-math {
+      background: #064E3B;
+      color: #A7F3D0;
+      border-color: #10B981;
+    }
   </style>
 </head>
 <body>
@@ -4065,9 +4129,10 @@
           <button type="button" class="hl-swatch-btn hl-btn-pink" data-hl="pink" title="Bôi đen chữ rồi bấm để Highlight hồng">Hồng</button>
           <button type="button" class="hl-swatch-btn hl-btn-blue" data-hl="blue" title="Bôi đen chữ rồi bấm để Highlight xanh dương">Dương</button>
           <button type="button" class="hl-swatch-btn hl-btn-clear" data-hl="clear" title="Bỏ highlight ở đoạn đang chọn">✕ Bỏ</button>
+          <button type="button" class="hl-swatch-btn hl-btn-math note-math-fmt-btn" data-math-target="otsNoteEditor" title="Định dạng các công thức LaTeX dạng $...$ thành ký hiệu toán chuẩn">∑ Toán</button>
         </div>
-        <div id="otsNoteEditor" class="note-paper-editor" contenteditable="true" spellcheck="false" data-placeholder="Ghi lại lỗi sai hay nhầm, mẹo nhớ nhanh hoặc kiến thức cần ôn lại cho đề này...
-• Vừa cuộn xem từng câu bên trái, vừa gõ ghi chú ở đây — tờ Note luôn ghim cố định!
+        <div id="otsNoteEditor" class="note-paper-editor" contenteditable="true" spellcheck="false" data-placeholder="Ghi lại lỗi sai hay nhầm, mẹo nhớ nhanh hoặc công thức cần ôn lại...
+• Hỗ trợ tự định dạng công thức toán LaTeX khi dán hoặc gõ $...$ (VD: $Cov(Y_t, Y_{t-k}) = \gamma_k$).
 • Bôi đen đoạn chữ quan trọng rồi bấm nút Highlight màu phía trên để đánh dấu nổi bật.
 • Bấm '+ Note câu này' ở dưới mỗi câu để chép nhanh câu sai vào đây."></div>
         <div class="exam-note-foot">
@@ -4101,7 +4166,7 @@
       </div>
       <div class="modal-body" style="padding: 0;">
         <div class="exam-note-toolbar" style="padding: 9px 16px;">
-          <span style="font-size: 12px; font-weight: 700; color: #92400E;">Ghi chú riêng cho đề này — tự lưu trong trình duyệt để ôn lại trước khi thi!</span>
+          <span style="font-size: 12px; font-weight: 700; color: #92400E;">Ghi chú riêng cho đề này — hỗ trợ tự định dạng công thức toán $...$ &amp; lưu ngay trên máy bạn!</span>
           <div style="display:flex; gap:6px;">
             <button type="button" class="btn-note-mini" id="modalNoteCopyBtn">📋 Copy</button>
             <button type="button" class="btn-note-mini" id="modalNoteClearBtn" style="color: var(--danger); border-color: var(--danger-border);">🗑 Xóa note</button>
@@ -4114,8 +4179,9 @@
           <button type="button" class="hl-swatch-btn hl-btn-pink" data-hl="pink" title="Bôi đen chữ rồi bấm để Highlight hồng">Hồng</button>
           <button type="button" class="hl-swatch-btn hl-btn-blue" data-hl="blue" title="Bôi đen chữ rồi bấm để Highlight xanh dương">Dương</button>
           <button type="button" class="hl-swatch-btn hl-btn-clear" data-hl="clear" title="Bỏ highlight ở đoạn đang chọn">✕ Bỏ</button>
+          <button type="button" class="hl-swatch-btn hl-btn-math note-math-fmt-btn" data-math-target="modalNoteEditor" title="Định dạng các công thức LaTeX dạng $...$ thành ký hiệu toán chuẩn">∑ Toán</button>
         </div>
-        <div id="modalNoteEditor" class="note-paper-editor" contenteditable="true" spellcheck="false" style="min-height: 360px; max-height: 58vh; padding: 10px 18px 20px;" data-placeholder="Chưa có ghi chú nào cho đề này. Bạn có thể ghi lại các câu hay sai, bôi đen chữ để Highlight nổi bật, hoặc thi thử xong bấm '+ Note câu này' dưới mỗi câu sai để lưu nhanh vào đây!"></div>
+        <div id="modalNoteEditor" class="note-paper-editor" contenteditable="true" spellcheck="false" style="min-height: 360px; max-height: 58vh; padding: 10px 18px 20px;" data-placeholder="Chưa có ghi chú nào cho đề này. Bạn có thể dán hoặc gõ công thức toán dạng $Cov(Y_t, Y_{t-k}) = \gamma_k$ (tự định dạng chuẩn), bôi đen chữ để Highlight nổi bật, hoặc bấm '+ Note câu này' dưới mỗi câu sai!"></div>
       </div>
       <div class="modal-footer" style="justify-content: space-between;">
         <span id="modalNoteSaveState" style="font-size: 12px; font-weight: 700; color: var(--text-muted);">✓ Tự động lưu trên máy bạn</span>
@@ -15095,6 +15161,352 @@ CẤU TRÚC JSON CHUẨN:
       return "hl-yellow";
     }
 
+    const SAFE_NOTE_MATH_CLASSES = new Set([
+      "note-math", "is-display", "math-frac", "mf-num", "mf-den",
+      "math-sqrt", "math-rad", "math-rad-body", "math-expr", "math-subsup",
+      "math-sys", "math-sys-lines", "math-sys-line", "math-hat", "math-bar"
+    ]);
+
+    const LATEX_SYMBOLS = {
+      alpha: "α", beta: "β", gamma: "γ", Gamma: "Γ", delta: "δ", Delta: "Δ",
+      epsilon: "ε", varepsilon: "ε", zeta: "ζ", eta: "η", theta: "θ", Theta: "Θ",
+      vartheta: "ϑ", iota: "ι", kappa: "κ", lambda: "λ", Lambda: "Λ", mu: "μ",
+      nu: "ν", xi: "ξ", Xi: "Ξ", pi: "π", Pi: "Π", rho: "ρ", varrho: "ϱ",
+      sigma: "σ", Sigma: "Σ", tau: "τ", upsilon: "υ", phi: "φ", varphi: "φ",
+      Phi: "Φ", chi: "χ", psi: "ψ", Psi: "Ψ", omega: "ω", Omega: "Ω",
+      neq: "≠", ne: "≠", le: "≤", leq: "≤", ge: "≥", geq: "≥",
+      approx: "≈", equiv: "≡", sim: "~", simeq: "≃", propto: "∝",
+      pm: "±", mp: "∓", times: "×", cdot: "·", div: "÷", ast: "∗",
+      infty: "∞", in: "∈", notin: "∉", subset: "⊂", subseteq: "⊆", supset: "⊃",
+      cup: "∪", cap: "∩", forall: "∀", exists: "∃", partial: "∂", nabla: "∇",
+      sum: "∑", prod: "∏", int: "∫", mid: "|", parallel: "∥", perp: "⊥",
+      Rightarrow: "⇒", implies: "⇒", Leftrightarrow: "⇔", iff: "⇔",
+      rightarrow: "→", to: "→", leftarrow: "←", leftrightarrow: "↔",
+      ldots: "…", cdots: "⋯", dots: "…", quad: "  ", qquad: "    "
+    };
+
+    const LATEX_UPRIGHT_FUNCS = new Set([
+      "Cov", "Var", "Se", "SE", "Corr", "E", "P", "Pr", "Prob", "ln", "log", "Ln",
+      "exp", "lim", "min", "max", "sup", "inf", "arg", "sin", "cos", "tan",
+      "RSS", "ESS", "TSS", "SSE", "SSR", "SST", "OLS", "GLS", "BLUE", "VIF",
+      "DW", "MAPE", "RMSE", "MAE", "AIC", "BIC", "Std", "df"
+    ]);
+
+    function readLatexGroup(str, startIdx) {
+      let i = startIdx;
+      while (i < str.length && str[i] === " ") i++;
+      if (i >= str.length) return { content: "", next: i };
+      if (str[i] === "{") {
+        let depth = 1;
+        let j = i + 1;
+        while (j < str.length && depth > 0) {
+          if (str[j] === "\\" && j + 1 < str.length) { j += 2; continue; }
+          if (str[j] === "{") depth++;
+          else if (str[j] === "}") depth--;
+          j++;
+        }
+        return { content: str.slice(i + 1, j - 1), next: j };
+      }
+      if (str[i] === "\\") {
+        const m = str.slice(i).match(/^\\(?:[A-Za-z]+|[^A-Za-z\s])/);
+        if (m) return { content: m[0], next: i + m[0].length };
+      }
+      return { content: str[i], next: i + 1 };
+    }
+
+    function renderLatexExpressionToHtml(rawLatex) {
+      let s = String(rawLatex || "").trim();
+      if (!s) return "";
+
+      // Handle \begin{cases} ... \\ ... \end{cases}
+      const casesMatch = s.match(/\\begin\{cases\}([\s\S]*?)\\end\{cases\}/);
+      if (casesMatch) {
+        const lines = casesMatch[1].split(/\\\\/).map((ln) => ln.replace(/&/g, " ").trim()).filter(Boolean);
+        const linesHtml = lines.map((ln) => `<span class="math-sys-line">${renderLatexExpressionToHtml(ln)}</span>`).join("");
+        const sysHtml = `<span class="math-sys"><svg class="math-brace-svg" viewBox="0 0 14 48" preserveAspectRatio="none" aria-hidden="true"><path d="M12.5 1.5 C8.2 1.5 7 4.2 7 9.5 L7 18.5 C7 21.8 5.2 23.6 2 24 C5.2 24.4 7 26.2 7 29.5 L7 38.5 C7 43.8 8.2 46.5 12.5 46.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="math-sys-lines">${linesHtml}</span></span>`;
+        const before = s.slice(0, casesMatch.index).trim();
+        const after = s.slice(casesMatch.index + casesMatch[0].length).trim();
+        return `${before ? renderLatexExpressionToHtml(before) + " " : ""}${sysHtml}${after ? " " + renderLatexExpressionToHtml(after) : ""}`;
+      }
+
+      let out = "";
+      let i = 0;
+
+      const parseScriptsAfterBase = (baseHtml) => {
+        let subHtml = null;
+        let supHtml = null;
+        let k = i;
+        while (k < s.length) {
+          let p = k;
+          while (p < s.length && s[p] === " ") p++;
+          if (s[p] === "_" && subHtml === null) {
+            const g = readLatexGroup(s, p + 1);
+            subHtml = renderLatexExpressionToHtml(g.content);
+            k = g.next;
+          } else if (s[p] === "^" && supHtml === null) {
+            const g = readLatexGroup(s, p + 1);
+            supHtml = renderLatexExpressionToHtml(g.content);
+            k = g.next;
+          } else {
+            break;
+          }
+        }
+        i = k;
+        if (subHtml !== null && supHtml !== null) {
+          return `<span class="math-expr">${baseHtml}<span class="math-subsup"><sup>${supHtml}</sup><sub>${subHtml}</sub></span></span>`;
+        }
+        if (subHtml !== null) return `${baseHtml}<sub>${subHtml}</sub>`;
+        if (supHtml !== null) return `${baseHtml}<sup>${supHtml}</sup>`;
+        return baseHtml;
+      };
+
+      while (i < s.length) {
+        const ch = s[i];
+
+        // LaTeX command: \...
+        if (ch === "\\") {
+          const cmdMatch = s.slice(i).match(/^\\([A-Za-z]+)/);
+          if (cmdMatch) {
+            const cmd = cmdMatch[1];
+            i += cmdMatch[0].length;
+
+            if (cmd === "left" || cmd === "right" || cmd === "big" || cmd === "Big" || cmd === "bigg") {
+              while (i < s.length && s[i] === " ") i++;
+              if (s[i] === ".") { i++; continue; }
+              if (s[i] === "\\" && (s[i + 1] === "{" || s[i + 1] === "}" || s[i + 1] === "|")) {
+                out += escapeHtml(s[i + 1]);
+                i += 2;
+              }
+              continue;
+            }
+            if (cmd === "frac" || cmd === "dfrac" || cmd === "tfrac") {
+              const num = readLatexGroup(s, i);
+              const den = readLatexGroup(s, num.next);
+              i = den.next;
+              out += parseScriptsAfterBase(`<span class="math-frac"><span class="mf-num">${renderLatexExpressionToHtml(num.content)}</span><span class="mf-den">${renderLatexExpressionToHtml(den.content)}</span></span>`);
+              continue;
+            }
+            if (cmd === "sqrt") {
+              // Skip optional root index like \sqrt[3]{...}
+              let rootIdx = "";
+              if (s[i] === "[") {
+                const closeBr = s.indexOf("]", i + 1);
+                if (closeBr !== -1) { rootIdx = s.slice(i + 1, closeBr); i = closeBr + 1; }
+              }
+              const body = readLatexGroup(s, i);
+              i = body.next;
+              const prefix = rootIdx ? `<sup>${escapeHtml(rootIdx)}</sup>` : "";
+              out += parseScriptsAfterBase(`${prefix}<span class="math-sqrt"><span class="math-rad">√</span><span class="math-rad-body">${renderLatexExpressionToHtml(body.content)}</span></span>`);
+              continue;
+            }
+            if (cmd === "hat" || cmd === "widehat") {
+              const g = readLatexGroup(s, i);
+              i = g.next;
+              const inner = renderLatexExpressionToHtml(g.content);
+              const plainInner = g.content.trim();
+              const isSingle = /^([A-Za-z]|\\[A-Za-z]+)$/.test(plainInner);
+              const base = isSingle && !inner.includes("<")
+                ? `<i>${inner}\u0302</i>`
+                : `<span class="math-hat">${inner}</span>`;
+              out += parseScriptsAfterBase(base);
+              continue;
+            }
+            if (cmd === "bar" || cmd === "overline") {
+              const g = readLatexGroup(s, i);
+              i = g.next;
+              const inner = renderLatexExpressionToHtml(g.content);
+              out += parseScriptsAfterBase(`<span class="math-bar">${inner}</span>`);
+              continue;
+            }
+            if (cmd === "tilde" || cmd === "widetilde") {
+              const g = readLatexGroup(s, i);
+              i = g.next;
+              const inner = renderLatexExpressionToHtml(g.content);
+              out += parseScriptsAfterBase(`${inner}\u0303`);
+              continue;
+            }
+            if (cmd === "text" || cmd === "mathrm" || cmd === "operatorname" || cmd === "rm") {
+              const g = readLatexGroup(s, i);
+              i = g.next;
+              out += parseScriptsAfterBase(escapeHtml(g.content));
+              continue;
+            }
+            if (cmd === "mathbf" || cmd === "boldsymbol" || cmd === "bf") {
+              const g = readLatexGroup(s, i);
+              i = g.next;
+              out += parseScriptsAfterBase(`<b>${renderLatexExpressionToHtml(g.content)}</b>`);
+              continue;
+            }
+            if (LATEX_SYMBOLS[cmd]) {
+              const sym = LATEX_SYMBOLS[cmd];
+              const isGreekLower = /^[α-ωϑϱ]$/.test(sym);
+              out += parseScriptsAfterBase(isGreekLower ? `<i>${sym}</i>` : sym);
+              continue;
+            }
+            if (LATEX_UPRIGHT_FUNCS.has(cmd)) {
+              out += parseScriptsAfterBase(escapeHtml(cmd));
+              continue;
+            }
+            out += parseScriptsAfterBase(escapeHtml(cmd));
+            continue;
+          }
+          // Escaped punctuation: \, \; \! \{ \} \% \$ \_
+          const nextCh = s[i + 1] || "";
+          i += 2;
+          if (nextCh === "," || nextCh === ";" || nextCh === ":" || nextCh === " ") out += " ";
+          else if (nextCh === "!") continue;
+          else out += escapeHtml(nextCh);
+          continue;
+        }
+
+        // Braced sub-group { ... }
+        if (ch === "{") {
+          const g = readLatexGroup(s, i);
+          i = g.next;
+          out += parseScriptsAfterBase(renderLatexExpressionToHtml(g.content));
+          continue;
+        }
+
+        // Identifiers / function words (Cov, Var, Y, X, RSS...)
+        if (/[A-Za-z]/.test(ch)) {
+          const wm = s.slice(i).match(/^[A-Za-z]+/);
+          const word = wm[0];
+          i += word.length;
+          let baseHtml;
+          if (LATEX_UPRIGHT_FUNCS.has(word)) {
+            baseHtml = escapeHtml(word);
+          } else if (word.length === 1) {
+            baseHtml = `<i>${escapeHtml(word)}</i>`;
+          } else {
+            // Multi-letter variable like GDP, FDI, Wage, Edu -> upright or clean italic
+            baseHtml = `<i>${escapeHtml(word)}</i>`;
+          }
+          out += parseScriptsAfterBase(baseHtml);
+          continue;
+        }
+
+        // Numbers
+        if (/[0-9]/.test(ch)) {
+          const nm = s.slice(i).match(/^[0-9]+(?:[.,][0-9]+)?/);
+          i += nm[0].length;
+          out += parseScriptsAfterBase(escapeHtml(nm[0]));
+          continue;
+        }
+
+        // Closing parens/brackets that may carry ^2 or _i
+        if (ch === ")" || ch === "]" || ch === "|") {
+          i++;
+          out += parseScriptsAfterBase(escapeHtml(ch));
+          continue;
+        }
+
+        // Standalone _ or ^ without base
+        if (ch === "_" || ch === "^") {
+          out += parseScriptsAfterBase("");
+          continue;
+        }
+
+        // Minus sign in math → proper typographic minus −
+        if (ch === "-") {
+          i++;
+          out += "−";
+          continue;
+        }
+
+        // Space collapsing
+        if (ch === " " || ch === "\t") {
+          while (i < s.length && (s[i] === " " || s[i] === "\t")) i++;
+          out += " ";
+          continue;
+        }
+
+        // Any other character (=, +, (, [, ,, ;, etc.)
+        i++;
+        out += escapeHtml(ch);
+      }
+
+      return out.trim();
+    }
+
+    const NOTE_LATEX_RX = /\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]|\\\(([\s\S]+?)\\\)|\$([^$\n]+?)\$/g;
+
+    function isLikelyMathInsideDollar(expr) {
+      const t = String(expr || "").trim();
+      if (!t) return false;
+      // Avoid accidental currency like "$100 and $200" (starts with number followed by plain words)
+      if (/^\d[\d.,]*\s+[A-Za-zÀ-ỹ]{2,}/.test(t)) return false;
+      return true;
+    }
+
+    function convertPlainTextWithLatexToFragment(rawText) {
+      const frag = document.createDocumentFragment();
+      const text = String(rawText || "").replace(/\r\n/g, "\n");
+      const appendTextWithBr = (chunk) => {
+        const parts = chunk.split("\n");
+        parts.forEach((p, idx) => {
+          if (idx > 0) frag.appendChild(document.createElement("br"));
+          if (p) frag.appendChild(document.createTextNode(p));
+        });
+      };
+      let last = 0;
+      NOTE_LATEX_RX.lastIndex = 0;
+      let m;
+      while ((m = NOTE_LATEX_RX.exec(text)) !== null) {
+        const isDisplay = m[1] !== undefined || m[2] !== undefined;
+        const expr = m[1] ?? m[2] ?? m[3] ?? m[4] ?? "";
+        if (m[4] !== undefined && !isLikelyMathInsideDollar(expr)) continue;
+        if (m.index > last) appendTextWithBr(text.slice(last, m.index));
+        const span = document.createElement("span");
+        span.className = isDisplay ? "note-math is-display" : "note-math";
+        span.innerHTML = renderLatexExpressionToHtml(expr);
+        frag.appendChild(span);
+        // Add a zero-width/trailing space outside the math span so user can keep typing normally after it
+        last = m.index + m[0].length;
+      }
+      if (last < text.length) appendTextWithBr(text.slice(last));
+      return frag;
+    }
+
+    function formatMathInNoteEditor(editorEl) {
+      if (!editorEl) return 0;
+      let count = 0;
+      // Collect text nodes NOT already inside .note-math
+      const textNodes = [];
+      const walker = document.createTreeWalker(editorEl, NodeFilter.SHOW_TEXT, null);
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.parentElement && node.parentElement.closest(".note-math")) continue;
+        if (/[\$\\]/.test(node.nodeValue || "")) textNodes.push(node);
+      }
+
+      textNodes.forEach((tn) => {
+        const val = tn.nodeValue || "";
+        NOTE_LATEX_RX.lastIndex = 0;
+        let hasMatch = false;
+        let m;
+        const frag = document.createDocumentFragment();
+        let last = 0;
+        while ((m = NOTE_LATEX_RX.exec(val)) !== null) {
+          const isDisplay = m[1] !== undefined || m[2] !== undefined;
+          const expr = m[1] ?? m[2] ?? m[3] ?? m[4] ?? "";
+          if (m[4] !== undefined && !isLikelyMathInsideDollar(expr)) continue;
+          hasMatch = true;
+          count++;
+          if (m.index > last) frag.appendChild(document.createTextNode(val.slice(last, m.index)));
+          const span = document.createElement("span");
+          span.className = isDisplay ? "note-math is-display" : "note-math";
+          span.innerHTML = renderLatexExpressionToHtml(expr);
+          frag.appendChild(span);
+          last = m.index + m[0].length;
+        }
+        if (hasMatch) {
+          if (last < val.length) frag.appendChild(document.createTextNode(val.slice(last)));
+          tn.parentNode.replaceChild(frag, tn);
+        }
+      });
+      return count;
+    }
+
     function sanitizeNoteHtml(rawHtml) {
       const tmp = document.createElement("div");
       tmp.innerHTML = String(rawHtml || "");
@@ -15111,6 +15523,11 @@ CẤU TRÚC JSON CHUẨN:
             frag.appendChild(document.createElement("br"));
             return;
           }
+          if (tag === "svg" && child.classList.contains("math-brace-svg")) {
+            const svgClone = child.cloneNode(true);
+            frag.appendChild(svgClone);
+            return;
+          }
           if (tag === "mark") {
             const hlCls = ["hl-yellow", "hl-green", "hl-pink", "hl-blue"].find((c) => child.classList.contains(c))
               || detectHlClassFromBg(child.style?.backgroundColor);
@@ -15125,8 +15542,21 @@ CẤU TRÚC JSON CHUẨN:
             return;
           }
           if (tag === "span" || tag === "font") {
+            const safeClasses = Array.from(child.classList || []).filter((c) => SAFE_NOTE_MATH_CLASSES.has(c));
             const hlCls = detectHlClassFromBg(child.style?.backgroundColor);
-            if (hlCls) {
+            if (safeClasses.length > 0) {
+              const sp = document.createElement("span");
+              sp.className = safeClasses.join(" ");
+              sp.appendChild(walk(child));
+              if (hlCls) {
+                const mk = document.createElement("mark");
+                mk.className = `note-hl ${hlCls}`;
+                mk.appendChild(sp);
+                frag.appendChild(mk);
+              } else {
+                frag.appendChild(sp);
+              }
+            } else if (hlCls) {
               const mk = document.createElement("mark");
               mk.className = `note-hl ${hlCls}`;
               mk.appendChild(walk(child));
@@ -15142,7 +15572,7 @@ CẤU TRÚC JSON CHUẨN:
             frag.appendChild(blk);
             return;
           }
-          if (tag === "b" || tag === "strong" || tag === "i" || tag === "u") {
+          if (tag === "b" || tag === "strong" || tag === "i" || tag === "u" || tag === "sub" || tag === "sup") {
             const el = document.createElement(tag);
             el.appendChild(walk(child));
             frag.appendChild(el);
@@ -15166,6 +15596,7 @@ CẤU TRÚC JSON CHUẨN:
       } else {
         editorEl.innerHTML = "";
       }
+      formatMathInNoteEditor(editorEl);
     }
 
     function getNoteEditorPlainText(editorEl) {
@@ -16231,21 +16662,82 @@ CẤU TRÚC JSON CHUẨN:
       const otsEd = document.getElementById("otsNoteEditor");
       const modalEd = document.getElementById("modalNoteEditor");
 
-      // Plain-text paste guard so external HTML never breaks notebook styling
+      // Smart paste & LaTeX auto-formatting in both Note editors (supports $...$, $$...$$, \(...\), \[...\])
       [otsEd, modalEd].forEach((ed) => {
         ed.addEventListener("paste", (e) => {
           e.preventDefault();
           const text = (e.clipboardData || window.clipboardData).getData("text/plain");
-          document.execCommand("insertText", false, text);
+          NOTE_LATEX_RX.lastIndex = 0;
+          if (NOTE_LATEX_RX.test(text)) {
+            const frag = convertPlainTextWithLatexToFragment(text);
+            const sel = window.getSelection();
+            if (sel && sel.rangeCount > 0 && ed.contains(sel.anchorNode)) {
+              const range = sel.getRangeAt(0);
+              range.deleteContents();
+              const marker = document.createTextNode("\u200B");
+              frag.appendChild(marker);
+              range.insertNode(frag);
+              range.setStartAfter(marker);
+              range.collapse(true);
+              sel.removeAllRanges();
+              sel.addRange(range);
+              marker.textContent = "";
+            } else {
+              ed.appendChild(frag);
+              moveCaretToEnd(ed);
+            }
+            ed.dispatchEvent(new Event("input", { bubbles: true }));
+          } else {
+            document.execCommand("insertText", false, text);
+          }
+        });
+
+        // Auto-convert completed $...$ formulas when user presses Space or Enter right after a closing $ / \) / \]
+        ed.addEventListener("keyup", (e) => {
+          if (e.key !== " " && e.key !== "Enter") return;
+          const sel = window.getSelection();
+          if (!sel || sel.rangeCount === 0 || !ed.contains(sel.anchorNode)) return;
+          const rawTxt = getNoteEditorPlainText(ed);
+          NOTE_LATEX_RX.lastIndex = 0;
+          if (!NOTE_LATEX_RX.test(rawTxt)) return;
+          const converted = formatMathInNoteEditor(ed);
+          if (converted > 0) {
+            moveCaretToEnd(ed);
+            ed.dispatchEvent(new Event("input", { bubbles: true }));
+          }
+        });
+
+        // Auto-convert any remaining $...$ formulas when clicking outside the Note editor
+        ed.addEventListener("blur", () => {
+          const converted = formatMathInNoteEditor(ed);
+          if (converted > 0) {
+            ed.dispatchEvent(new Event("input", { bubbles: true }));
+          }
         });
       });
 
       // Highlight swatch bars (mousedown preventDefault preserves user text selection!)
       document.querySelectorAll(".note-hl-bar").forEach((bar) => {
         const targetEl = document.getElementById(bar.dataset.hlTarget);
-        bar.querySelectorAll(".hl-swatch-btn").forEach((btn) => {
+        bar.querySelectorAll(".hl-swatch-btn[data-hl]").forEach((btn) => {
           btn.addEventListener("mousedown", (e) => e.preventDefault());
           btn.addEventListener("click", () => applyHighlightToNoteEditor(targetEl, btn.dataset.hl));
+        });
+      });
+
+      // Manual "∑ Toán" button in both Note toolbars
+      document.querySelectorAll(".note-math-fmt-btn").forEach((btn) => {
+        btn.addEventListener("mousedown", (e) => e.preventDefault());
+        btn.addEventListener("click", () => {
+          const targetEl = document.getElementById(btn.dataset.mathTarget);
+          if (!targetEl) return;
+          const count = formatMathInNoteEditor(targetEl);
+          if (count > 0) {
+            targetEl.dispatchEvent(new Event("input", { bubbles: true }));
+            showToast(`✨ Đã định dạng ${count} công thức toán chuẩn trong tờ Note!`);
+          } else {
+            showToast("💡 Gõ hoặc dán công thức trong cặp dấu $...$ (VD: $Cov(Y_t, Y_{t-k}) = \\gamma_k$) — máy sẽ tự định dạng ngay!");
+          }
         });
       });
 
