@@ -15438,32 +15438,240 @@ CẤU TRÚC JSON CHUẨN:
       return true;
     }
 
-    function convertPlainTextWithLatexToFragment(rawText) {
-      const frag = document.createDocumentFragment();
-      const text = String(rawText || "").replace(/\r\n/g, "\n");
-      const appendTextWithBr = (chunk) => {
-        const parts = chunk.split("\n");
-        parts.forEach((p, idx) => {
-          if (idx > 0) frag.appendChild(document.createElement("br"));
-          if (p) frag.appendChild(document.createTextNode(p));
+    function extractStructuredNoteTextFromClipboard(clipboardData) {
+      const plain = String(clipboardData?.getData("text/plain") || "").replace(/\r\n?/g, "\n");
+      const html = String(clipboardData?.getData("text/html") || "");
+
+      // Use HTML parser when pasting rich structured output (e.g. ChatGPT / Gemini lists, headings, KaTeX)
+      const hasRichStructure = html && /<(?:ul|ol|li|p|div|h[1-6]|br|strong|b|blockquote|annotation)\b|data-math=|class="[^"]*katex/i.test(html);
+      if (!hasRichStructure) {
+        return plain;
+      }
+
+      try {
+        const root = document.createElement("div");
+        root.innerHTML = html;
+
+        // Remove non-content elements (styles, scripts, copy buttons, hidden screen-reader duplicates)
+        root.querySelectorAll("style, script, meta, link, title, button, svg").forEach((el) => el.remove());
+
+        // Extract KaTeX / ChatGPT math formulas cleanly from <annotation encoding="application/x-tex">
+        root.querySelectorAll(".katex-display, .katex, mjx-container").forEach((el) => {
+          const ann = el.querySelector('annotation[encoding="application/x-tex"], annotation');
+          if (ann && ann.textContent.trim()) {
+            const isDisp = el.classList.contains("katex-display") || el.getAttribute("display") === "true";
+            const tex = ann.textContent.trim();
+            el.replaceWith(document.createTextNode(isDisp ? `\n$$${tex}$$\n` : `$${tex}$`));
+          }
         });
+
+        // Extract Gemini web UI math formulas cleanly from [data-math]
+        root.querySelectorAll("[data-math]").forEach((el) => {
+          const tex = (el.getAttribute("data-math") || "").trim();
+          if (tex) {
+            const isDisp = el.classList.contains("math-block") || el.tagName.toLowerCase() === "div";
+            el.replaceWith(document.createTextNode(isDisp ? `\n$$${tex}$$\n` : `$${tex}$`));
+          }
+        });
+
+        const lines = [];
+        let cur = "";
+
+        const flushLine = () => {
+          const cleaned = cur.replace(/[ \t]+/g, " ").replace(/[ \t]+$/g, "");
+          if (cleaned.trim().length > 0) {
+            lines.push(cleaned);
+          }
+          cur = "";
+        };
+
+        const pushBlank = () => {
+          if (lines.length > 0 && lines[lines.length - 1] !== "") {
+            lines.push("");
+          }
+        };
+
+        const walk = (node, listDepth = 0) => {
+          if (node.nodeType === Node.TEXT_NODE) {
+            const txt = String(node.nodeValue || "").replace(/\u00A0/g, " ").replace(/[\r\n]+/g, " ");
+            cur += txt;
+            return;
+          }
+          if (node.nodeType !== Node.ELEMENT_NODE) return;
+          const tag = node.tagName.toLowerCase();
+
+          if (tag === "br") {
+            flushLine();
+            return;
+          }
+
+          if (tag === "hr") {
+            flushLine();
+            pushBlank();
+            return;
+          }
+
+          if (tag === "ul" || tag === "ol") {
+            flushLine();
+            let itemIdx = 0;
+            Array.from(node.children).forEach((child) => {
+              if (child.tagName && child.tagName.toLowerCase() === "li") {
+                itemIdx++;
+                const indent = "  ".repeat(listDepth);
+                const marker = tag === "ol"
+                  ? `${indent}${itemIdx}. `
+                  : `${indent}${listDepth === 0 ? "• " : "◦ "}`;
+                // Walk direct inline/paragraph content first, then any nested sub-lists
+                cur = marker;
+                Array.from(child.childNodes).forEach((sub) => {
+                  const subTag = sub.nodeType === Node.ELEMENT_NODE ? sub.tagName.toLowerCase() : "";
+                  if (subTag === "ul" || subTag === "ol") {
+                    flushLine();
+                    walk(sub, listDepth + 1);
+                  } else if (subTag === "p" || subTag === "div") {
+                    // First paragraph inside <li> stays right after bullet marker; subsequent paragraphs start new indented line
+                    if (cur.trim() && cur !== marker) flushLine();
+                    if (!cur) cur = "  ".repeat(listDepth + 1);
+                    Array.from(sub.childNodes).forEach((gc) => walk(gc, listDepth + 1));
+                  } else {
+                    walk(sub, listDepth + 1);
+                  }
+                });
+                flushLine();
+              }
+            });
+            if (listDepth === 0) pushBlank();
+            return;
+          }
+
+          if (/^h[1-6]$/.test(tag)) {
+            flushLine();
+            pushBlank();
+            cur += "**";
+            Array.from(node.childNodes).forEach((c) => walk(c, listDepth));
+            cur += "**";
+            flushLine();
+            return;
+          }
+
+          if (tag === "p" || tag === "blockquote" || tag === "tr") {
+            flushLine();
+            Array.from(node.childNodes).forEach((c) => walk(c, listDepth));
+            flushLine();
+            if (tag === "p" || tag === "blockquote") pushBlank();
+            return;
+          }
+
+          if (tag === "div" || tag === "section" || tag === "article") {
+            // Only flush before/after if div has block structure or starts a new line
+            const hasCur = cur.trim().length > 0;
+            if (hasCur) flushLine();
+            Array.from(node.childNodes).forEach((c) => walk(c, listDepth));
+            flushLine();
+            return;
+          }
+
+          if (tag === "strong" || tag === "b") {
+            const innerTxt = (node.textContent || "").trim();
+            if (!innerTxt) return;
+            cur += "**";
+            Array.from(node.childNodes).forEach((c) => walk(c, listDepth));
+            cur += "**";
+            return;
+          }
+
+          if (tag === "td" || tag === "th") {
+            if (cur.trim().length > 0) cur += " | ";
+            Array.from(node.childNodes).forEach((c) => walk(c, listDepth));
+            return;
+          }
+
+          Array.from(node.childNodes).forEach((c) => walk(c, listDepth));
+        };
+
+        walk(root, 0);
+        flushLine();
+
+        while (lines.length > 0 && lines[0] === "") lines.shift();
+        while (lines.length > 0 && lines[lines.length - 1] === "") lines.pop();
+
+        const result = lines.join("\n").trim();
+        return result || plain;
+      } catch {
+        return plain;
+      }
+    }
+
+    function appendInlineNoteContent(parentEl, rawLine) {
+      // Render **bold** and LaTeX $...$ / $$...$$ / \(...\) / \[...\] cleanly inside a line
+      const line = String(rawLine || "");
+      const appendTextWithBold = (chunk) => {
+        const boldRx = /\*\*([^*\n]+?)\*\*/g;
+        let bLast = 0;
+        let bm;
+        while ((bm = boldRx.exec(chunk)) !== null) {
+          if (bm.index > bLast) parentEl.appendChild(document.createTextNode(chunk.slice(bLast, bm.index)));
+          const st = document.createElement("strong");
+          st.textContent = bm[1];
+          parentEl.appendChild(st);
+          bLast = bm.index + bm[0].length;
+        }
+        if (bLast < chunk.length) parentEl.appendChild(document.createTextNode(chunk.slice(bLast)));
       };
+
       let last = 0;
       NOTE_LATEX_RX.lastIndex = 0;
       let m;
-      while ((m = NOTE_LATEX_RX.exec(text)) !== null) {
+      while ((m = NOTE_LATEX_RX.exec(line)) !== null) {
         const isDisplay = m[1] !== undefined || m[2] !== undefined;
         const expr = m[1] ?? m[2] ?? m[3] ?? m[4] ?? "";
         if (m[4] !== undefined && !isLikelyMathInsideDollar(expr)) continue;
-        if (m.index > last) appendTextWithBr(text.slice(last, m.index));
+        if (m.index > last) appendTextWithBold(line.slice(last, m.index));
         const span = document.createElement("span");
         span.className = isDisplay ? "note-math is-display" : "note-math";
         span.innerHTML = renderLatexExpressionToHtml(expr);
-        frag.appendChild(span);
-        // Add a zero-width/trailing space outside the math span so user can keep typing normally after it
+        parentEl.appendChild(span);
         last = m.index + m[0].length;
       }
-      if (last < text.length) appendTextWithBr(text.slice(last));
+      if (last < line.length) appendTextWithBold(line.slice(last));
+    }
+
+    function convertPlainTextWithLatexToFragment(rawText) {
+      const frag = document.createDocumentFragment();
+      // Normalize multi-line $$...$$ and \[...\] onto single display lines so line-by-line structure never breaks them
+      let text = String(rawText || "").replace(/\r\n?/g, "\n");
+      text = text.replace(/\$\$([\s\S]+?)\$\$/g, (_, inner) => `$$${inner.replace(/\n+/g, " ").trim()}$$`);
+      text = text.replace(/\\\[([\s\S]+?)\\\]/g, (_, inner) => `\\[${inner.replace(/\n+/g, " ").trim()}\\]`);
+
+      const rawLines = text.split("\n");
+      // Single-line paste: keep inline so pasting a formula mid-sentence stays on the same line
+      if (rawLines.length === 1) {
+        const single = rawLines[0].replace(/^(\s*)\*\s+/, "$1• ");
+        appendInlineNoteContent(frag, single);
+        return frag;
+      }
+
+      // Multi-line paste: emit each line as its own <div> block so bullets, dashes, and numbered items NEVER merge
+      rawLines.forEach((rawLine) => {
+        const div = document.createElement("div");
+        const trimmed = rawLine.trim();
+        if (!trimmed) {
+          div.appendChild(document.createElement("br"));
+        } else {
+          let formatted = rawLine;
+          // Convert Markdown headings "### Title" -> "**Title**"
+          formatted = formatted.replace(/^\s*#{1,6}\s+(.+)$/, "**$1**");
+          // Convert Markdown asterisk bullet "* item" -> "• item" (while preserving "- item", "• item", "◦ item", "1. item")
+          formatted = formatted.replace(/^(\s*)\*\s+/, "$1• ");
+          // Preserve leading indentation visibly with non-breaking spaces
+          const indentMatch = formatted.match(/^([ ]+)/);
+          if (indentMatch) {
+            formatted = "\u00A0".repeat(indentMatch[1].length) + formatted.slice(indentMatch[1].length);
+          }
+          appendInlineNoteContent(div, formatted);
+        }
+        frag.appendChild(div);
+      });
       return frag;
     }
 
@@ -16662,18 +16870,57 @@ CẤU TRÚC JSON CHUẨN:
       const otsEd = document.getElementById("otsNoteEditor");
       const modalEd = document.getElementById("modalNoteEditor");
 
-      // Smart paste & LaTeX auto-formatting in both Note editors (supports $...$, $$...$$, \(...\), \[...\])
+      // Smart paste from ChatGPT / Gemini / Markdown / plain text (preserves bullets •/-, numbering, line breaks, bold & LaTeX math)
       [otsEd, modalEd].forEach((ed) => {
         ed.addEventListener("paste", (e) => {
           e.preventDefault();
-          const text = (e.clipboardData || window.clipboardData).getData("text/plain");
-          NOTE_LATEX_RX.lastIndex = 0;
-          if (NOTE_LATEX_RX.test(text)) {
-            const frag = convertPlainTextWithLatexToFragment(text);
-            const sel = window.getSelection();
-            if (sel && sel.rangeCount > 0 && ed.contains(sel.anchorNode)) {
-              const range = sel.getRangeAt(0);
-              range.deleteContents();
+          const cb = e.clipboardData || window.clipboardData;
+          const structured = extractStructuredNoteTextFromClipboard(cb);
+          if (!structured) return;
+
+          const frag = convertPlainTextWithLatexToFragment(structured);
+          const isMultiLine = structured.includes("\n");
+          const sel = window.getSelection();
+
+          if (sel && sel.rangeCount > 0 && ed.contains(sel.anchorNode)) {
+            const range = sel.getRangeAt(0);
+            range.deleteContents();
+            const lastChild = frag.lastChild;
+            // When pasting multi-line blocks while caret sits inside a child <div>, insert cleanly after that block to avoid nested <div> wrapping
+            let curBlock = range.startContainer;
+            while (curBlock && curBlock !== ed && curBlock.parentNode !== ed) {
+              curBlock = curBlock.parentNode;
+            }
+            if (isMultiLine && curBlock && curBlock !== ed && curBlock.nodeType === Node.ELEMENT_NODE && curBlock.tagName.toLowerCase() === "div") {
+              const afterRange = document.createRange();
+              afterRange.setStart(range.endContainer, range.endOffset);
+              afterRange.setEnd(curBlock, curBlock.childNodes.length);
+              const trailingFrag = afterRange.extractContents();
+              const hasTrailing = (trailingFrag.textContent || "").trim().length > 0;
+              const curHasText = (curBlock.textContent || "").trim().length > 0;
+              if (curHasText) {
+                curBlock.parentNode.insertBefore(frag, curBlock.nextSibling);
+              } else {
+                curBlock.parentNode.insertBefore(frag, curBlock);
+                curBlock.remove();
+              }
+              if (hasTrailing) {
+                const tailDiv = document.createElement("div");
+                tailDiv.appendChild(trailingFrag);
+                if (lastChild && lastChild.parentNode) {
+                  lastChild.parentNode.insertBefore(tailDiv, lastChild.nextSibling);
+                } else {
+                  ed.appendChild(tailDiv);
+                }
+              }
+              if (lastChild) {
+                const endRange = document.createRange();
+                endRange.selectNodeContents(lastChild);
+                endRange.collapse(false);
+                sel.removeAllRanges();
+                sel.addRange(endRange);
+              }
+            } else {
               const marker = document.createTextNode("\u200B");
               frag.appendChild(marker);
               range.insertNode(frag);
@@ -16682,14 +16929,12 @@ CẤU TRÚC JSON CHUẨN:
               sel.removeAllRanges();
               sel.addRange(range);
               marker.textContent = "";
-            } else {
-              ed.appendChild(frag);
-              moveCaretToEnd(ed);
             }
-            ed.dispatchEvent(new Event("input", { bubbles: true }));
           } else {
-            document.execCommand("insertText", false, text);
+            ed.appendChild(frag);
+            moveCaretToEnd(ed);
           }
+          ed.dispatchEvent(new Event("input", { bubbles: true }));
         });
 
         // Auto-convert completed $...$ formulas when user presses Space or Enter right after a closing $ / \) / \]
