@@ -3596,6 +3596,25 @@
       color: #A7F3D0;
       border-color: #10B981;
     }
+    .q-orig-badge {
+      display: inline-block;
+      margin-left: 5px;
+      margin-right: 4px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.78em;
+      font-weight: 800;
+      font-family: var(--font-ui);
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #F59E0B;
+      vertical-align: middle;
+    }
+    body.soft-mode .q-orig-badge {
+      background: #451A03;
+      color: #FDE68A;
+      border-color: #D97706;
+    }
   </style>
 </head>
 <body>
@@ -4055,6 +4074,7 @@
                 <button type="button" class="filter-btn" data-filter="flagged">Câu đặt cờ</button>
               </div>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-danger-outline btn-sm" id="otsRetryWrongBtn" style="display: none; font-weight: 800;">🎯 Làm lại câu sai</button>
                 <button type="button" class="btn btn-warning-outline btn-sm" id="otsBannerNoteBtn">📒 Tờ Note lỗi sai</button>
                 <button type="button" class="btn btn-soft btn-sm" id="otsTogglePieBtn">📊 Biểu đồ thống kê</button>
                 <button type="button" class="btn btn-primary btn-sm" id="otsBannerRetryBtn">↻ Làm lại đề này</button>
@@ -12341,7 +12361,7 @@ CẤU TRÚC JSON CHUẨN:
     function getSubjectStats(subjectId) {
       const exams = getExamsBySubject(subjectId);
       const qTotal = exams.reduce((s, e) => s + (e.questions?.length || 0), 0);
-      const attempts = app.history.filter((h) => h.mode === "mock" && inferHistorySubjectId(h) === subjectId);
+      const attempts = app.history.filter((h) => h.mode === "mock" && !h.isWrongRetry && inferHistorySubjectId(h) === subjectId);
       const bestScore = attempts.length > 0 ? Math.max(...attempts.map((h) => Number(h.score))) : -1;
       return { examCount: exams.length, qTotal, attemptCount: attempts.length, bestScore };
     }
@@ -12470,7 +12490,7 @@ CẤU TRÚC JSON CHUẨN:
     }
 
     function getExamAttemptStats(examId) {
-      const attempts = app.history.filter((h) => h.mode === "mock" && h.examId === examId);
+      const attempts = app.history.filter((h) => h.mode === "mock" && !h.isWrongRetry && h.examId === examId);
       if (attempts.length === 0) {
         return { count: 0, bestScore: -1, bestRecord: null, latestRecord: null };
       }
@@ -12484,6 +12504,89 @@ CẤU TRÚC JSON CHUẨN:
         bestRecord: bestRec,
         latestRecord: attempts[0]
       };
+    }
+
+    function getExamWrongQuestionsInfo(exam) {
+      if (!exam || exam.isPdf || !Array.isArray(exam.questions)) {
+        return { hasAttempt: false, initialWrongQuestions: [], remainingQuestions: [], masteredAll: false };
+      }
+      const latestFullIdx = app.history.findIndex(
+        (h) => h.mode === "mock" && !h.isWrongRetry && h.examId === exam.id && h.answers
+      );
+      if (latestFullIdx === -1) {
+        return { hasAttempt: false, initialWrongQuestions: [], remainingQuestions: [], masteredAll: false };
+      }
+      const latestFull = app.history[latestFullIdx];
+      const qMap = new Map(exam.questions.map((q) => [q.id, q]));
+      const initialWrongIds = [];
+      exam.questions.forEach((q) => {
+        if (latestFull.answers[q.id] !== q.answer) initialWrongIds.push(q.id);
+      });
+
+      const remainingSet = new Set(initialWrongIds);
+      // Apply any subsequent wrong-question retry attempts in chronological order (oldest -> newest after latestFull)
+      for (let i = latestFullIdx - 1; i >= 0; i--) {
+        const h = app.history[i];
+        if (h.mode !== "mock" || !h.isWrongRetry || !h.answers) continue;
+        if (h.parentExamId !== exam.id && h.examId !== exam.id) continue;
+        const rQs = h.examSnapshot?.questions || [];
+        rQs.forEach((rq) => {
+          const origId = rq.origId || rq.id;
+          if (!qMap.has(origId)) return;
+          if (h.answers[rq.id] === rq.answer) remainingSet.delete(origId);
+          else remainingSet.add(origId);
+        });
+      }
+
+      const initialWrongQuestions = initialWrongIds.map((id) => qMap.get(id)).filter(Boolean);
+      const remainingQuestions = exam.questions.filter((q) => remainingSet.has(q.id));
+      return {
+        hasAttempt: true,
+        initialWrongQuestions,
+        remainingQuestions,
+        masteredAll: initialWrongIds.length > 0 && remainingQuestions.length === 0
+      };
+    }
+
+    function buildWrongRetryExam(baseExam, wrongQuestions) {
+      const parentId = baseExam.parentExamId || baseExam.id;
+      const parentTitle = baseExam.parentExamTitle || baseExam.title;
+      const baseCode = String(baseExam.examCode || "?").replace(/\s*\(Sai\)$/i, "");
+      const subId = inferExamSubjectId(baseExam);
+      const qs = wrongQuestions.map((q, idx) => ({
+        ...q,
+        id: idx + 1,
+        origId: q.origId || q.id
+      }));
+      return {
+        id: `wrong-${parentId}-${Date.now()}`,
+        isDefault: false,
+        isWrongRetry: true,
+        parentExamId: parentId,
+        parentExamTitle: parentTitle,
+        subjectId: subId,
+        subject: baseExam.subject || getSubjectById(subId).name,
+        title: `🎯 ÔN CÂU SAI — ${parentTitle}`,
+        examCode: `${baseCode} (Sai)`,
+        durationMinutes: Math.max(5, Math.ceil(qs.length * 1.5)),
+        note: `Ôn tập lại ${qs.length} câu làm sai / bỏ trống`,
+        questions: qs
+      };
+    }
+
+    function startWrongQuestionsRetry(baseExam, wrongQuestions) {
+      if (!baseExam || !Array.isArray(wrongQuestions) || wrongQuestions.length === 0) {
+        showToast("🎉 Tuyệt vời! Không có câu sai nào để ôn lại.");
+        return;
+      }
+      const retryExam = buildWrongRetryExam(baseExam, wrongQuestions);
+      if (app.ots.active) {
+        app.ots.reviewRecord = null;
+        loadOtsExam(retryExam, false, false);
+      } else {
+        enterOtsRoom(retryExam);
+      }
+      showToast(`🎯 Đã mở ${wrongQuestions.length} câu sai để ôn lại!`);
     }
 
     function setExamSort(mode) {
@@ -12693,7 +12796,7 @@ CẤU TRÚC JSON CHUẨN:
     function renderDashboard() {
       const subs = getAllSubjects();
       const allExams = getAllExams();
-      const mockHistory = app.history.filter((h) => h.mode === "mock");
+      const mockHistory = app.history.filter((h) => h.mode === "mock" && !h.isWrongRetry);
 
       document.getElementById("welcomeHeading").textContent =
         app.prefs.lang === "en"
@@ -12885,6 +12988,13 @@ CẤU TRÚC JSON CHUẨN:
                 : `Cao nhất (${st.count} lần)`;
             }
             const canRev = st.bestRecord && hasReviewData(st.bestRecord);
+            const wInfo = getExamWrongQuestionsInfo(ex);
+            let retryWrongBtnHtml = "";
+            if (wInfo.remainingQuestions.length > 0) {
+              retryWrongBtnHtml = `<button type="button" class="btn btn-danger-outline btn-sm dash-retry-wrong-btn" data-id="${escapeHtml(ex.id)}" title="Làm lại riêng ${wInfo.remainingQuestions.length} câu làm sai / bỏ trống ở lần thi gần nhất" style="font-weight:800;">🎯 Ôn ${wInfo.remainingQuestions.length} câu sai</button>`;
+            } else if (wInfo.masteredAll) {
+              retryWrongBtnHtml = `<button type="button" class="btn btn-soft btn-sm dash-retry-wrong-btn" data-id="${escapeHtml(ex.id)}" title="Bạn đã làm đúng hết ${wInfo.initialWrongQuestions.length} câu sai rồi! Nhấn để ôn lại lần nữa">✅ Đã ôn hết (${wInfo.initialWrongQuestions.length})</button>`;
+            }
             return `
               <div class="final-exam-row" data-exam-id="${escapeHtml(ex.id)}">
                 <div class="final-exam-left">
@@ -12914,6 +13024,7 @@ CẤU TRÚC JSON CHUẨN:
                   </div>
                   <div class="final-exam-actions">
                     <button type="button" class="btn btn-primary btn-sm dash-start-exam-btn" data-id="${escapeHtml(ex.id)}">🚀 ${app.prefs.lang === "en" ? "Start" : "Thi ngay"}</button>
+                    ${retryWrongBtnHtml}
                     <button type="button" class="btn btn-outline btn-sm dash-note-exam-btn ${hasExamNote(ex) ? "btn-has-note" : ""}" data-id="${escapeHtml(ex.id)}" title="${hasExamNote(ex) ? "Xem / sửa tờ Note lỗi sai đã lưu của đề này" : "Mở tờ Note lỗi sai cho đề này"}">📒 ${hasExamNote(ex) ? "Note ✓" : "Note"}</button>
                     ${canRev ? `<button type="button" class="btn btn-soft btn-sm dash-review-best-btn" data-rid="${escapeHtml(st.bestRecord.id)}" title="Xem lại bài đạt điểm cao nhất">👁️ Xem lại</button>` : ""}
                     ${!ex.isDefault ? `<button type="button" class="btn btn-danger-outline btn-sm dash-del-exam-btn" data-id="${escapeHtml(ex.id)}" title="Xóa đề này">🗑</button>` : ""}
@@ -12951,6 +13062,16 @@ CẤU TRÚC JSON CHUẨN:
             if (!ex) return;
             app.selectedDashExamId = ex.id;
             enterOtsRoom(ex);
+          });
+        });
+
+        listEl.querySelectorAll(".dash-retry-wrong-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const ex = subjectExams.find((x) => x.id === btn.dataset.id);
+            if (!ex) return;
+            const info = getExamWrongQuestionsInfo(ex);
+            const targetQs = info.remainingQuestions.length > 0 ? info.remainingQuestions : info.initialWrongQuestions;
+            startWrongQuestionsRetry(ex, targetQs);
           });
         });
 
@@ -13060,13 +13181,13 @@ CẤU TRÚC JSON CHUẨN:
       const matchesSub = (h) => selSub === "all" || inferHistorySubjectId(h) === selSub;
 
       const mockRows = app.history
-        .filter((h) => h.mode === "mock" && matchesSub(h) && (selectedFilter === "all" || h.examId === selectedFilter))
+        .filter((h) => h.mode === "mock" && !h.isWrongRetry && matchesSub(h) && (selectedFilter === "all" || h.examId === selectedFilter))
         .sort((a, b) => (b.score - a.score) || (a.durationSec - b.durationSec));
 
       const filteredHist = app.history.filter((h) => {
         if (!matchesSub(h)) return false;
         if (app.historyModeFilter !== "all" && h.mode !== app.historyModeFilter) return false;
-        if (h.mode === "mock" && selectedFilter !== "all" && h.examId !== selectedFilter) return false;
+        if (h.mode === "mock" && selectedFilter !== "all" && h.examId !== selectedFilter && h.parentExamId !== selectedFilter) return false;
         return true;
       });
 
@@ -13745,7 +13866,7 @@ CẤU TRÚC JSON CHUẨN:
         <div class="question-card ${idx === 0 ? "active-card" : ""}" id="ots-card-${q.id}" data-idx="${idx}" data-qid="${q.id}">
           <div class="q-header-row">
             <div style="flex:1;">
-              <span class="q-number">Câu ${q.id}:</span>
+              <span class="q-number">Câu ${q.id}:</span>${app.ots.exam?.isWrongRetry && q.origId ? `<span class="q-orig-badge">Câu gốc #${q.origId}</span>` : ""}
               <span>${formatMathText(q.question)}</span>
             </div>
             <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
@@ -13826,7 +13947,7 @@ CẤU TRÚC JSON CHUẨN:
       }
       if (cell) {
         cell.classList.add("active");
-        cell.scrollIntoView({ behavior: "nearest", block: "nearest" });
+        cell.scrollIntoView({ behavior: "auto", block: "nearest" });
       }
       syncOtsSidebar();
     }
@@ -14150,6 +14271,23 @@ CẤU TRÚC JSON CHUẨN:
         <span class="metric-pill skip">○ Trống: ${skipCount}</span>
         <span class="metric-pill time">⏱ ${formatTime(elapsedSec)}</span>
       `;
+
+      const retryWrongBtn = document.getElementById("otsRetryWrongBtn");
+      const needRetryCount = wrongCount + skipCount;
+      if (retryWrongBtn) {
+        if (!app.ots.isPdfMode && needRetryCount > 0) {
+          retryWrongBtn.style.display = "inline-flex";
+          retryWrongBtn.textContent = app.ots.exam?.isWrongRetry
+            ? `🎯 Làm lại ${needRetryCount} câu còn sai`
+            : `🎯 Làm lại ${needRetryCount} câu sai`;
+        } else {
+          retryWrongBtn.style.display = "none";
+        }
+      }
+      const bannerRetryBtn = document.getElementById("otsBannerRetryBtn");
+      if (bannerRetryBtn) {
+        bannerRetryBtn.textContent = app.ots.exam?.isWrongRetry ? "↻ Làm lại bộ câu sai này" : "↻ Làm lại đề này";
+      }
 
       syncOtsSidebar();
       updateOtsStats();
@@ -14638,12 +14776,18 @@ CẤU TRÚC JSON CHUẨN:
         return;
       }
       const subId = inferExamSubjectId(app.ots.exam);
+      const isWrongRetry = Boolean(app.ots.exam.isWrongRetry);
+      const parentExamId = app.ots.exam.parentExamId || null;
       app.history.unshift({
         id: `mock-${Date.now()}`,
         mode: "mock",
+        isWrongRetry,
+        parentExamId,
         subjectId: subId,
         examId: app.ots.exam.id,
-        label: `${app.ots.exam.title} (Mã ${app.ots.exam.examCode})`,
+        label: isWrongRetry
+          ? `${app.ots.exam.title} (${qs.length} câu)`
+          : `${app.ots.exam.title} (Mã ${app.ots.exam.examCode})`,
         studentName: app.student.name,
         studentId: app.student.id,
         correct: okCount,
@@ -14657,6 +14801,9 @@ CẤU TRÚC JSON CHUẨN:
         flags: Array.from(app.ots.flags),
         examSnapshot: {
           id: app.ots.exam.id,
+          isWrongRetry,
+          parentExamId,
+          parentExamTitle: app.ots.exam.parentExamTitle || null,
           subjectId: subId,
           title: app.ots.exam.title,
           subject: app.ots.exam.subject,
@@ -14670,9 +14817,13 @@ CẤU TRÚC JSON CHUẨN:
       persistHistory();
       recordStudyActivity(Math.max(1, okCount + wrongCount));
 
-      showToast(autoTimeout
-        ? `Hết giờ! Hệ thống đã tự động nộp bài — Điểm: ${scoreStr}/10`
-        : `Nộp bài thành công! Điểm: ${scoreStr}/10 (${okCount}/${qs.length} câu đúng)`);
+      if (isWrongRetry && okCount === qs.length) {
+        showToast(`🎉 Xuất sắc! Bạn đã sửa đúng toàn bộ ${qs.length}/${qs.length} câu sai!`);
+      } else {
+        showToast(autoTimeout
+          ? `Hết giờ! Hệ thống đã tự động nộp bài — Điểm: ${scoreStr}/10`
+          : `Nộp bài thành công! Điểm: ${scoreStr}/10 (${okCount}/${qs.length} câu đúng)`);
+      }
     }
 
     function applyOtsFilter(mode) {
@@ -15125,6 +15276,7 @@ CẤU TRÚC JSON CHUẨN:
 
     function getExamNoteKey(exam) {
       if (!exam) return "unknown";
+      if (exam.isWrongRetry && exam.parentExamId) return String(exam.parentExamId);
       if (exam.isPdf) return `pdf::${String(exam.title || "pdf").trim().toLowerCase()}`;
       return String(exam.id || exam.title || "default");
     }
@@ -17113,6 +17265,12 @@ CẤU TRÚC JSON CHUẨN:
       };
       document.getElementById("otsRetryBtn").addEventListener("click", retryOts);
       document.getElementById("otsBannerRetryBtn").addEventListener("click", retryOts);
+      document.getElementById("otsRetryWrongBtn").addEventListener("click", () => {
+        const exam = app.ots.exam;
+        if (!exam || !app.ots.submitted) return;
+        const wrongQs = exam.questions.filter((q) => app.ots.answers[q.id] !== q.answer);
+        startWrongQuestionsRetry(exam, wrongQs);
+      });
 
       document.getElementById("otsExitBtn").addEventListener("click", () => {
         if (!app.ots.submitted && Object.keys(app.ots.answers).length > 0) {
